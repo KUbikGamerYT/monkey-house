@@ -532,6 +532,30 @@ input,select{background:rgba(255,255,255,.06)!important;border:1px solid var(--l
 .pbk:active{transform:scale(.92)}
 .view[data-v=plan]{display:none}.view[data-v=plan].on{display:grid;gap:16px}.view[data-v=plan].on>*{margin:0}
 .pseg button{font-size:13px}.segRow .pseg{grid-template-columns:.85fr 1.35fr 1fr 1fr}
+/* fluidez */
+html{-webkit-tap-highlight-color:transparent}
+button,a,label,summary,input,select{touch-action:manipulation}
+.card,.afford,details.card,.sv,.saveRow,.ht{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.card,.afford,details.card,.saveRow{background:rgba(26,25,34,.88)!important}
+.glow{will-change:transform;transform:translateZ(0)}
+.wbox>.wv{will-change:transform;animation-play-state:paused}
+.view.on .wbox>.wv,.msheet.on .wbox>.wv{animation-play-state:running}
+.ppan[hidden] .wv{animation:none}
+@media(prefers-reduced-motion:no-preference){
+.view.on>*{animation:none}
+.view.on.in-r>*,.view.on.in-l>*,.view.on.in-u>*{animation:vin .42s var(--ease) both;animation-delay:calc(var(--i,0)*35ms)}
+.view.on.in-r{--dx:28px}.view.on.in-l{--dx:-28px}.view.on.in-u{--dx:0px}
+@keyframes vin{from{opacity:0;transform:translate3d(var(--dx),10px,0)}}
+.ppan:not([hidden])>*{animation:none}
+.ppan.in-r>*,.ppan.in-l>*,.ppan.in-u>*{animation:vin .4s var(--ease) both}
+.ppan.in-r{--dx:28px}.ppan.in-l{--dx:-28px}.ppan.in-u{--dx:0px}
+.ppan>*:nth-child(2){animation-delay:.04s}.ppan>*:nth-child(3){animation-delay:.08s}.ppan>*:nth-child(4){animation-delay:.12s}
+.hub:not([hidden])>*{animation:vin .45s var(--ease) both}.hub>*:nth-child(2){animation-delay:.04s}.hub>*:nth-child(3){animation-delay:.08s}.hub>*:nth-child(4){animation-delay:.12s}.hub>*:nth-child(5){animation-delay:.16s}
+.hub{--dx:-20px}
+}
+.go,.ghost,.buy,.chk,.del,.seg button,.cats button,.month button,.pseg button{transition:transform .15s var(--ease),background-color .2s,color .2s}
+.go:active,.ghost:active,.buy:active,.chk:active,.cats button:active,.month button:active,.pseg button:active{transform:scale(.95)}
+.list li.mv{transition:background-color .2s}.list li.mv:active{background:rgba(255,255,255,.04)}
 /* tab bar */
 .tabbar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:42;width:min(560px,calc(100% - 24px));display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:8px;border-radius:30px;background:rgba(28,26,38,.72);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(26px) saturate(1.6);-webkit-backdrop-filter:blur(26px) saturate(1.6);box-shadow:0 18px 40px -12px rgba(0,0,0,.7);transition:transform .35s var(--ease),opacity .25s}
 body.apOpen .tabbar{transform:translate(-50%,140%);opacity:0}
@@ -1100,7 +1124,7 @@ V.plan.appendChild(document.querySelector('.afford'));V.plan.appendChild(cardOf(
  const ind=seg.querySelector('.pind');let curP='mes';
  const ringSet=(el,p)=>el.style.setProperty('--pp',Math.max(0,Math.min(100,p||0)));
  const replay=root=>root.querySelectorAll('.rg').forEach(r=>{const v=r.style.getPropertyValue('--pp');r.style.transition='none';r.style.setProperty('--pp',0);r.offsetWidth;r.style.transition='';requestAnimationFrame(()=>requestAnimationFrame(()=>r.style.setProperty('--pp',v)))});
- const showP=(k,anim=true)=>{curP=k;P.forEach(x=>pan[x].hidden=x!==k);seg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p===k));const b=seg.querySelector(`[data-p="${k}"]`);ind.style.width=b.offsetWidth+'px';ind.style.transform=`translateX(${b.offsetLeft-5}px)`;if(anim){replay(pan[k]);countUp(pan[k],true)}};
+ const showP=(k,anim=true)=>{const pd=P.indexOf(k)>P.indexOf(curP)?'in-r':P.indexOf(k)<P.indexOf(curP)?'in-l':'in-u';curP=k;P.forEach(x=>{pan[x].hidden=x!==k;pan[x].classList.remove('in-r','in-l','in-u')});if(anim){void pan[k].offsetWidth;pan[k].classList.add(pd)}seg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p===k));const b=seg.querySelector(`[data-p="${k}"]`);ind.style.width=b.offsetWidth+'px';ind.style.transform=`translateX(${b.offsetLeft-5}px)`;if(anim){replay(pan[k]);countUp(pan[k],true)}};
  seg.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)showP(b.dataset.p)});
  // hub (portada de Plan)
  const HI={mes:'<path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/>',prev:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',ahorro:'<path d="M5 11a7 6 0 0 1 12.5-3.5H20v4l-2 1.2V16h-3v2h-3v-2H9v2H6v-3.3A6 6 0 0 1 5 11z"/><circle cx="15.5" cy="10.5" r=".6"/>',deseos:'<rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M3.5 13h17M12 9v11M12 9S10.5 4 8 4.6 7.4 9 12 9zm0 0s1.5-5 4-4.4.6 4.4-4 4.4z"/>',meta:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>'};
@@ -1190,10 +1214,15 @@ const countUp=(root,fromZero)=>{root.querySelectorAll('.num').forEach(el=>{if(el
 let watchOn=true;new MutationObserver(ms=>{if(!watchOn)return;const els=new Set();ms.forEach(m=>{const n=m.target.nodeType===3?m.target.parentElement:m.target;if(!n||!n.querySelectorAll)return;if(n.classList&&n.classList.contains('num'))els.add(n);n.querySelectorAll('.num').forEach(e=>els.add(e))});
  els.forEach(el=>{if(el.textContent===el.__w)return;if(el.__final&&el.textContent===el.__final)return;el.__final=null;const t=valOf(el.textContent);if(!t)return;const k=keyOf(el);const prev=last.has(k)?last.get(k):0;last.set(k,(t.neg?-1:1)*t.v);if(curV==='inicio')anim(el,prev)})}).observe(document.querySelector('.view[data-v=inicio]'),{childList:true,subtree:true,characterData:true});
 let curV='';
-const show=(k,anim=true)=>{if(k===curV){if(k==='plan'&&window.__planClose){window.__planClose();window.__planReplay()}return}curV=k;Object.values(V).forEach(v=>v.classList.toggle('on',v===V[k]));tb.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===k));moveInd(tb.querySelector('[data-t="'+k+'"]'));scrollTo({top:0,behavior:'instant'});if(k==='plan'&&window.__planClose){window.__planClose();window.__planReplay()}if(anim){countUp(V[k],true);if(k==='inicio')replayPie()}try{sessionStorage.setItem('mhTab',k)}catch(e){}};
+const ORD=['inicio','movs','plan','casa'];const show=(k,anim=true)=>{const dir=curV?(ORD.indexOf(k)>ORD.indexOf(curV)?'in-r':'in-l'):'in-u';if(k===curV){if(k==='plan'&&window.__planClose){window.__planClose();window.__planReplay()}return}curV=k;Object.values(V).forEach(v=>{v.classList.toggle('on',v===V[k]);v.classList.remove('in-r','in-l','in-u')});if(anim){void V[k].offsetWidth;V[k].classList.add(dir)}tb.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===k));moveInd(tb.querySelector('[data-t="'+k+'"]'));scrollTo({top:0,behavior:'instant'});if(k==='plan'&&window.__planClose){window.__planClose();window.__planReplay()}if(anim){countUp(V[k],true);if(k==='inicio')replayPie()}try{sessionStorage.setItem('mhTab',k)}catch(e){}};
 tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('plus')){$('fab').click();return}show(b.dataset.t)});
 addEventListener('resize',()=>moveInd(tb.querySelector('.on')||tb.querySelector('[data-t]')));
 const goSet=$('goSet');if(goSet)goSet.addEventListener('click',e=>{e.stopImmediatePropagation();show('casa')},true);
+// swipe entre pestañas
+{const order=['inicio','movs','plan','casa'];let sx=0,sy=0,st=0,ok=false;
+ const vs=document.querySelector('.views');
+ vs.addEventListener('touchstart',e=>{if(document.body.classList.contains('apOpen')||document.querySelector('.msheet.on'))return;const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();ok=!e.target.closest('input,select,textarea,.cstack')},{passive:true});
+ vs.addEventListener('touchend',e=>{if(!ok)return;ok=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6||Date.now()-st>600)return;const i=order.indexOf(curV);const j=i+(dx<0?1:-1);if(j>=0&&j<order.length)show(order[j])},{passive:true});}
 let first='inicio';try{first=sessionStorage.getItem('mhTab')||'inicio'}catch(e){}
 show(first);drawPie();
 document.querySelectorAll('.sv,.pp>div').forEach(e=>e.classList.add('press'));
