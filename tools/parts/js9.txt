@@ -1,0 +1,43 @@
+// sin conexión
+{const oc=document.createElement('div');oc.className='offc';oc.textContent='Sin conexión · se sube al volver';document.body.appendChild(oc);
+ const up=()=>{oc.hidden=navigator.onLine};up();addEventListener('online',up);addEventListener('offline',up);
+ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});}
+// gastos con amigos
+{const hub=document.querySelector('.hub');const at=document.createElement('button');at.type='button';at.className='ht wide amigosT';at.style.setProperty('--c','#ff7f66');
+ at.innerHTML='<span class="hr rg"><span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3.5 19c.6-3.2 2.9-5 5.5-5s4.9 1.8 5.5 5M14.5 14.6c.8-.4 1.6-.6 2.5-.6 2.1 0 3.8 1.4 4.3 4"/></svg></span></span><div><h3>Con amigos</h3><b class="num" id="amV">Cenas y viajes</b><small id="amL">para saber quién debe a quién</small></div>';
+ if(hub)hub.appendChild(at);
+ let G=[],sub=false,cur=null,demoInit=false;const E2=v=>window.__mh.eur(v);
+ const bal=g=>{const b=g.people.map(()=>0);for(const x of g.gastos||[]){const p=(x.para&&x.para.length?x.para:g.people.map((_,i)=>i));b[x.who]+=x.amount;for(const i of p)b[i]-=x.amount/p.length}return b};
+ const settle=g=>{const b=bal(g).map((v,i)=>[i,Math.round(v*100)/100]);const cr=b.filter(x=>x[1]>.005).sort((a,c)=>c[1]-a[1]),db=b.filter(x=>x[1]<-.005).sort((a,c)=>a[1]-c[1]);const out=[];let i=0,j=0;
+  while(i<db.length&&j<cr.length){const v=Math.min(-db[i][1],cr[j][1]);out.push([db[i][0],cr[j][0],v]);db[i][1]+=v;cr[j][1]-=v;if(db[i][1]>-.005)i++;if(cr[j][1]<.005)j++}return out};
+ const tot=g=>(g.gastos||[]).reduce((a,x)=>a+x.amount,0);
+ const save=async g=>{const m=window.__mh;const {id,...d}=g;if(m.demo){const k=G.findIndex(x=>x.id===id);if(k>=0)G[k]=g;else G.unshift(g);redraw();return true}return await m.put('grupos',id,{...d,t:d.t||Date.now()})};
+ const hh=g=>{const b=bal(g);return(b[0]||0)+(b[1]||0)};
+ const tile=()=>{const n=G.length;const v=document.getElementById('amV'),l=document.getElementById('amL');if(!v)return;if(!n){v.textContent='Cenas y viajes';l.textContent='para saber quién debe a quién';return}const h=G.reduce((a,g)=>a+hh(g),0);v.textContent=n+(n===1?' plan':' planes');l.textContent=Math.abs(h)<.01?'Estáis en paz con todos':h>0?'Os deben '+E2(h):'Debéis '+E2(-h)};
+ const listView=()=>{const m=window.__mh;const w=document.createElement('div');w.className='am';
+  w.innerHTML=`<div class="gl">${G.map(g=>{const h=hh(g);return `<button type="button" class="gi" data-g="${m.esc(g.id)}"><span class="e">${m.esc(g.emoji||'🍻')}</span><div><b>${m.esc(g.name)}</b><small>${g.people.length} personas · ${E2(tot(g))}</small></div><span class="st ${Math.abs(h)<.01?'':h>0?'ok':'ko'}">${Math.abs(h)<.01?'En paz ✓':h>0?'Os deben<br>'+E2(h):'Debéis<br>'+E2(-h)}</span></button>`}).join('')||'<p class="hint" style="margin:0">Para una cena, un viaje o un regalo a medias con otra gente. Apuntáis quién paga qué y la app os dice quién debe a quién. No cuenta en las cuentas de casa.</p>'}</div>
+   <div class="frm"><label class="f">Nuevo plan<input id="gN" maxlength="40" placeholder="Viaje a Lisboa, cena de Navidad…"></label><label class="f">¿Quién más va? (separado por comas)<input id="gP" maxlength="120" placeholder="Ana, Luis"></label><button type="button" class="go" id="gGo">Crear plan</button></div>`;
+  w.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){cur=b.dataset.g;window.__sh[0](G.find(g=>g.id===cur).name,detail())}});
+  w.querySelector('#gGo').onclick=async()=>{const n=w.querySelector('#gN').value.trim();if(!n){w.querySelector('#gN').focus();return}const N=(m.cfg.names||[]).map(x=>x||'?');const extra=w.querySelector('#gP').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,12);
+   const em=/viaje|vacacion|escapada/i.test(n)?'✈️':/cena|comida|restaur/i.test(n)?'🍽️':/regalo|cumple/i.test(n)?'🎁':/piso|casa/i.test(n)?'🏠':'🍻';
+   const g={id:m.uid(),name:n.slice(0,40),emoji:em,people:[...N,...extra],gastos:[],t:Date.now()};if(await save(g)){cur=g.id;window.__sh[0](g.name,detail(g))}};
+  return w};
+ const detail=gg=>{const m=window.__mh;const g=gg||G.find(x=>x.id===cur);const w=document.createElement('div');w.className='am';w.dataset.gd=g.id;
+  w.innerHTML=`<button type="button" class="bk">‹ Todos los planes</button><div id="gS"></div><div class="frm"><b>Añadir gasto</b><div class="r2"><label class="f">Importe (€)<input id="xA" type="number" inputmode="decimal" min="0" step="0.01"></label><label class="f">Pagó<select id="xW">${g.people.map((p,i)=>`<option value="${i}">${m.esc(p)}</option>`).join('')}</select></label></div><label class="f">Concepto<input id="xN" maxlength="40" placeholder="Cena, gasolina…"></label><span class="hint" style="margin:0">Para quién</span><div class="chs" id="xP">${g.people.map((p,i)=>`<button type="button" class="on" data-i="${i}">${m.esc(p)}</button>`).join('')}</div><button type="button" class="go" id="xGo">Añadir</button></div><button type="button" class="rm" id="gDel">Borrar este plan</button>`;
+  const sum=()=>{const g2=G.find(x=>x.id===g.id)||g;const st=settle(g2),b=bal(g2);
+   w.querySelector('#gS').innerHTML=`<div class="tot"><span>Total gastado</span><b class="num">${E2(tot(g2))}</b></div><h3>Para quedar en paz</h3><div class="pz">${st.length?st.map(([a,c,v])=>`<div><span>${m.esc(g2.people[a])} → ${m.esc(g2.people[c])}</span><b class="num">${E2(v)}</b></div>`).join(''):'<p class="hint ok" style="margin:0">Estáis en paz ✓</p>'}</div><h3>Cómo va cada uno</h3><div class="bal">${g2.people.map((p,i)=>`<span>${m.esc(p)} <b class="${b[i]>.005?'ok':b[i]<-.005?'ko':''}">${b[i]>.005?'+':''}${E2(b[i])}</b></span>`).join('')}</div><h3>Gastos</h3><div>${(g2.gastos||[]).slice().reverse().map(x=>`<div class="gx"><div>${m.esc(x.note||'Gasto')}<small>pagó ${m.esc(g2.people[x.who])} · para ${x.para&&x.para.length<g2.people.length?x.para.map(i=>m.esc(g2.people[i])).join(', '):'todos'}</small></div><b class="num">${E2(x.amount)}</b><button type="button" data-x="${m.esc(x.id)}" aria-label="Borrar">✕</button></div>`).join('')||'<p class="hint" style="margin:0">Aún no hay gastos.</p>'}</div>`};
+  w.render=sum;sum();
+  w.addEventListener('click',async e=>{if(e.target.closest('.bk')){window.__sh[0]('Con amigos',listView());return}
+   const c=e.target.closest('#xP [data-i]');if(c){c.classList.toggle('on');return}
+   const x=e.target.closest('[data-x]');if(x){mhSure(x,'¿Borrar?',async()=>{const g2=structuredClone(G.find(y=>y.id===g.id)||g);g2.gastos=g2.gastos.filter(y=>y.id!==x.dataset.x);await save(g2);sum()});return}});
+  w.querySelector('#xGo').onclick=async()=>{const a=Math.round(parseFloat(w.querySelector('#xA').value)*100)/100;if(!(a>0)){w.querySelector('#xA').focus();return}const para=[...w.querySelectorAll('#xP .on')].map(b=>+b.dataset.i);if(!para.length)return;
+   const g2=structuredClone(G.find(y=>y.id===g.id)||g);g2.gastos=[...(g2.gastos||[]),{id:m.uid(),who:+w.querySelector('#xW').value,amount:a,note:w.querySelector('#xN').value.trim().slice(0,40),para,date:mhK(new Date())}];
+   if(!G.find(y=>y.id===g.id))G.unshift(g2);else G[G.findIndex(y=>y.id===g.id)]=g2;
+   await save(g2);w.querySelector('#xA').value='';w.querySelector('#xN').value='';sum()};
+  w.querySelector('#gDel').onclick=e=>mhSure(e.currentTarget,'¿Seguro? Toca otra vez',async()=>{if(m.demo){G=G.filter(y=>y.id!==g.id)}else await m.del('grupos',g.id);window.__sh[0]('Con amigos',listView())});
+  return w};
+ const redraw=()=>{tile();const d=document.querySelector('.msheet.on [data-gd]');if(d&&d.render)d.render()};
+ const load=()=>{const m=window.__mh;if(!m)return;if(m.demo){if(!demoInit){demoInit=true;const N=(m.cfg.names||[]).map(x=>x||'?');G=[{id:'g1',name:'Viaje a Lisboa',emoji:'✈️',people:[...N,'Ana','Luis'],gastos:[{id:'a',who:0,amount:320,note:'Apartamento',para:[0,1,2,3]},{id:'b',who:2,amount:96,note:'Cena en Alfama',para:[0,1,2,3]},{id:'c',who:3,amount:42,note:'Tranvía y museo',para:[0,1,2,3]},{id:'d',who:1,amount:18,note:'Pasteles de nata',para:[1,2]}],t:2},{id:'g2',name:'Cena de Navidad',emoji:'🍽️',people:[...N,'Marta'],gastos:[{id:'e',who:4,amount:90,note:'Restaurante',para:[0,1,2]}],t:1}];tile()}return}
+  if(m.db&&!sub){sub=true;m.db.collection('grupos').onSnapshot(s=>{G=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(b.t||0)-(a.t||0));redraw()},()=>{})}};
+ at.addEventListener('click',e=>{e.stopPropagation();load();window.__sh[0]('Con amigos',listView())});
+ const prev=window.__renderSum;window.__renderSum=()=>{prev&&prev();load()};load();}
