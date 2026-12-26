@@ -315,7 +315,7 @@ body.apOpen .tabbar{transform:translate(-50%,140%);opacity:0}
 .press{transition:transform .15s}.press:active{transform:scale(.97)}
 '''
 import sys;sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'');from light import light_css
-CSS=CSS+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css7.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css8.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css9.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/lightbase.txt').read()+light_css(CSS)
+CSS=CSS+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css7.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css8.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css9.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css10.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/lightbase.txt').read()+light_css(CSS)
 s=s.replace('</style>',CSS+'</style>'+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/themehead.txt').read(),1)
 JS=r'''<script>
 (()=>{const $=id=>document.getElementById(id);
@@ -614,8 +614,9 @@ const mhSure=(b,txt,fn)=>{if(b.classList.contains('sure')){fn();return}b.classLi
  at.addEventListener('click',e=>{e.stopPropagation();load();window.__sh[0]('Con amigos',listView())});
  const prev=window.__renderSum;window.__renderSum=()=>{prev&&prev();load()};load();}
 // selector de tema
-{const c=document.createElement('section');c.className='card thmCard';c.innerHTML='<h2>Aspecto</h2><p class="hint" style="margin:4px 0 0">Oscuro, claro estilo Apple o lo que tenga puesto el iPhone.</p><div class="thm" role="group" aria-label="Aspecto"><button type="button" data-th="oscuro">Oscuro</button><button type="button" data-th="claro">Claro</button><button type="button" data-th="auto">Auto</button></div>';
+{const c=document.createElement('section');c.className='card thmCard';c.innerHTML='<h2>Aspecto</h2><p class="hint" style="margin:4px 0 0">Oscuro, claro estilo Apple o lo que tenga puesto el iPhone.</p><div class="thm" role="group" aria-label="Aspecto"><button type="button" data-th="oscuro">Oscuro</button><button type="button" data-th="claro">Claro</button><button type="button" data-th="auto">Auto</button></div><label class="glT"><span><b>Cristal líquido</b><small>Tarjetas y barra de cristal, estilo iOS 26</small></span><input type="checkbox" id="glC"><i></i></label>';
  V.casa.insertBefore(c,V.casa.querySelector('#settings'));
+ {const gc=c.querySelector('#glC');gc.checked=document.documentElement.classList.contains('lg');gc.onchange=()=>{localStorage.setItem('mhGlass',gc.checked?'1':'0');const h=document.documentElement;h.classList.add('thx');window.__applyTheme();setTimeout(()=>h.classList.remove('thx'),450)}}
  const mark=()=>{const t=localStorage.getItem('mhTheme')||'oscuro';c.querySelectorAll('[data-th]').forEach(b=>b.classList.toggle('on',b.dataset.th===t))};mark();
  c.addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;localStorage.setItem('mhTheme',b.dataset.th);const h=document.documentElement;h.classList.add('thx');window.__applyTheme();mark();setTimeout(()=>h.classList.remove('thx'),450)});}
 

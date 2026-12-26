@@ -1,0 +1,35 @@
+/* cristal líquido */
+.glT{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);cursor:pointer}
+.glT b{display:block;font-size:15px}.glT small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.glT input{position:absolute;opacity:0;pointer-events:none}
+.glT i{flex:none;width:52px;height:32px;border-radius:99px;background:var(--soft);border:1px solid var(--line);position:relative;transition:background-color .25s}
+.glT i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform .3s var(--ease)}
+.glT input:checked+i{background:var(--money)}.glT input:checked+i::after{transform:translateX(20px)}
+html.lg .glow{display:block!important;background:radial-gradient(38vmax 38vmax at 12% 8%,rgba(255,127,102,.55),transparent 62%),radial-gradient(42vmax 42vmax at 92% 30%,rgba(143,125,255,.55),transparent 62%),radial-gradient(36vmax 36vmax at 30% 70%,rgba(255,201,77,.30),transparent 62%),radial-gradient(40vmax 40vmax at 85% 92%,rgba(46,197,143,.30),transparent 62%)!important}
+html.lt.lg .glow{background:radial-gradient(38vmax 38vmax at 12% 8%,rgba(255,149,128,.55),transparent 62%),radial-gradient(42vmax 42vmax at 92% 30%,rgba(120,150,255,.5),transparent 62%),radial-gradient(36vmax 36vmax at 30% 72%,rgba(255,214,102,.45),transparent 62%),radial-gradient(40vmax 40vmax at 85% 94%,rgba(90,210,190,.4),transparent 62%)!important}
+html.lg .card,html.lg .afford,html.lg details.card,html.lg .saveRow,html.lg .ht,html.lg .pp>div,html.lg .month,html.lg .pseg,html.lg .pbk,html.lg .chips span,html.lg .srch input{
+ background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.035) 45%,rgba(255,255,255,.07))!important;
+ -webkit-backdrop-filter:blur(26px) saturate(190%)!important;backdrop-filter:blur(26px) saturate(190%)!important;
+ border:1px solid rgba(255,255,255,.16)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 1px 0 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(255,255,255,.05),0 18px 40px -20px rgba(0,0,0,.65)!important}
+html.lg .ht{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,rgba(255,255,255,.08)),rgba(255,255,255,.03) 55%)!important}
+html.lg .tabbar{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06))!important;-webkit-backdrop-filter:blur(30px) saturate(200%)!important;backdrop-filter:blur(30px) saturate(200%)!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 20px 40px -14px rgba(0,0,0,.6)!important}
+html.lg .tabbar .ind{background:radial-gradient(120% 140% at 50% 0%,rgba(255,255,255,.32),rgba(255,255,255,.08))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 1px rgba(255,255,255,.15),0 4px 12px -4px rgba(0,0,0,.4)!important}
+html.lg .tabbar .plus{box-shadow:inset 0 2px 2px rgba(255,255,255,.6),inset 0 -3px 6px rgba(0,0,0,.18),0 10px 24px -6px rgba(255,190,60,.7)!important}
+html.lg .msheet>.in,html.lg .apCard{background:linear-gradient(180deg,rgba(40,38,52,.72),rgba(24,22,32,.82))!important;-webkit-backdrop-filter:blur(34px) saturate(180%)!important;backdrop-filter:blur(34px) saturate(180%)!important;border-top:1px solid rgba(255,255,255,.2)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)!important}
+html.lg .go,html.lg .pbtn:not(.alt),html.lg .retCard .add{box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,0,0,.15),0 8px 20px -10px rgba(255,190,60,.6)!important}
+html.lg .ghost,html.lg .pbtn.alt,html.lg .seg,html.lg .thm{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04))!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)!important}
+html.lg .sv,html.lg .sumG>div,html.lg .yr .yt>div,html.lg .am .gi,html.lg .cg,html.lg .ct{box-shadow:inset 0 1px 0 rgba(255,255,255,.18)!important}
+html.lt.lg .card,html.lt.lg .afford,html.lt.lg details.card,html.lt.lg .saveRow,html.lt.lg .ht,html.lt.lg .pp>div,html.lt.lg .month,html.lt.lg .pseg,html.lt.lg .pbk,html.lt.lg .chips span,html.lt.lg .srch input{
+ background:linear-gradient(160deg,rgba(255,255,255,.72),rgba(255,255,255,.42) 50%,rgba(255,255,255,.6))!important;border:1px solid rgba(255,255,255,.85)!important;
+ box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.5),0 14px 34px -18px rgba(60,50,120,.35)!important}
+html.lt.lg .ht{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 18%,rgba(255,255,255,.7)),rgba(255,255,255,.45) 60%)!important}
+html.lt.lg .tabbar{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.5))!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:inset 0 1px 0 #fff,0 16px 36px -14px rgba(60,50,120,.35)!important}
+html.lt.lg .tabbar .ind{background:radial-gradient(120% 140% at 50% 0%,rgba(255,255,255,.95),rgba(0,113,227,.10))!important;box-shadow:inset 0 1px 0 #fff,0 4px 12px -4px rgba(0,0,0,.15)!important}
+html.lt.lg .tabbar .plus{box-shadow:inset 0 2px 2px rgba(255,255,255,.6),inset 0 -3px 6px rgba(0,0,0,.15),0 10px 24px -6px rgba(0,113,227,.45)!important}
+html.lt.lg .msheet>.in,html.lt.lg .apCard{background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(248,248,252,.9))!important;border-top:1px solid #fff!important}
+html.lt.lg .ghost,html.lt.lg .pbtn.alt,html.lt.lg .seg,html.lt.lg .thm{background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.45))!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:inset 0 1px 0 #fff,0 4px 12px -8px rgba(0,0,0,.2)!important}
+html.lt.lg .go,html.lt.lg .pbtn:not(.alt),html.lt.lg .retCard .add{box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,0,0,.12),0 8px 20px -10px rgba(0,113,227,.5)!important}
+html.lg body{background:transparent!important}html.lg .glow{z-index:-1}
+html.lt.lg body{background:transparent!important}
+html.lt.lg .card,html.lt.lg .afford,html.lt.lg details.card,html.lt.lg .saveRow,html.lt.lg .pp>div{background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,255,255,.30) 50%,rgba(255,255,255,.48))!important}
