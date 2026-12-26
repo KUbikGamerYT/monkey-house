@@ -1144,6 +1144,7 @@ async function boot(){
  const timer=setTimeout(()=>{$('note').hidden=false;$('note').textContent=navigator.onLine?'Los datos tardan en llegar… puede que lo que ves no esté al día.':'Sin conexión: ves lo último guardado. Lo que apuntéis se subirá solo al volver la señal.'},10000);
  const ok=m=>{if(!m.fromCache){clearTimeout(timer);$('note').hidden=true}};
  const err=()=>{clearTimeout(timer);$('note').hidden=false;$('note').textContent='Se perdió la conexión con los datos. Recarga más tarde.'};
+ db.doc('casa/config').onSnapshot({includeMetadataChanges:true},s=>ok(s.metadata),()=>{});
  db.doc('casa/config').onSnapshot(s=>{ok(s.metadata);real.cfg=s.exists?{...structuredClone(DEF),...s.data()}:structuredClone(DEF);if(!demo){cfg=real.cfg;fillSettingsFromCfg()}loaded=true;render()},err);
  db.collection('movs').onSnapshot(s=>{ok(s.metadata);real.movs=s.docs.map(d=>({...d.data(),id:d.id,amount:+d.data().amount||0}));if(!demo)movs=real.movs;render()},err);
  db.collection('reales').onSnapshot(s=>{ok(s.metadata);real.reales=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if(!demo)reales=real.reales;render()},err);
