@@ -432,6 +432,7 @@ input,select{background:rgba(255,255,255,.06)!important;border:1px solid var(--l
 .ct.big{grid-column:1/-1;padding:18px}.ct:not(.big):nth-child(even):last-child{grid-column:1/-1}
 .ct.big .ring{width:72px;height:72px}.ct.big .ring span{width:56px;height:56px;font-size:28px}
 .ct.big b{font-size:28px}.ct.big .cn{font-size:14px}
+.wpic2{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent);border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);color:var(--c);font-weight:700;font-size:18px}
 /* tab bar */
 .tabbar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:42;width:min(560px,calc(100% - 24px));display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:8px;border-radius:30px;background:rgba(28,26,38,.72);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(26px) saturate(1.6);-webkit-backdrop-filter:blur(26px) saturate(1.6);box-shadow:0 18px 40px -12px rgba(0,0,0,.7);transition:transform .35s var(--ease),opacity .25s}
 body.apOpen .tabbar{transform:translate(-50%,140%);opacity:0}
@@ -806,7 +807,7 @@ function renderAfford(){
 }
 const CHIPC={fiesta:'var(--money)',tranqui:'#2f7fbf',preocupado:'#c98a00',rojo:'var(--red)',dudoso:'var(--mut)'};
 function renderWishes(){const L=[...deseos].sort((a,b)=>(a.price||0)-(b.price||0));
- $('wishes').innerHTML=L.map(w=>{const v=affordOf(+w.price||0,w.name);return `<li><div class="wpic m-${v.k}">${monkey(v.k,true)}</div><div class="wt" data-wfill="${esc(w.id)}"><div class="t">${esc(w.name)}</div><div class="s num">${eur0(+w.price||0)} · <span class="chip" style="color:${CHIPC[v.k]};background:color-mix(in srgb,${CHIPC[v.k]} 14%,transparent)">${esc(v.c)}</span></div></div><button class="buy" data-buyw="${esc(w.id)}">Comprado</button><button class="del" data-delw="${esc(w.id)}" aria-label="Quitar deseo">×</button></li>`}).join('')||'<li style="display:block;border:0"><p class="hint">Aún no hay deseos apuntados.</p></li>'}
+ $('wishes').innerHTML=L.map(w=>{const v=affordOf(+w.price||0,w.name);return `<li><div class="wpic2" style="--c:${CHIPC[v.k]}"><span>${({fiesta:'✓',tranqui:'✓',preocupado:'⏳',rojo:'✕',dudoso:'?'})[v.k]||'•'}</span></div><div class="wt" data-wfill="${esc(w.id)}"><div class="t">${esc(w.name)}</div><div class="s num">${eur0(+w.price||0)} · <span class="chip" style="color:${CHIPC[v.k]};background:color-mix(in srgb,${CHIPC[v.k]} 14%,transparent)">${esc(v.c)}</span></div></div><button class="buy" data-buyw="${esc(w.id)}">Comprado</button><button class="del" data-delw="${esc(w.id)}" aria-label="Quitar deseo">×</button></li>`}).join('')||'<li style="display:block;border:0"><p class="hint">Aún no hay deseos apuntados.</p></li>'}
 function fillSettings(){['n0','n1'].forEach((id,i)=>$(id).value=cfg.names[i]||'');['s0','s1'].forEach((id,i)=>$(id).value=cfg.salaries[i]||'');$('split').value=cfg.split;$('splitF').value=cfg.splitF||cfg.split;$('cush').value=cushE();$('supE').value=superEst();renderFixed()}
 let draftFixed=[];
 const deOpts=v=>{const N=[$('n0').value||cfg.names[0],$('n1').value||cfg.names[1]];return [['ambos','De la casa'],['0','De '+N[0]],['1','De '+N[1]]].map(([k,l])=>`<option value="${k}" ${String(v)===k?'selected':''}>${esc(l)}</option>`).join('')};
