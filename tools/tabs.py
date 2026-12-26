@@ -32,6 +32,7 @@ rep(" // welcome\n"," window.__hub={free:Math.max(0,s.avail),inc:s.inc,prev:[0,1
 
 rep("inicio:cfg.inicio||NOW(),","inicio:cfg.inicio||NOW(),reparto:cfg.reparto||{},")
 rep(" window.__hub={"," window.__saveCfg=async p=>{const c={...cfg,...p};const ok=demo?true:await put('casa','config',c);if(demo){cfg=c;render()}return ok};window.__plan={key,now:NOW(),days:new Date(+key.slice(0,4),+key.slice(5,7),0).getDate(),cats:CATS.filter(c=>!c.old).map(c=>({id:c.id,n:c.n,e:c.e,c:c.c})),spent:(()=>{const o={};for(const x of s.m)if(x.kind==='gasto')o[x.cat]=(o[x.cat]||0)+x.amount;return o})(),hist:movs.filter(x=>x.kind==='gasto'&&x.date).map(x=>[x.date.slice(0,7),x.cat,+x.amount||0]),reparto:cfg.reparto||{},fix:s.fix,start:START(),prevs:previs.map(p=>({id:p.id,name:p.name,price:+p.price||0,fecha:p.fecha,who:N[p.who]||'',cuota:pCuota(p),got:pCuota(p)*Math.min(pMonths(p),Math.max(0,mDiff(p.desde,key)+1))})).sort((a,b)=>a.fecha.localeCompare(b.fecha))};\n window.__hub={")
+exec(open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/p7.py').read())
 
 CSS=r'''
 /* tabs noche */
@@ -311,9 +312,9 @@ body.apOpen .tabbar{transform:translate(-50%,140%);opacity:0}
 .list li{border-color:var(--line)!important}
 .press{transition:transform .15s}.press:active{transform:scale(.97)}
 '''
-import sys;sys.path.insert(0,''+__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'');from light import light_css
-CSS=CSS+open(''+__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/lightbase.txt').read()+light_css(CSS)
-s=s.replace('</style>',CSS+'</style>'+open(''+__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/themehead.txt').read(),1)
+import sys;sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'');from light import light_css
+CSS=CSS+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css7.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/lightbase.txt').read()+light_css(CSS)
+s=s.replace('</style>',CSS+'</style>'+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/themehead.txt').read(),1)
 JS=r'''<script>
 (()=>{const $=id=>document.getElementById(id);
 const g=document.createElement('div');g.className='glow';document.body.prepend(g);
@@ -445,6 +446,42 @@ V.plan.appendChild(document.querySelector('.afford'));V.plan.appendChild(cardOf(
 // Casa
 const st=$('settings');st.open=true;V.casa.appendChild(st);
 const ft=$('foot');if(ft)V.casa.appendChild(ft);
+// buscador
+{const vm=V.movs,hd=vm.querySelector('.vh');const sb=document.createElement('div');sb.className='srch';
+ sb.innerHTML='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="sq" placeholder="Buscar en todos los meses" autocomplete="off" enterkeyhint="search"><button type="button" class="sx" hidden aria-label="Borrar búsqueda">✕</button>';
+ const res=document.createElement('section');res.className='card sres';res.hidden=true;
+ hd.after(sb);sb.after(res);
+ const q=sb.querySelector('input'),sx=sb.querySelector('.sx');
+ const norm=t=>(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const run=()=>{const v=norm(q.value.trim());sx.hidden=!v;vm.classList.toggle('searching',!!v);res.hidden=!v;if(!v)return;const M=window.__mh;if(!M)return;
+  const num=/^\d+([.,]\d*)?$/.test(v)?v.replace(',','.'):null;const N=(M.cfg.names||[]).map(n=>n||'?').concat('Conjunta');
+  const lab=x=>x.kind==='gasto'?(M.CAT[x.cat]||M.CAT.otros):null;
+  const hits=M.movs.filter(x=>{const c=lab(x);const txt=norm([x.note,c&&c.n,x.kind==='ingreso'?'ingreso':'',N[x.who]].join(' '));if(num)return String(x.amount).startsWith(num)||String(x.amount.toFixed(2)).startsWith(num)||txt.includes(v);return txt.includes(v)}).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const tot=hits.filter(x=>x.kind==='gasto').reduce((a,x)=>a+x.amount,0);
+  let pm=null;const rows=hits.slice(0,60).map(x=>{const c=lab(x);const mm=(x.date||'').slice(0,7);let h='';if(mm!==pm){pm=mm;const d=new Date(mm+'-15');h=`<li class="day"><span>${d.toLocaleDateString('es-ES',{month:'long',year:'numeric'})}</span></li>`}
+   const ic=c?[c.e,c.c]:x.kind==='ingreso'?['💰','var(--money)']:['🤝','var(--mut)'];const t=x.note||(c?c.n:x.kind==='ingreso'?'Ingreso extra':'Movimiento');
+   const d=new Date(x.date+'T12:00').toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'});
+   return h+`<li class="mv"><span class="ic" style="background:color-mix(in srgb,${ic[1]} 14%,transparent)">${ic[0]}</span><div><div class="t">${M.esc(t)}</div><div class="s">${d} · ${M.esc(N[x.who]||'?')}</div></div><span class="amt num ${x.kind==='ingreso'?'in':''}">${x.kind==='ingreso'?'+':'−'}${M.eur(x.amount)}</span><span></span></li>`}).join('');
+  res.innerHTML=`<div class="sm"><span class="hint">${hits.length?hits.length+(hits.length===1?' resultado':' resultados'):'Nada encontrado'}</span>${tot?`<b class="num">−${M.eur(tot)}</b>`:''}</div><ul class="list">${rows}</ul>`};
+ q.addEventListener('input',run);sx.addEventListener('click',()=>{q.value='';run();q.focus()});window.__srch=run;}
+// resumen de fin de mes
+{const sc=document.createElement('section');sc.className='card sumCard';sc.hidden=true;const hc=V.inicio.querySelector('.heroCard');(hc||V.inicio.firstChild).after(sc);
+ const MN=k=>new Date(k+'-15').toLocaleDateString('es-ES',{month:'long'});const cap=t=>t[0].toUpperCase()+t.slice(1);
+ window.__renderSum=()=>{const M=window.__mh;if(!M)return;const now=M.NOW(),vk=M.key;let k=null,dis=false;
+  if(vk<now)k=vk;else if(vk===now&&new Date().getDate()<=10){k=M.addM(now,-1);dis=true}
+  const has=k&&M.movs.some(x=>(x.date||'').slice(0,7)===k);
+  if(!has||(dis&&localStorage.getItem('mhSum')===k)){sc.hidden=true;return}
+  const s=M.month(k),trial=k<M.START(),c=M.closeM(k),sav=trial?Math.max(0,s.free)/2:c.ahorro,meta=+(M.cfg.metaAhorro??400)||0;
+  const pk=M.addM(k,-1),pSp=M.movs.filter(x=>x.kind==='gasto'&&(x.date||'').slice(0,7)===pk).reduce((a,x)=>a+x.amount,0);
+  const bc={};for(const x of s.m)if(x.kind==='gasto')bc[x.cat]=(bc[x.cat]||0)+x.amount;const top=Object.entries(bc).sort((a,b)=>b[1]-a[1])[0];const tc=top?(M.CAT[top[0]]||M.CAT.otros):null;
+  const n=s.m.filter(x=>x.kind==='gasto').length;
+  const dPc=pSp>0?Math.round((s.spent-pSp)/pSp*100):null;
+  sc.innerHTML=(dis?'<button type="button" class="sx" aria-label="Cerrar">✕</button>':'')+`<div class="k">Resumen del mes</div><h3>${cap(MN(k))} en números</h3><div class="sumG">
+   <div class="w"><div style="display:flex;flex-direction:column;gap:3px"><span>${trial?'Habríais ahorrado (mes de prueba)':'Ahorrasteis'}</span><b class="num">${M.eur0(sav)}</b></div>${meta?`<small class="${sav>=meta?'ok':'ko'}" style="font-size:14px;font-weight:600;text-align:right">${sav>=meta?'Meta cumplida ✓':'Faltaron '+M.eur0(meta-sav)+'<br>para la meta'}</small>`:''}</div>
+   <div><span>Día a día</span><b class="num">${M.eur0(s.spent)}</b><small>${dPc==null?n+' gastos apuntados':(dPc>0?'↑ ':'↓ ')+Math.abs(dPc)+' % que en '+MN(pk)}</small></div>
+   <div><span>Donde más</span><b>${tc?tc.e+' '+M.esc(tc.n):'—'}</b><small>${top?M.eur0(top[1]):''}</small></div></div>`;
+  sc.hidden=false;const x=sc.querySelector('.sx');if(x)x.onclick=()=>{localStorage.setItem('mhSum',k);sc.hidden=true}};
+ window.__renderSum();}
 // selector de tema
 {const c=document.createElement('section');c.className='card thmCard';c.innerHTML='<h2>Aspecto</h2><p class="hint" style="margin:4px 0 0">Oscuro, claro estilo Apple o lo que tenga puesto el iPhone.</p><div class="thm" role="group" aria-label="Aspecto"><button type="button" data-th="oscuro">Oscuro</button><button type="button" data-th="claro">Claro</button><button type="button" data-th="auto">Auto</button></div>';
  V.casa.insertBefore(c,V.casa.querySelector('#settings'));
