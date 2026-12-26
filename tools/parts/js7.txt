@@ -13,7 +13,7 @@
   let pm=null;const rows=hits.slice(0,60).map(x=>{const c=lab(x);const mm=(x.date||'').slice(0,7);let h='';if(mm!==pm){pm=mm;const d=new Date(mm+'-15');h=`<li class="day"><span>${d.toLocaleDateString('es-ES',{month:'long',year:'numeric'})}</span></li>`}
    const ic=c?[c.e,c.c]:x.kind==='ingreso'?['💰','var(--money)']:['🤝','var(--mut)'];const t=x.note||(c?c.n:x.kind==='ingreso'?'Ingreso extra':'Movimiento');
    const d=new Date(x.date+'T12:00').toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'});
-   return h+`<li class="mv"><span class="ic" style="background:color-mix(in srgb,${ic[1]} 14%,transparent)">${ic[0]}</span><div><div class="t">${M.esc(t)}</div><div class="s">${d} · ${M.esc(N[x.who]||'?')}</div></div><span class="amt num ${x.kind==='ingreso'?'in':''}">${x.kind==='ingreso'?'+':'−'}${M.eur(x.amount)}</span><span></span></li>`}).join('');
+   return h+`<li class="mv${x.hasT?' hasT':''}" data-id="${M.esc(x.id)}"><span class="ic" style="background:color-mix(in srgb,${ic[1]} 14%,transparent)">${ic[0]}</span><div><div class="t">${M.esc(t)}</div><div class="s">${d} · ${M.esc(N[x.who]||'?')}</div></div><span class="amt num ${x.kind==='ingreso'?'in':''}">${x.kind==='ingreso'?'+':'−'}${M.eur(x.amount)}</span><span></span></li>`}).join('');
   res.innerHTML=`<div class="sm"><span class="hint">${hits.length?hits.length+(hits.length===1?' resultado':' resultados'):'Nada encontrado'}</span>${tot?`<b class="num">−${M.eur(tot)}</b>`:''}</div><ul class="list">${rows}</ul>`};
  q.addEventListener('input',run);sx.addEventListener('click',()=>{q.value='';run();q.focus()});window.__srch=run;}
 // resumen de fin de mes

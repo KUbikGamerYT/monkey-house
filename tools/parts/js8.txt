@@ -1,0 +1,86 @@
+// utilidades
+const mhK=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const mhAdd=(ds,n)=>{const d=new Date(ds+'T12:00');d.setDate(d.getDate()+n);return mhK(d)};
+const mhDays=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
+const mhSure=(b,txt,fn)=>{if(b.classList.contains('sure')){fn();return}b.classList.add('sure');const o=b.textContent;b.textContent=txt;setTimeout(()=>{b.classList.remove('sure');b.textContent=o},3000)};
+// exportar a excel
+{const c=document.createElement('section');c.className='card expCard';
+ c.innerHTML='<h2>Exportar a Excel</h2><p class="hint" style="margin:4px 0 0">Descarga los movimientos en un archivo que abren Excel y Numbers.</p><div class="thm" role="group" aria-label="Qué exportar"><button type="button" data-ex="mes">Este mes</button><button type="button" data-ex="ano">Este año</button><button type="button" data-ex="todo">Todo</button></div>';
+ V.casa.insertBefore(c,V.casa.querySelector('#settings'));
+ c.addEventListener('click',async e=>{const b=e.target.closest('[data-ex]');if(!b)return;const m=window.__mh;if(!m)return;const k=m.key,y=k.slice(0,4),w=b.dataset.ex;
+  const f=w==='mes'?x=>(x.date||'').startsWith(k):w==='ano'?x=>(x.date||'').startsWith(y):()=>true;
+  const N=[...(m.cfg.names||[]).map(n=>n||'?'),'Conjunta'],K={gasto:'Gasto',ingreso:'Ingreso',ahorro:'Ahorro',saldar:'Saldar'};
+  const q=v=>{v=String(v??'');return /[;"\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const rows=m.movs.filter(f).sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(x=>[(x.date||'').split('-').reverse().join('/'),K[x.kind]||x.kind,x.kind==='gasto'?(m.CAT[x.cat]||m.CAT.otros).n:'',x.note||'',((x.kind==='ingreso'?1:-1)*x.amount).toFixed(2).replace('.',','),N[x.who]||'',x.kind==='gasto'?(x.for==='ambos'?'Los dos':N[+x.for]||''):''].map((v,i)=>i===4?v:q(v)).join(';'));
+  if(!rows.length){m.toast('No hay movimientos en ese periodo');return}
+  const csv='\ufeff'+['Fecha;Tipo;Categoría;Concepto;Importe (€);Pagó;Para',...rows].join('\r\n');
+  const name='monkey-house-'+(w==='mes'?k:w==='ano'?y:'todo')+'.csv',file=new File([csv],name,{type:'text/csv'});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(err){if(err&&err.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)});}
+// resumen del año
+{const ap=document.querySelector('.ppan[data-p=ahorro]');const bt=document.createElement('button');bt.type='button';bt.className='pbtn';bt.textContent='Ver el resumen del año';if(ap)ap.appendChild(bt);
+ const open=()=>{const m=window.__mh;if(!m)return;const y=m.key.slice(0,4),now=m.NOW(),st=m.START(),meta=+(m.cfg.metaAhorro??400)||0;
+  const L='EFMAMJJASOND';const ks=[...Array(12)].map((_,i)=>y+'-'+String(i+1).padStart(2,'0'));
+  const D=ks.map(k=>{const has=m.movs.some(x=>(x.date||'').startsWith(k));if(k>now||(k<st&&!has))return{k,v:null};const s=m.month(k),closed=k<now,trial=k<st;
+   return{k,v:closed?(trial?Math.max(0,s.free)/2:m.closeM(k).ahorro):Math.max(0,s.avail)/2,pj:!closed,tr:trial,sp:s.spent}});
+  const real=D.filter(d=>d.v!=null&&!d.pj&&!d.tr),tot=real.reduce((a,d)=>a+d.v,0),pj=D.find(d=>d.pj&&d.v!=null);
+  const mx=Math.max(1,...D.map(d=>d.v||0)),best=real.slice().sort((a,b)=>b.v-a.v)[0];
+  const sp=D.reduce((a,d)=>a+(d.sp||0),0),nm=D.filter(d=>d.sp!=null).length;
+  const bc={};for(const x of m.movs)if(x.kind==='gasto'&&(x.date||'').startsWith(y))bc[x.cat]=(bc[x.cat]||0)+x.amount;
+  const top=Object.entries(bc).sort((a,b)=>b[1]-a[1]).slice(0,4),tm=top.length?top[0][1]:1;
+  const MN=k=>new Date(k+'-15').toLocaleDateString('es-ES',{month:'long'});
+  const w=document.createElement('div');w.className='yr';
+  w.innerHTML=`<div class="yt"><div class="w"><span>Ahorrado en ${y}</span><b class="num">${m.eur0(tot)}</b><small>${real.length?real.length+(real.length===1?' mes cerrado':' meses cerrados'):'Aún no hay meses cerrados'}${pj?' · este mes van '+m.eur0(pj.v)+' previstos':''}</small></div>
+   <div><span>Meta cumplida</span><b class="num">${real.filter(d=>d.v>=meta).length} de ${real.length}</b><small>meses</small></div>
+   <div><span>Mejor mes</span><b>${best?MN(best.k):'—'}</b><small>${best?m.eur0(best.v):''}</small></div>
+   <div><span>Día a día</span><b class="num">${m.eur0(sp)}</b><small>${nm?'unos '+m.eur0(sp/nm)+' al mes':''}</small></div>
+   <div><span>Media de ahorro</span><b class="num">${real.length?m.eur0(tot/real.length):'—'}</b><small>al mes</small></div></div>
+   <div class="ybars">${D.map((d,i)=>`<div><i class="${d.v==null?'no':d.pj?'pj':d.tr?'tr':''}" style="height:${d.v==null?3:Math.max(3,d.v/mx*100)}%;animation-delay:${i*40}ms" title="${d.v==null?'':m.eur0(d.v)}"></i><small>${L[i]}</small></div>`).join('')}</div>
+   <div class="yleg"><span><i style="background:var(--money)"></i>Ahorrado</span>${pj?'<span><i style="background:repeating-linear-gradient(45deg,var(--money) 0 3px,transparent 3px 6px)"></i>Este mes (previsto)</span>':''}${D.some(d=>d.tr)?'<span><i style="background:var(--fix)"></i>Mes de prueba</span>':''}</div>
+   <h3>En qué se os fue más</h3>${top.length?top.map(([c,v])=>{const k=m.CAT[c]||m.CAT.otros;return `<div class="ycat"><span class="e">${k.e}</span><span class="n">${m.esc(k.n)}</span><b class="num">${m.eur0(v)}</b><span class="br"><i style="width:${v/tm*100}%;background:${k.c}"></i></span></div>`}).join(''):'<p class="hint">Sin gastos este año.</p>'}`;
+  window.__sh[0]('Resumen de '+y,w)};
+ bt.onclick=open;}
+// retos de ahorro
+{const rc=document.createElement('section');rc.className='card retCard';const mb=V.inicio.querySelector('#metaBox');const anchor=mb?mb.closest('.card')||mb:V.inicio.lastChild;anchor.after(rc);
+ let retos=[],sub=false;
+ const demoR=()=>{const t=mhK(new Date());return[{id:'r1',name:'Una semana sin comer fuera',cat:'comer',days:7,start:mhAdd(t,-3),t:3},{id:'r2',name:'Diez días sin ocio',cat:'ocio',days:10,start:mhAdd(t,-25),t:2},{id:'r3',name:'Una semana sin compras para casa',cat:'casa',days:7,start:mhAdd(t,-12),t:1}]};
+ const st=(r,m)=>{const end=mhAdd(r.start,r.days),t=mhK(new Date());const f=m.movs.filter(x=>x.kind==='gasto'&&x.cat===r.cat&&x.date>=r.start&&x.date<end).sort((a,b)=>a.date.localeCompare(b.date))[0];
+  if(f)return{s:'ko',f};if(t>=end)return{s:'ok'};const el=Math.max(0,mhDays(r.start,t))+1;return{s:'on',el:Math.min(el,r.days),left:r.days-el+1}};
+ const draw=()=>{const m=window.__mh;if(!m)return;
+  if(m.demo)retos=demoR();else if(m.db&&!sub){sub=true;m.db.collection('retos').onSnapshot(s=>{retos=s.docs.map(d=>({...d.data(),id:d.id}));draw()},()=>{})}else if(!m.db&&!m.demo)retos=[];
+  const R=retos.map(r=>({r,x:st(r,m)})).sort((a,b)=>(a.x.s==='on'?0:1)-(b.x.s==='on'?0:1)||(b.r.t||0)-(a.r.t||0));
+  const on=R.filter(o=>o.x.s==='on'),done=R.filter(o=>o.x.s!=='on').slice(0,3);
+  const fd=d=>new Date(d+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'});
+  rc.innerHTML=`<div class="head2"><h2>Retos</h2><button type="button" class="add">+ Nuevo reto</button></div>`+([...on,...done].map(({r,x})=>{const c=m.CAT[r.cat]||m.CAT.otros;const p=x.s==='on'?Math.round(x.el/r.days*100):100;
+   const sub2=x.s==='on'?`Día ${x.el} de ${r.days} · ${x.left===1?'último día':'quedan '+x.left+' días'}`:x.s==='ok'?'🏆 ¡Conseguido! El mono está orgulloso':`Se rompió el ${fd(x.f.date)}${x.f.note?' ('+m.esc(x.f.note)+')':''}`;
+   return `<div class="rt ${x.s}" data-r="${m.esc(r.id)}" style="--c:${x.s==='ko'?'var(--fix)':x.s==='ok'?'var(--free)':c.c};--p:${p}"><span class="rr"><span>${x.s==='ok'?'🏆':c.e}</span></span><div><div class="n">${m.esc(r.name)}</div><small>${sub2}</small></div><button type="button" class="rx" data-rx="${m.esc(r.id)}" aria-label="Quitar reto">✕</button></div>`}).join('')||'<p class="hint" style="margin:0">Proponeos un reto, por ejemplo una semana sin comer fuera. Si no apuntáis ningún gasto de esa categoría, lo conseguís.</p>');
+  for(const {r,x} of R)if(x.s==='ok'&&!localStorage.getItem('mhCel-'+r.id)){localStorage.setItem('mhCel-'+r.id,'1');if(!m.demo){m.toast('🎉 ¡Reto conseguido: '+r.name+'!');const el=rc.querySelector(`[data-r="${CSS.escape(r.id)}"]`);if(el)el.classList.add('cel')}}};
+ const PRE=[['comer',7,'Una semana sin comer fuera'],['ocio',7,'Una semana sin ocio de pago'],['casa',14,'Dos semanas sin compras para casa'],['otros',30,'Un mes sin caprichos (Otros)']];
+ const newR=()=>{const m=window.__mh;const w=document.createElement('div');w.className='rnew';const cats=Object.values(m.CAT).filter(c=>!c.old);
+  w.innerHTML=`<div class="pre">${PRE.map(([c,d,n],i)=>`<button type="button" data-pi="${i}"><span>${(m.CAT[c]||m.CAT.otros).e}</span><div>${n}<small>Empieza hoy · ${d} días</small></div></button>`).join('')}</div><h3>O uno a vuestra medida</h3><div class="cr"><label class="f">Sin gastar en<select id="rCat">${cats.map(c=>`<option value="${c.id}">${c.e} ${m.esc(c.n)}</option>`).join('')}</select></label><label class="f">Durante<select id="rDays"><option value="3">3 días</option><option value="7" selected>1 semana</option><option value="14">2 semanas</option><option value="30">1 mes</option></select></label></div><button type="button" class="go" id="rGo">Empezar reto</button>`;
+  const save=async(cat,days,name)=>{const ok=await m.put('retos',m.uid(),{name,cat,days,start:mhK(new Date()),t:Date.now()});if(ok){window.__sh[1]();m.toast('Reto en marcha. ¡A por ello!')}};
+  w.addEventListener('click',e=>{const b=e.target.closest('[data-pi]');if(b){const [c,d,n]=PRE[+b.dataset.pi];save(c,d,n)}});
+  w.querySelector('#rGo').onclick=()=>{const c=w.querySelector('#rCat').value,d=+w.querySelector('#rDays').value;const cn=(m.CAT[c]||m.CAT.otros).n.toLowerCase();const dl={3:'Tres días',7:'Una semana',14:'Dos semanas',30:'Un mes'}[d];save(c,d,`${dl} sin ${cn}`)};
+  window.__sh[0]('Nuevo reto',w)};
+ rc.addEventListener('click',e=>{if(e.target.closest('.add')){newR();return}const x=e.target.closest('[data-rx]');if(x){const m=window.__mh;mhSure(x,'¿Quitar?',()=>m.del('retos',x.dataset.rx))}});
+ const prev=window.__renderSum;window.__renderSum=()=>{prev&&prev();draw()};draw();}
+// detalle del movimiento y foto del ticket
+{const shrink=file=>new Promise((res,rej)=>{const img=new Image();const u=URL.createObjectURL(file);img.onload=()=>{let w=img.naturalWidth,h=img.naturalHeight;const s=Math.min(1,1100/Math.max(w,h));w=Math.round(w*s);h=Math.round(h*s);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(u);let q=.72,d=c.toDataURL('image/jpeg',q);while(d.length>800000&&q>.3){q-=.12;d=c.toDataURL('image/jpeg',q)}res(d)};img.onerror=()=>{URL.revokeObjectURL(u);rej()};img.src=u});
+ const local={};
+ const open=id=>{const m=window.__mh;if(!m)return;const x=m.movs.find(y=>y.id===id);if(!x)return;const N=[...(m.cfg.names||[]).map(n=>n||'?'),'Cuenta conjunta'];
+  const c=x.kind==='gasto'?(m.CAT[x.cat]||m.CAT.otros):null,ic=c?[c.e,c.c]:x.kind==='ingreso'?['💰','var(--money)']:['🤝','var(--mut)'];
+  const t=x.note||(c?c.n:x.kind==='ingreso'?'Ingreso extra':'Movimiento');
+  const d=new Date(x.date+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+  const w=document.createElement('div');w.className='mvd';
+  w.innerHTML=`<div class="mvh"><span class="ic" style="background:color-mix(in srgb,${ic[1]} 16%,transparent)">${ic[0]}</span><div><b class="t">${m.esc(t)}</b><small>${d}<br>${m.esc(N[x.who]||'?')}${x.kind==='gasto'?' · '+(x.for==='ambos'?'para los dos':'solo '+m.esc(N[+x.for]||'')):''}${c&&x.note?' · '+m.esc(c.n):''}</small></div><span class="amt num">${x.kind==='ingreso'?'+':'−'}${m.eur(x.amount)}</span></div>
+   <div class="tk" id="tkB">Sin foto del ticket</div><div class="acts"><label class="pbtn alt" id="tkL">📷 <span>Añadir foto del ticket</span><input type="file" accept="image/*" hidden id="tkF"></label><button type="button" class="rm" id="tkR" hidden>Quitar la foto</button></div>`;
+  const box=w.querySelector('#tkB'),lb=w.querySelector('#tkL span'),rm=w.querySelector('#tkR');
+  const show=src=>{if(src){box.innerHTML=`<img alt="Foto del ticket" src="${src}">`;box.classList.add('has');lb.textContent='Cambiar la foto';rm.hidden=false}else{box.textContent='Sin foto del ticket';box.classList.remove('has');lb.textContent='Añadir foto del ticket';rm.hidden=true}};
+  if(local[id])show(local[id]);else if(x.hasT&&m.db){box.textContent='Cargando foto…';m.db.collection('tickets').doc(id).get().then(s=>show(s.exists?s.data().img:null)).catch(()=>{box.textContent='No se pudo cargar la foto'})}
+  const {id:_i,...rest}=x;
+  w.querySelector('#tkF').onchange=async e=>{const f=e.target.files[0];if(!f)return;box.textContent='Preparando foto…';let src;try{src=await shrink(f)}catch(err){box.textContent='No se pudo leer la foto';return}
+   if(m.demo){local[id]=src;show(src);m.toast('Modo ejemplo: la foto no se guarda');return}
+   const ok=await m.put('tickets',id,{img:src,t:Date.now()});if(ok){if(!x.hasT)await m.put('movs',id,{...rest,hasT:true});show(src);m.toast('Foto guardada')}else show(null)};
+  rm.onclick=()=>mhSure(rm,'¿Seguro? Toca otra vez',async()=>{if(m.demo){delete local[id];show(null);return}await m.del('tickets',id);await m.put('movs',id,{...rest,hasT:false});show(null)});
+  window.__sh[0]('Movimiento',w)};
+ document.addEventListener('click',e=>{const li=e.target.closest('.list li.mv[data-id]');if(!li||e.target.closest('button,a,input,label'))return;open(li.dataset.id)});}
