@@ -377,6 +377,29 @@ input,select{background:rgba(255,255,255,.06)!important;border:1px solid var(--l
 .pieF span{font-size:12px;color:var(--mut);display:flex;flex-direction:column}.pieF b{font-size:16px;color:var(--ink);font-weight:650}
 .pieCard .legend{margin-top:16px!important;gap:8px 14px!important}
 .pieCard .figs,.pieCard #vine{display:none!important}
+/* compact money list */
+.saveRow{display:block!important;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:6px 18px!important;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.saveRow .sv{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center;min-height:0!important;background:none!important;border:0!important;border-radius:0!important;padding:14px 0!important;backdrop-filter:none!important;border-top:1px solid var(--line)!important}
+.saveRow .sv:not([hidden])~.sv{border-top:1px solid var(--line)!important}
+.saveRow .sv:first-child,.saveRow .sv[hidden]+.sv{border-top:0!important}
+.saveRow .sv span{grid-column:1;font-size:15px!important;color:var(--ink)!important}
+.saveRow .sv small{grid-column:1;font-size:12px}
+.saveRow .sv b{grid-column:2;grid-row:1/span 2;font-size:22px!important;text-align:right}
+.saveRow .sv:last-child:nth-child(even){grid-column:auto}
+.pp>div{padding:14px 16px!important}.pp small{font-size:12px;line-height:1.35}
+.saveRow .sv[hidden]{display:none!important}
+/* cuentas claras aire */
+.aport{padding:18px!important;margin-bottom:20px!important;border-radius:20px!important;background:rgba(255,255,255,.05)!important}
+.aport h3{margin-bottom:12px!important;line-height:1.3}
+.aport .r{padding:10px 0!important;flex-wrap:wrap}
+.aport .r+.r{border-top:1px solid var(--line)}
+.per{gap:16px!important;margin-bottom:20px!important}
+.per>div{padding:18px!important;border-radius:20px!important;background:rgba(255,255,255,.05)!important}
+.per h3{margin-bottom:12px!important}
+.per p{padding:5px 0;font-size:14.5px!important}
+.per p.q{margin-top:10px!important;padding-top:12px!important}
+.owe{margin:4px 0 10px!important;line-height:1.3}
+#splitHint{line-height:1.55}
 /* tab bar */
 .tabbar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:42;width:min(560px,calc(100% - 24px));display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:8px;border-radius:30px;background:rgba(28,26,38,.72);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(26px) saturate(1.6);-webkit-backdrop-filter:blur(26px) saturate(1.6);box-shadow:0 18px 40px -12px rgba(0,0,0,.7);transition:transform .35s var(--ease),opacity .25s}
 body.apOpen .tabbar{transform:translate(-50%,140%);opacity:0}
