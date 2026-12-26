@@ -1,0 +1,24 @@
+/* retoques: números redondeados, inicio, confeti, saludo */
+.num,.bigN,.hmN,.sv b,.pp b,.ht b,.sumG b,.yr .yt b,.am .tot b,.bring b,.sring b,.cg b,.ct b,.tot b{font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif!important;font-variant-numeric:tabular-nums}
+.heroCard .heroGrid{grid-template-columns:minmax(0,1fr) 78px!important;align-items:start!important}
+.heroCard .portrait{order:2;max-width:78px!important;width:78px;border-radius:50%!important;overflow:hidden;box-shadow:0 0 0 3px color-mix(in srgb,var(--money) 55%,transparent),0 10px 24px -10px rgba(0,0,0,.6)!important}
+.heroCard .sub{display:none!important}
+.hmK{font-size:14px;color:var(--mut);font-weight:600;margin:0 0 2px}
+.hmN{font-size:clamp(40px,12vw,54px);font-weight:800;letter-spacing:-.035em;line-height:1.02;color:var(--money)}
+.hmN.neg{color:var(--red)}
+.hmS{font-size:13px;color:var(--mut);margin:4px 0 0}
+.heroCard .say{font-size:15px!important;font-weight:600!important;line-height:1.35!important;margin:14px 0 0!important;padding:10px 14px;border-radius:16px 16px 16px 4px;background:var(--soft);border:1px solid var(--line);position:relative}
+.moodChip{order:3;grid-column:2;justify-self:center!important;font-size:11px;font-weight:700;color:var(--mut);text-align:center;margin-top:-6px;line-height:1.2}
+.brand h1 small.gr{display:block!important;font-size:12px;font-weight:500;color:var(--mut);letter-spacing:0}
+.brand h1{line-height:1.15}
+.cfx{position:fixed;inset:0;pointer-events:none;z-index:120;overflow:hidden}
+.cfx i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;opacity:.95;animation:cfx var(--d) cubic-bezier(.25,.6,.4,1) forwards}
+@keyframes cfx{to{transform:translate3d(var(--x),110vh,0) rotate(var(--r));opacity:.9}}
+.tabbar .plus.pop{animation:pop .7s var(--ease)}
+@keyframes pop{0%{transform:scale(1)}25%{transform:scale(1.25) rotate(90deg)}55%{transform:scale(.92) rotate(180deg)}100%{transform:scale(1) rotate(180deg)}}
+.tabbar .plus.pop::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--money);animation:ring .7s ease-out forwards}
+@keyframes ring{from{opacity:.9;transform:scale(.8)}to{opacity:0;transform:scale(1.6)}}
+.tabbar .plus{position:relative}
+.pieN{color:var(--ink)!important}
+.heroCard .heroGrid>div:not(.portrait):not(.moodChip){grid-row:1/span 2}
+.moodChip{grid-row:2;align-self:start;margin-top:8px}

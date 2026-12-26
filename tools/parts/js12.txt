@@ -1,0 +1,19 @@
+// confeti
+window.__confetti=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('div');c.className='cfx';const cols=['#ffc94d','#ff7f66','#8f7dff','#7ee0b5','#5b9dff','#ff6fa8'];
+ for(let i=0;i<70;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];p.style.setProperty('--x',(Math.random()*160-80)+'px');p.style.setProperty('--r',(Math.random()*900-450)+'deg');p.style.setProperty('--d',(1.6+Math.random()*1.4)+'s');p.style.animationDelay=Math.random()*.35+'s';if(i%3===0){p.style.width='8px';p.style.height='8px';p.style.borderRadius='50%'}c.appendChild(p)}
+ document.body.appendChild(c);setTimeout(()=>c.remove(),3600)};
+// inicio con el dinero primero + saludo
+{const hc=V.inicio.querySelector('.heroCard');const tx=hc&&hc.querySelector('#moodTitle');
+ if(tx){const hm=document.createElement('div');hm.innerHTML='<p class="hmK">Os quedan libres</p><div class="hmN num" id="hmN"></div><p class="hmS" id="hmS"></p>';tx.before(...hm.children);
+  const mc=document.createElement('div');mc.className='moodChip';mc.id='moodChip';hc.querySelector('.heroGrid').appendChild(mc)}
+ const h1=document.querySelector('.brand h1');
+ const greet=()=>{const h=new Date().getHours();const g=h>=6&&h<13?'Buenos días':h<21&&h>=13?'Buenas tardes':'Buenas noches';if(h1)h1.innerHTML=g+'<small class="gr">Monkey House</small>'};
+ const upd=()=>{greet();const m=window.__mh,hb=window.__hub;if(!m||!hb)return;const s=m.month(m.key);const now=m.NOW(),k=m.key;const ml=new Date(k+'-15').toLocaleDateString('es-ES',{month:'long'});
+  const n=document.getElementById('hmN');if(n){const v=m.eur0(s.avail);if(n.textContent!==v)n.textContent=v;n.classList.toggle('neg',s.avail<0)}
+  const d=new Date(),left=new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate()+1;
+  const hs=document.getElementById('hmS');if(hs)hs.textContent=k===now&&s.avail>0?`en ${ml} · unos ${m.eur0(s.avail/left)} al día`:k<now?`así cerró ${ml}`:`en ${ml}`;
+  const mc=document.getElementById('moodChip'),mn=document.getElementById('moodName');if(mc&&mn)mc.textContent=mn.textContent;
+  // meta cumplida: confeti una vez por mes, al ver el resumen
+  const sc=document.querySelector('.sumCard:not([hidden]) .ok');const sk=sc&&document.querySelector('.sumCard h3')?.textContent;if(sk&&!localStorage.getItem('mhCelM-'+sk)&&!m.demo){localStorage.setItem('mhCelM-'+sk,'1');setTimeout(window.__confetti,500)}};
+ const prev=window.__renderSum;window.__renderSum=()=>{prev&&prev();upd()};upd();
+ const plus=document.querySelector('.tabbar .plus'),fm=document.getElementById('form');if(fm&&plus)fm.addEventListener('submit',()=>setTimeout(()=>{if(!document.body.classList.contains('apOpen')){plus.classList.remove('pop');void plus.offsetWidth;plus.classList.add('pop');setTimeout(()=>plus.classList.remove('pop'),750)}},450));}
