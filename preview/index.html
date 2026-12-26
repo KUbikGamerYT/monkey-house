@@ -526,6 +526,12 @@ input,select{background:rgba(255,255,255,.06)!important;border:1px solid var(--l
 .rp .ci{position:relative;overflow:hidden;isolation:isolate;min-height:64px}
 .rp .ci input{background:rgba(20,19,26,.55)!important}
 .rp .tot{position:relative;overflow:hidden;isolation:isolate}
+.segRow{display:flex;align-items:center;gap:10px;margin-bottom:0}.segRow[hidden],.hub[hidden]{display:none!important}
+.segRow .pseg{flex:1;margin:0}
+.pbk{all:unset;cursor:pointer;flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid var(--line);font-size:26px;line-height:1;color:var(--ink);padding-bottom:3px;box-sizing:border-box}
+.pbk:active{transform:scale(.92)}
+.view[data-v=plan]{display:none}.view[data-v=plan].on{display:grid;gap:16px}.view[data-v=plan].on>*{margin:0}
+.pseg button{font-size:13px}.segRow .pseg{grid-template-columns:.85fr 1.35fr 1fr 1fr}
 /* tab bar */
 .tabbar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:42;width:min(560px,calc(100% - 24px));display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:8px;border-radius:30px;background:rgba(28,26,38,.72);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(26px) saturate(1.6);-webkit-backdrop-filter:blur(26px) saturate(1.6);box-shadow:0 18px 40px -12px rgba(0,0,0,.7);transition:transform .35s var(--ease),opacity .25s}
 body.apOpen .tabbar{transform:translate(-50%,140%);opacity:0}
@@ -1096,6 +1102,20 @@ V.plan.appendChild(document.querySelector('.afford'));V.plan.appendChild(cardOf(
  const replay=root=>root.querySelectorAll('.rg').forEach(r=>{const v=r.style.getPropertyValue('--pp');r.style.transition='none';r.style.setProperty('--pp',0);r.offsetWidth;r.style.transition='';requestAnimationFrame(()=>requestAnimationFrame(()=>r.style.setProperty('--pp',v)))});
  const showP=(k,anim=true)=>{curP=k;P.forEach(x=>pan[x].hidden=x!==k);seg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p===k));const b=seg.querySelector(`[data-p="${k}"]`);ind.style.width=b.offsetWidth+'px';ind.style.transform=`translateX(${b.offsetLeft-5}px)`;if(anim){replay(pan[k]);countUp(pan[k],true)}};
  seg.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)showP(b.dataset.p)});
+ // hub (portada de Plan)
+ const HI={mes:'<path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/>',prev:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',ahorro:'<path d="M5 11a7 6 0 0 1 12.5-3.5H20v4l-2 1.2V16h-3v2h-3v-2H9v2H6v-3.3A6 6 0 0 1 5 11z"/><circle cx="15.5" cy="10.5" r=".6"/>',deseos:'<rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M3.5 13h17M12 9v11M12 9S10.5 4 8 4.6 7.4 9 12 9zm0 0s1.5-5 4-4.4.6 4.4-4 4.4z"/>',meta:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>'};
+ const HT=[['mes','Mes','#ff7f66'],['prev','Previsiones','#5b9dff'],['ahorro','Ahorro','#2ec58f'],['deseos','Deseos','#8f7dff'],['meta','Meta de ahorro','#ffc94d']];
+ const hub=document.createElement('div');hub.className='hub';
+ hub.innerHTML=HT.map(([k,n,c])=>`<button class="ht${k==='meta'?' wide':''}" type="button" data-h="${k}" style="--c:${c}">${k==='meta'?'':`<h3>${n}</h3>`}<span class="hr rg"><span><svg viewBox="0 0 24 24">${HI[k]}</svg></span></span>${k==='meta'?`<div><h3>${n}</h3><b class="num" data-v></b><small data-l></small></div>`:`<b class="num" data-v></b><small data-l></small>`}</button>`).join('');
+ const segRow=document.createElement('div');segRow.className='segRow';const bk=document.createElement('button');bk.type='button';bk.className='pbk';bk.setAttribute('aria-label','Volver');bk.textContent='‹';
+ seg.replaceWith(segRow);segRow.append(bk,seg);pv.insertBefore(hub,segRow);
+ let inHub=true;
+ const goHub=()=>{inHub=true;hub.hidden=false;segRow.hidden=true;P.forEach(x=>pan[x].hidden=true);replay(hub);countUp(hub,true)};
+ const goPan=k=>{inHub=false;hub.hidden=true;segRow.hidden=false;scrollTo({top:0,behavior:'instant'});showP(k)};
+ hub.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b)goPan(b.dataset.h==='meta'?'ahorro':b.dataset.h)});
+ bk.onclick=goHub;
+ const hset=(k,v,l,p)=>{const b=hub.querySelector(`[data-h="${k}"]`);const V=b.querySelector('[data-v]');if(V.textContent!==v)V.textContent=v;b.querySelector('[data-l]').textContent=l;ringSet(b.querySelector('.hr'),p)};
+
  addEventListener('resize',()=>showP(curP,false));
  // sheet
  const sh=document.createElement('div');sh.className='msheet';sh.innerHTML='<div class="in"><div class="mh"><h2></h2><button class="mx" type="button" aria-label="Cerrar">×</button></div><div class="mb"></div></div>';document.body.appendChild(sh);
@@ -1124,11 +1144,17 @@ V.plan.appendChild(document.querySelector('.afford'));V.plan.appendChild(cardOf(
   const cats=d.cats.filter(c=>(d.spent[c.id]||0)>0||(+d.reparto[c.id]||0)>0).sort((a,b)=>(d.spent[b.id]||0)-(d.spent[a.id]||0));
   $('pmCats').innerHTML=cats.map(c=>{const s=d.spent[c.id]||0,b=+d.reparto[c.id]||0,over=b&&s>b;return `<div class="cg wbox${over?' over':''}" style="--c:${c.c};--wc:${over?'#ff6b5e':c.c};--lv:${b?Math.min(100,s/b*100):0}"><i class="wv"></i><i class="wv b"></i><div class="h"><span>${c.e}</span>${esc(c.n)}</div><b class="num">${f2(s)}</b><small>${b?(over?f2(s-b)+' de más':'quedan '+f2(b-s)):'sin repartir'}</small></div>`}).join('')||'<p class="hint">Aún no hay gastos este mes.</p>';
   tlW.innerHTML=d.prevs.length?d.prevs.map((p,i)=>{const now=p.fecha<=d.now||i===0&&p.fecha<=addMonthKey(d.now,1);const pc=p.price?Math.min(100,p.got/p.price*100):0;return `<div class="tl${p.fecha<=d.now?' now':''}" style="margin-bottom:12px"><div class="bd"><b>${mon(p.fecha)}</b><small>${p.fecha<=d.now?'ahora':p.fecha.slice(0,4)}</small></div><div class="cd"><div class="r1"><span>${esc(p.name)}</span><b class="num">${f0(p.price)}</b></div><div class="pb2"><i style="width:${pc}%"></i></div><div class="r2"><span class="num">${f0(p.got)} apartados · ${f2(p.cuota)}/mes<br>${esc(p.who)}</span><button type="button" data-dp="${esc(p.id)}" aria-label="Quitar">×</button></div></div></div>`}).join(''):'<div class="card"><p class="hint">Sin previsiones todavía. Añadid una abajo: la app reparte el coste entre los meses que faltan.</p></div>';
+  {const nw=(h.wishes||[]).length,okw=(h.wishes||[]).filter(k=>k==='fiesta'||k==='tranqui').length;
+   hset('mes',f2(left),rt>0?'os quedan':'libres este mes',pct);
+   hset('prev',f0(h.prev),h.prev?'este mes':'sin previsiones',d.prevs.length?d.prevs.reduce((a,p)=>a+(p.price?Math.min(1,p.got/p.price):0),0)/d.prevs.length*100:0);
+   hset('ahorro',f0(h.saved),'ahorrado',m[0]?m[1]/m[0]*100:0);
+   hset('deseos',String(nw),nw?(okw===1?'1 ya se puede':okw+' ya se pueden'):'aún no hay',nw?okw/nw*100:0);
+   hset('meta',m[0]?f0(m[0]):'—',m[0]?(m[1]>=m[0]-.5?'al mes · vais cumpliendo ✓':'al mes · faltan '+f0(m[0]-m[1])):'poned una meta en Casa',m[0]?m[1]/m[0]*100:0)}
   $('paGoal').textContent=m[0]?f0(m[0]):'—';$('paGoalL').textContent=m[0]?'meta de '+(m[3]||'este mes'):'sin meta';ringSet(sr.querySelector('.rg'),m[0]?m[1]/m[0]*100:0);
   const T=$('paTot');if(T.textContent!==f0(h.saved))T.textContent=f0(h.saved);const ok=m[1]>=m[0]-.5;const ch=$('paChip');ch.className='mchip '+(ok?'ok':'no');ch.textContent=m[0]?(ok?'Vais cumpliendo ✓':'Os faltan '+f0(m[0]-m[1])):'Poned una meta en Casa'};
  const oldHub=window.updHub;window.updHub=()=>{oldHub&&oldHub();window.updPlan()};
- window.__planClose=()=>{};window.__planReplay=()=>showP(curP);
- window.updPlan();showP('mes',false);}
+ window.__planClose=()=>{};window.__planReplay=()=>goHub();
+ window.updPlan();P.forEach(x=>pan[x].hidden=true);segRow.hidden=true;}
 
 // Casa
 const st=$('settings');st.open=true;V.casa.appendChild(st);
