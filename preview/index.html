@@ -442,6 +442,24 @@ input,select{background:rgba(255,255,255,.06)!important;border:1px solid var(--l
 .mbar i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,#8f7dff,#7ee0b5);transition:width 1s var(--ease)}
 .mbar.no i{background:linear-gradient(90deg,#ff7f66,#ffc94d)}
 .mfoot{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}.mfoot b{color:var(--ink);font-weight:650}
+/* plan hub */
+.hub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ht{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 12px 20px;border-radius:28px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,rgba(255,255,255,.04)),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);transition:transform .15s;-webkit-tap-highlight-color:transparent}
+.ht:active{transform:scale(.96)}
+.ht h3{font-size:17px;font-weight:650;margin:0 0 14px}
+.hr{--pp:0;width:116px;height:116px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--pp)*1%),color-mix(in srgb,var(--c) 28%,transparent) 0);transition:--pp 1.2s var(--ease)}
+.hr span{width:90px;height:90px;border-radius:50%;background:#17161e;display:grid;place-items:center;color:var(--c)}
+.hr svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ht b{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:16px;line-height:1.1}
+.ht small{font-size:13px;color:var(--mut);margin-top:4px}
+.ht.wide{grid-column:1/-1;flex-direction:row;text-align:left;gap:18px;padding:18px 20px}
+.ht.wide .hr{width:96px;height:96px;flex:none}.ht.wide .hr span{width:74px;height:74px}.ht.wide .hr svg{width:28px;height:28px}
+.ht.wide h3{margin:0}.ht.wide b{margin-top:2px}
+.ht.wide>div{display:flex;flex-direction:column}
+.pdet[hidden],.hubW[hidden]{display:none!important}
+.pback{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--money);font-weight:600;font-size:16px;padding:0 2px 14px;margin-top:-4px}
+@media(prefers-reduced-motion:no-preference){.pdet:not([hidden])>*{animation:slin .45s var(--ease) both}@keyframes slin{from{opacity:0;transform:translateX(30px)}}}
+.pstore{display:none}.pdet .wish{border-top:0!important;margin-top:0!important;padding-top:0!important}
 /* tab bar */
 .tabbar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:42;width:min(560px,calc(100% - 24px));display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:8px;border-radius:30px;background:rgba(28,26,38,.72);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(26px) saturate(1.6);-webkit-backdrop-filter:blur(26px) saturate(1.6);box-shadow:0 18px 40px -12px rgba(0,0,0,.7);transition:transform .35s var(--ease),opacity .25s}
 body.apOpen .tabbar{transform:translate(-50%,140%);opacity:0}
@@ -784,6 +802,7 @@ function render(){
  {const ks=[...Array(6)].map((_,i)=>addM(NOW(),i-5)),vals=ks.map(k=>k<START()?null:k<NOW()?closeM(k).ahorro:savingsNow(k).max);
   const mx=Math.max(...vals.map(v=>v||0),1),H=140;$('sTitle').textContent=`Ahorro variable mes a mes · total ${eur0(totalSaved())}`;
   $('sbars').innerHTML=ks.map((k,i)=>{const v=vals[i],lbl=new Date(k+'-15').toLocaleDateString('es-ES',{month:'short'});return `<div class="sb ${i===5?'now':''}"><span class="tv num">${v==null?'':eur0(v)}</span><i class="${i===5?'proj':''}" style="height:${v?Math.max(4,v/mx*H):0}px"></i><small>${lbl}</small></div>`}).join('')}
+ window.__hub={free:Math.max(0,s.avail),inc:s.inc,prev:[0,1].reduce((a,i)=>a+prevOf(i),0),saved:totalSaved(),nprev:previs.length,wishes:deseos.map(w=>affordOf(+w.price||0,w.name).k)};window.updHub&&window.updHub();
  // welcome
  $('welcome').hidden=!(loaded&&!demo&&income()===0&&movs.length===0);
  renderAfford();
@@ -987,6 +1006,31 @@ V.inicio.appendChild(cardOf('aport'));
 V.movs.appendChild(cardOf('movs'));V.movs.appendChild(cardOf('catBars'));
 // Plan
 V.plan.appendChild(document.querySelector('.afford'));V.plan.appendChild(cardOf('prevs'));V.plan.appendChild(cardOf('sbars'));
+// Plan hub
+{const pv=V.plan;const aff=document.querySelector('.afford');const wish=aff.querySelector('.wish');const wc=document.createElement('div');wc.className='card';wc.appendChild(wish);
+ const cards={mes:aff,prev:cardOf('prevs'),ahorro:cardOf('sbars'),deseos:wc};
+ const store=document.createElement('div');store.className='pstore';Object.values(cards).forEach(c=>store.appendChild(c));document.body.appendChild(store);
+ const I={mes:'<path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/>',prev:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',ahorro:'<path d="M5 11a7 6 0 0 1 12.5-3.5H20v4l-2 1.2V16h-3v2h-3v-2H9v2H6v-3.3A6 6 0 0 1 5 11z"/><circle cx="15.5" cy="10.5" r=".6"/>',deseos:'<rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M3.5 13h17M12 9v11M12 9S10.5 4 8 4.6 7.4 9 12 9zm0 0s1.5-5 4-4.4.6 4.4-4 4.4z"/>',meta:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>'};
+ const T=[['mes','Mes','#ff7f66'],['prev','Previsiones','#5b9dff'],['ahorro','Ahorro','#2ec58f'],['deseos','Deseos','#8f7dff'],['meta','Meta de ahorro','#ffc94d']];
+ const hubW=document.createElement('div');hubW.className='hubW';const hub=document.createElement('div');hub.className='hub';hubW.appendChild(hub);
+ hub.innerHTML=T.map(([k,n,c])=>`<button class="ht${k==='meta'?' wide':''}" data-h="${k}" style="--c:${c}">${k==='meta'?'':`<h3>${n}</h3>`}<span class="hr"><span><svg viewBox="0 0 24 24">${I[k]}</svg></span></span>${k==='meta'?`<div><h3>${n}</h3><b class="num" data-v></b><small data-l></small></div>`:`<b class="num" data-v></b><small data-l></small>`}</button>`).join('');
+ const det=document.createElement('div');det.className='pdet';det.hidden=true;
+ pv.querySelectorAll(':scope>*:not(.vh)').forEach(e=>e.remove());pv.append(hubW,det);
+ const f0=n=>{const r=Math.round(n);return String(Math.abs(r)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' €'};
+ const setT=(k,v,l,p)=>{const b=hub.querySelector(`[data-h="${k}"]`);b.querySelector('[data-v]').textContent=v;b.querySelector('[data-l]').textContent=l;b.querySelector('.hr').style.setProperty('--pp',Math.max(0,Math.min(100,p||0)))};
+ window.updHub=()=>{const h=window.__hub;if(!h)return;const m=window.__meta||[400,0];
+  setT('mes',f0(h.free),'os quedan libres',h.inc?h.free/h.inc*100:0);
+  setT('prev',f0(h.prev),h.nprev?'apartáis este mes':'sin previsiones',h.inc?h.prev/h.inc*100*3:0);
+  setT('ahorro',f0(h.saved),'ahorrado en total',m[0]?m[1]/m[0]*100:0);
+  const nw=h.wishes.length,ok=h.wishes.filter(k=>k==='fiesta'||k==='tranqui').length;
+  setT('deseos',String(nw),nw?(ok===1?'1 ya se puede':ok+' ya se pueden'):'aún no hay',nw?ok/nw*100:0);
+  setT('meta',f0(m[0]),m[0]?(m[1]>=m[0]-0.5?'al mes · vais cumpliendo ✓':'al mes · faltan '+f0(m[0]-m[1])):'sin meta',m[0]?m[1]/m[0]*100:0)};
+ const replay=()=>{hub.querySelectorAll('.hr').forEach(r=>{const v=r.style.getPropertyValue('--pp');r.style.transition='none';r.style.setProperty('--pp',0);r.offsetWidth;r.style.transition='';requestAnimationFrame(()=>r.style.setProperty('--pp',v))})};
+ const close=()=>{const c=det.querySelector('.card');if(c)store.appendChild(c);det.innerHTML='';det.hidden=true;hubW.hidden=false;pv.querySelector('.vh h2').textContent='Plan'};
+ const TT={mes:'¿Nos lo podemos permitir?',prev:'Previsiones',ahorro:'Ahorro mes a mes',deseos:'Lista de deseos',meta:'Ahorro mes a mes'};
+ hub.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const k=b.dataset.h==='meta'?'ahorro':b.dataset.h;hubW.hidden=true;det.hidden=false;det.innerHTML='<button class="pback" type="button">‹ Volver</button>';det.appendChild(cards[k]);scrollTo({top:0,behavior:'instant'});det.querySelector('.pback').onclick=()=>{close();replay()}});
+ window.__planClose=close;window.__planReplay=replay;window.updHub();}
+
 // Casa
 const st=$('settings');st.open=true;V.casa.appendChild(st);
 const ft=$('foot');if(ft)V.casa.appendChild(ft);
@@ -1021,7 +1065,7 @@ const countUp=(root,fromZero)=>{root.querySelectorAll('.num').forEach(el=>{if(el
 let watchOn=true;new MutationObserver(ms=>{if(!watchOn)return;const els=new Set();ms.forEach(m=>{const n=m.target.nodeType===3?m.target.parentElement:m.target;if(!n||!n.querySelectorAll)return;if(n.classList&&n.classList.contains('num'))els.add(n);n.querySelectorAll('.num').forEach(e=>els.add(e))});
  els.forEach(el=>{if(el.textContent===el.__w)return;if(el.__final&&el.textContent===el.__final)return;el.__final=null;const t=valOf(el.textContent);if(!t)return;const k=keyOf(el);const prev=last.has(k)?last.get(k):0;last.set(k,(t.neg?-1:1)*t.v);if(curV==='inicio')anim(el,prev)})}).observe(document.querySelector('.view[data-v=inicio]'),{childList:true,subtree:true,characterData:true});
 let curV='';
-const show=(k,anim=true)=>{if(k===curV)return;curV=k;Object.values(V).forEach(v=>v.classList.toggle('on',v===V[k]));tb.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===k));moveInd(tb.querySelector('[data-t="'+k+'"]'));scrollTo({top:0,behavior:'instant'});if(anim){countUp(V[k],true);if(k==='inicio')replayPie()}try{sessionStorage.setItem('mhTab',k)}catch(e){}};
+const show=(k,anim=true)=>{if(k===curV){if(k==='plan'&&window.__planClose){window.__planClose();window.__planReplay()}return}curV=k;Object.values(V).forEach(v=>v.classList.toggle('on',v===V[k]));tb.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===k));moveInd(tb.querySelector('[data-t="'+k+'"]'));scrollTo({top:0,behavior:'instant'});if(k==='plan'&&window.__planClose){window.__planClose();window.__planReplay()}if(anim){countUp(V[k],true);if(k==='inicio')replayPie()}try{sessionStorage.setItem('mhTab',k)}catch(e){}};
 tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('plus')){$('fab').click();return}show(b.dataset.t)});
 addEventListener('resize',()=>moveInd(tb.querySelector('.on')||tb.querySelector('[data-t]')));
 const goSet=$('goSet');if(goSet)goSet.addEventListener('click',e=>{e.stopImmediatePropagation();show('casa')},true);
