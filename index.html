@@ -754,6 +754,30 @@ html.lt.bg-noche .glow{background:radial-gradient(70vmax 50vmax at 50% -10%,rgba
 html.lt .bgs [data-bg=aurora] i{background:radial-gradient(60% 70% at 15% 10%,#ffa08c,transparent 70%),radial-gradient(60% 70% at 95% 40%,#a096ff,transparent 70%),radial-gradient(60% 60% at 70% 100%,#ffd778,transparent 70%),#f5f5f7}
 html.lt .bgs [data-bg=atardecer] i{background:linear-gradient(180deg,#f6f2ff,#fbeef3 45%,#ffe2cf)}
 html.lt .bgs [data-bg=noche] i{background:linear-gradient(180deg,#c9d4ff,#f2f1fb)}
+/* retoques: números redondeados, inicio, confeti, saludo */
+.num,.bigN,.hmN,.sv b,.pp b,.ht b,.sumG b,.yr .yt b,.am .tot b,.bring b,.sring b,.cg b,.ct b,.tot b{font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif!important;font-variant-numeric:tabular-nums}
+.heroCard .heroGrid{grid-template-columns:minmax(0,1fr) 78px!important;align-items:start!important}
+.heroCard .portrait{order:2;max-width:78px!important;width:78px;border-radius:50%!important;overflow:hidden;box-shadow:0 0 0 3px color-mix(in srgb,var(--money) 55%,transparent),0 10px 24px -10px rgba(0,0,0,.6)!important}
+.heroCard .sub{display:none!important}
+.hmK{font-size:14px;color:var(--mut);font-weight:600;margin:0 0 2px}
+.hmN{font-size:clamp(40px,12vw,54px);font-weight:800;letter-spacing:-.035em;line-height:1.02;color:var(--money)}
+.hmN.neg{color:var(--red)}
+.hmS{font-size:13px;color:var(--mut);margin:4px 0 0}
+.heroCard .say{font-size:15px!important;font-weight:600!important;line-height:1.35!important;margin:14px 0 0!important;padding:10px 14px;border-radius:16px 16px 16px 4px;background:var(--soft);border:1px solid var(--line);position:relative}
+.moodChip{order:3;grid-column:2;justify-self:center!important;font-size:11px;font-weight:700;color:var(--mut);text-align:center;margin-top:-6px;line-height:1.2}
+.brand h1 small.gr{display:block!important;font-size:12px;font-weight:500;color:var(--mut);letter-spacing:0}
+.brand h1{line-height:1.15}
+.cfx{position:fixed;inset:0;pointer-events:none;z-index:120;overflow:hidden}
+.cfx i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;opacity:.95;animation:cfx var(--d) cubic-bezier(.25,.6,.4,1) forwards}
+@keyframes cfx{to{transform:translate3d(var(--x),110vh,0) rotate(var(--r));opacity:.9}}
+.tabbar .plus.pop{animation:pop .7s var(--ease)}
+@keyframes pop{0%{transform:scale(1)}25%{transform:scale(1.25) rotate(90deg)}55%{transform:scale(.92) rotate(180deg)}100%{transform:scale(1) rotate(180deg)}}
+.tabbar .plus.pop::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--money);animation:ring .7s ease-out forwards}
+@keyframes ring{from{opacity:.9;transform:scale(.8)}to{opacity:0;transform:scale(1.6)}}
+.tabbar .plus{position:relative}
+.pieN{color:var(--ink)!important}
+.heroCard .heroGrid>div:not(.portrait):not(.moodChip){grid-row:1/span 2}
+.moodChip{grid-row:2;align-self:start;margin-top:8px}
 /* tema claro (apple) */
 html.lt{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--ink:#1d1d1f;--mut:#6e6e73;--line:rgba(0,0,0,.08);--soft:rgba(0,0,0,.05);
 --money:#0071e3;--mint:#0071e3;--free:#1a9e6a;--sav:#6a5cff;--var:#e5603f;--fix:#a1a1a6;--cush:#d2d2d7;--res:#d2d2d7;--red:#e0352b;
@@ -1316,7 +1340,7 @@ const hc=card('heroCard',[hg]);V.inicio.appendChild(hc);
 V.inicio.appendChild($('saveRow'));
 V.inicio.appendChild($('pp'));
 const pc=document.createElement('div');pc.className='card pieCard';
-pc.innerHTML='<h2 style="margin-bottom:14px">Este mes</h2><div class="pieRow"><div class="pie"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="42"/><g class="segs"></g></svg><div class="ctr"><b class="num" id="piePct">0 %</b><small>gastado</small></div></div><div><div class="pieK">Os queda libre</div><div class="pieN num" id="pieFree"></div><div class="pieF"><span>Entra<b class="num" id="pieIn"></b></span><span>Sale<b class="num" id="pieOut"></b></span></div></div></div>';
+pc.innerHTML='<h2 style="margin-bottom:14px">Este mes</h2><div class="pieRow"><div class="pie"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="42"/><g class="segs"></g></svg><div class="ctr"><b class="num" id="piePct">0 %</b><small>gastado</small></div></div><div><div class="pieK">Ha salido</div><div class="pieN num" id="pieFree"></div><div class="pieF"><span>Entra<b class="num" id="pieIn"></b></span><span>Libre<b class="num" id="pieOut"></b></span></div></div></div>';
 pc.append($('vine'),$('legend'),hero.querySelector('.figs'));
 V.inicio.insertBefore(pc,$('saveRow'));
 const mc2=document.createElement('div');mc2.className='card metaCard';mc2.id='metaBox';V.inicio.insertBefore(mc2,$('saveRow'));
@@ -1336,8 +1360,8 @@ const drawPie=()=>{const items=[...$('vine').children].map(i=>({w:parseFloat(i.s
  const s1=$('saveRow').querySelector('.sv');if(s1)s1.hidden=/^Total que os sobra/.test(s1.textContent.trim());
  const free=items.filter(x=>x.n==='Libre').reduce((a,x)=>a+x.w,0);
  const pct=Math.max(0,Math.min(100,Math.round(100-free)));setNum($('piePct'),pct+' %');
- setNum($('pieFree'),$('fFree').textContent);setNum($('pieIn'),$('fIn').textContent);
- setNum($('pieOut'),fmt0(parseE($('fFix').textContent)+parseE($('fVar').textContent)))};
+ setNum($('pieFree'),fmt0(parseE($('fFix').textContent)+parseE($('fVar').textContent)));setNum($('pieIn'),$('fIn').textContent);
+ setNum($('pieOut'),$('fFree').textContent)};
 const setNum=(el,t)=>{if(el.__final!==t){el.textContent=t}};
 new MutationObserver(()=>drawPie()).observe($('vine'),{childList:true,subtree:true,attributes:true});
 new MutationObserver(()=>drawPie()).observe(hero.querySelector('.figs')||$('fIn'),{childList:true,subtree:true,characterData:true});
@@ -1521,7 +1545,7 @@ const mhSure=(b,txt,fn)=>{if(b.classList.contains('sure')){fn();return}b.classLi
   rc.innerHTML=`<div class="head2"><h2>Retos</h2><button type="button" class="add">+ Nuevo reto</button></div>`+([...on,...done].map(({r,x})=>{const c=m.CAT[r.cat]||m.CAT.otros;const p=x.s==='on'?Math.round(x.el/r.days*100):100;
    const sub2=x.s==='on'?`Día ${x.el} de ${r.days} · ${x.left===1?'último día':'quedan '+x.left+' días'}`:x.s==='ok'?'🏆 ¡Conseguido! El mono está orgulloso':`Se rompió el ${fd(x.f.date)}${x.f.note?' ('+m.esc(x.f.note)+')':''}`;
    return `<div class="rt ${x.s}" data-r="${m.esc(r.id)}" style="--c:${x.s==='ko'?'var(--fix)':x.s==='ok'?'var(--free)':c.c};--p:${p}"><span class="rr"><span>${x.s==='ok'?'🏆':c.e}</span></span><div><div class="n">${m.esc(r.name)}</div><small>${sub2}</small></div><button type="button" class="rx" data-rx="${m.esc(r.id)}" aria-label="Quitar reto">✕</button></div>`}).join('')||'<p class="hint" style="margin:0">Proponeos un reto, por ejemplo una semana sin comer fuera. Si no apuntáis ningún gasto de esa categoría, lo conseguís.</p>');
-  for(const {r,x} of R)if(x.s==='ok'&&!localStorage.getItem('mhCel-'+r.id)){localStorage.setItem('mhCel-'+r.id,'1');if(!m.demo){m.toast('🎉 ¡Reto conseguido: '+r.name+'!');const el=rc.querySelector(`[data-r="${CSS.escape(r.id)}"]`);if(el)el.classList.add('cel')}}};
+  for(const {r,x} of R)if(x.s==='ok'&&!localStorage.getItem('mhCel-'+r.id)){localStorage.setItem('mhCel-'+r.id,'1');if(!m.demo){m.toast('🎉 ¡Reto conseguido: '+r.name+'!');window.__confetti&&window.__confetti();const el=rc.querySelector(`[data-r="${CSS.escape(r.id)}"]`);if(el)el.classList.add('cel')}}};
  const PRE=[['comer',7,'Una semana sin comer fuera'],['ocio',7,'Una semana sin ocio de pago'],['casa',14,'Dos semanas sin compras para casa'],['otros',30,'Un mes sin caprichos (Otros)']];
  const newR=()=>{const m=window.__mh;const w=document.createElement('div');w.className='rnew';const cats=Object.values(m.CAT).filter(c=>!c.old);
   w.innerHTML=`<div class="pre">${PRE.map(([c,d,n],i)=>`<button type="button" data-pi="${i}"><span>${(m.CAT[c]||m.CAT.otros).e}</span><div>${n}<small>Empieza hoy · ${d} días</small></div></button>`).join('')}</div><h3>O uno a vuestra medida</h3><div class="cr"><label class="f">Sin gastar en<select id="rCat">${cats.map(c=>`<option value="${c.id}">${c.e} ${m.esc(c.n)}</option>`).join('')}</select></label><label class="f">Durante<select id="rDays"><option value="3">3 días</option><option value="7" selected>1 semana</option><option value="14">2 semanas</option><option value="30">1 mes</option></select></label></div><button type="button" class="go" id="rGo">Empezar reto</button>`;
@@ -1594,6 +1618,25 @@ const mhSure=(b,txt,fn)=>{if(b.classList.contains('sure')){fn();return}b.classLi
   if(m.db&&!sub){sub=true;m.db.collection('grupos').onSnapshot(s=>{G=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(b.t||0)-(a.t||0));redraw()},()=>{})}};
  at.addEventListener('click',e=>{e.stopPropagation();load();window.__sh[0]('Con amigos',listView())});
  const prev=window.__renderSum;window.__renderSum=()=>{prev&&prev();load()};load();}
+// confeti
+window.__confetti=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('div');c.className='cfx';const cols=['#ffc94d','#ff7f66','#8f7dff','#7ee0b5','#5b9dff','#ff6fa8'];
+ for(let i=0;i<70;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];p.style.setProperty('--x',(Math.random()*160-80)+'px');p.style.setProperty('--r',(Math.random()*900-450)+'deg');p.style.setProperty('--d',(1.6+Math.random()*1.4)+'s');p.style.animationDelay=Math.random()*.35+'s';if(i%3===0){p.style.width='8px';p.style.height='8px';p.style.borderRadius='50%'}c.appendChild(p)}
+ document.body.appendChild(c);setTimeout(()=>c.remove(),3600)};
+// inicio con el dinero primero + saludo
+{const hc=V.inicio.querySelector('.heroCard');const tx=hc&&hc.querySelector('#moodTitle');
+ if(tx){const hm=document.createElement('div');hm.innerHTML='<p class="hmK">Os quedan libres</p><div class="hmN num" id="hmN"></div><p class="hmS" id="hmS"></p>';tx.before(...hm.children);
+  const mc=document.createElement('div');mc.className='moodChip';mc.id='moodChip';hc.querySelector('.heroGrid').appendChild(mc)}
+ const h1=document.querySelector('.brand h1');
+ const greet=()=>{const h=new Date().getHours();const g=h>=6&&h<13?'Buenos días':h<21&&h>=13?'Buenas tardes':'Buenas noches';if(h1)h1.innerHTML=g+'<small class="gr">Monkey House</small>'};
+ const upd=()=>{greet();const m=window.__mh,hb=window.__hub;if(!m||!hb)return;const s=m.month(m.key);const now=m.NOW(),k=m.key;const ml=new Date(k+'-15').toLocaleDateString('es-ES',{month:'long'});
+  const n=document.getElementById('hmN');if(n){const v=m.eur0(s.avail);if(n.textContent!==v)n.textContent=v;n.classList.toggle('neg',s.avail<0)}
+  const d=new Date(),left=new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate()+1;
+  const hs=document.getElementById('hmS');if(hs)hs.textContent=k===now&&s.avail>0?`en ${ml} · unos ${m.eur0(s.avail/left)} al día`:k<now?`así cerró ${ml}`:`en ${ml}`;
+  const mc=document.getElementById('moodChip'),mn=document.getElementById('moodName');if(mc&&mn)mc.textContent=mn.textContent;
+  // meta cumplida: confeti una vez por mes, al ver el resumen
+  const sc=document.querySelector('.sumCard:not([hidden]) .ok');const sk=sc&&document.querySelector('.sumCard h3')?.textContent;if(sk&&!localStorage.getItem('mhCelM-'+sk)&&!m.demo){localStorage.setItem('mhCelM-'+sk,'1');setTimeout(window.__confetti,500)}};
+ const prev=window.__renderSum;window.__renderSum=()=>{prev&&prev();upd()};upd();
+ const plus=document.querySelector('.tabbar .plus'),fm=document.getElementById('form');if(fm&&plus)fm.addEventListener('submit',()=>setTimeout(()=>{if(!document.body.classList.contains('apOpen')){plus.classList.remove('pop');void plus.offsetWidth;plus.classList.add('pop');setTimeout(()=>plus.classList.remove('pop'),750)}},450));}
 // selector de tema
 {const c=document.createElement('section');c.className='card thmCard';c.innerHTML='<h2>Aspecto</h2><p class="hint" style="margin:4px 0 0">Oscuro, claro estilo Apple o lo que tenga puesto el iPhone.</p><div class="thm" role="group" aria-label="Aspecto"><button type="button" data-th="oscuro">Oscuro</button><button type="button" data-th="claro">Claro</button><button type="button" data-th="auto">Auto</button></div><div class="bgT"><b>Fondo</b><div class="bgs"><button type="button" data-bg="aurora"><i></i>Aurora</button><button type="button" data-bg="atardecer"><i></i>Atardecer</button><button type="button" data-bg="noche"><i></i>Noche</button></div></div><label class="glT"><span><b>Cristal líquido</b><small>Tarjetas y barra de cristal, estilo iOS 26</small></span><input type="checkbox" id="glC"><i></i></label>';
  V.casa.insertBefore(c,V.casa.querySelector('#settings'));
