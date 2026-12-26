@@ -33,3 +33,6 @@ html.lt.lg .go,html.lt.lg .pbtn:not(.alt),html.lt.lg .retCard .add{box-shadow:in
 html.lg body{background:transparent!important}html.lg .glow{z-index:-1}
 html.lt.lg body{background:transparent!important}
 html.lt.lg .card,html.lt.lg .afford,html.lt.lg details.card,html.lt.lg .saveRow,html.lt.lg .pp>div{background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,255,255,.30) 50%,rgba(255,255,255,.48))!important}
+/* cristal ligero: desenfoque real solo en la barra y las hojas */
+html.lg .card,html.lg .afford,html.lg details.card,html.lg .saveRow,html.lg .ht,html.lg .pp>div,html.lg .month,html.lg .pseg,html.lg .pbk,html.lg .chips span,html.lg .srch input{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lg .glow{animation:none!important;will-change:auto}
