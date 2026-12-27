@@ -1,0 +1,3 @@
+/* motor de animación: el JS mueve las piezas del Coco pequeño */
+.coco.eng .rig,.coco.eng .legL,.coco.eng .legR,.coco.eng .armL,.coco.eng .armR,.coco.eng .head,.coco.eng .tail{animation:none!important;transition:none!important}
+.cocoMini .cmFace{transition:none!important}
