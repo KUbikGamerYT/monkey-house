@@ -316,7 +316,7 @@ body.apOpen .tabbar{transform:translate(-50%,140%);opacity:0}
 .press{transition:transform .15s}.press:active{transform:scale(.97)}
 '''
 import sys;sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'');from light import light_css
-CSS=CSS+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css7.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css8.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css9.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css10.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css11.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css12.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css13.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css13b.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css14.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css15.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css16.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css17.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/lightbase.txt').read()+light_css(CSS)
+CSS=CSS+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css7.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css8.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css9.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css10.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css11.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css12.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css13.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css13b.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css14.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css15.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css16.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css17.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css18.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/lightbase.txt').read()+light_css(CSS)
 s=s.replace('</style>',CSS+'</style>'+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/themehead.txt').read(),1)
 JS=r'''<script>
 (()=>{const $=id=>document.getElementById(id);
@@ -708,7 +708,7 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
   w.querySelector('#cF').onsubmit=e=>{e.preventDefault();const i=w.querySelector('#cQ');ask(i.value);i.value=''};
   add(`¡Hola! Soy ${NAME}. ${tips()[0]||''}\n\n¿Qué queréis saber?`,false);
   window.__sh[0]('Habla con '+NAME,w)};
- av.addEventListener('click',()=>{av.classList.add('jump','wave');setTimeout(()=>{av.classList.remove('jump','wave');openChat()},650)});
+ av.addEventListener('click',()=>{if(window.__cocoHeroHop)window.__cocoHeroHop();else av.classList.add('jump');setTimeout(()=>{av.classList.remove('jump');openChat()},650)});
  setInterval(()=>{if(document.hidden||!V.inicio.classList.contains('on'))return;av.classList.add('wave');setTimeout(()=>av.classList.remove('wave'),1600)},14000);
  const prev=window.__renderSum;window.__renderSum=()=>{prev&&prev();refresh()};refresh();
  window.__cocoChat=openChat;}
@@ -729,45 +729,69 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
  const place=(x,y,s=1)=>{X=x;Y=y;mini.style.transform=`translate(${x}px,${y}px) scale(${s})`};
  const faceDir=d=>face.classList.toggle('left',d<0);
  const show=on=>{mini.style.transition='none';mini.classList.toggle('on',on);void mini.offsetWidth;mini.style.transition='';if(on)go()};
- // ===== motor de animación: muelles (física) + ciclo de paso, como en Motion/react-spring =====
+ // ===== motor de animación estilo dibujos animados =====
+ // Cada pieza es un muelle con peso. Las poses siguen los principios clásicos: anticipación, aplastar y estirar,
+ // follow-through y overlap (cola, brazos y cabeza llegan tarde), pausa en lo alto (moving hold) y caída más rápida.
  const SP=(hz,z,x0=0)=>{const w=2*Math.PI*hz/1000;return{x:x0,v:0,k:w*w,c:2*z*w}};
- const ch={tilt:SP(3,.55),head:SP(2.4,.38),tail:SP(1.4,.2),aL:SP(5,.5),aR:SP(5,.5),lL:SP(14,.85),lR:SP(14,.85),sx:SP(4.5,.3,1),sy:SP(4.5,.3,1),by:SP(7,.55),bx:SP(9,.5)};
+ const mkCh=()=>({tilt:SP(3,.55),head:SP(2.4,.38),tail:SP(1.4,.2),aL:SP(5,.5),aR:SP(5,.5),lL:SP(14,.85),lR:SP(14,.85),sx:SP(4.5,.3,1),sy:SP(4.5,.3,1),by:SP(7,.55),bx:SP(9,.5)});
+ const stepCh=(c,T,dt)=>{let rem=dt;while(rem>0){const h=Math.min(8,rem);rem-=h;for(const n in c){const q=c[n],tg=T[n];q.v+=(q.k*(tg-q.x)-q.c*q.v)*h;q.x+=q.v*h}}};
+ const partsOf=(cache,s)=>{if(!s)return null;if(cache.s!==s){cache.s=s;s.classList.add('eng');['rig','legL','legR','armL','armR','head','tail'].forEach(k=>cache[k]=s.querySelector('.'+k))}return cache};
+ const applyCh=(P,c)=>{if(!P||!P.rig)return;const f=n=>c[n].x.toFixed(2);
+  P.rig.style.transform=`translate(${f('bx')}px,${f('by')}px) rotate(${f('tilt')}deg) scale(${Math.min(1.16,Math.max(.86,c.sx.x)).toFixed(3)},${Math.min(1.18,Math.max(.74,c.sy.x)).toFixed(3)})`;
+  P.head.style.transform=`rotate(${f('head')}deg)`;P.tail.style.transform=`rotate(${f('tail')}deg)`;
+  P.armL.style.transform=`rotate(${f('aL')}deg)`;P.armR.style.transform=`rotate(${f('aR')}deg)`;
+  P.legL.style.transform=`rotate(${f('lL')}deg)`;P.legR.style.transform=`rotate(${f('lR')}deg)`};
+ // golpe al aterrizar: se aplasta de golpe y todo lo suelto sigue por inercia
+ const pop=(c,k=1)=>{c.sy.x=1-.26*k;c.sx.x=1+.2*k;c.sy.v=.001;c.sx.v=0;c.by.x=5*k;c.head.v-=.2*k;c.aL.v-=.5*k;c.aR.v+=.5*k;c.tail.v+=.7*k};
+ const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+ // reposo, ánimo y gestos (lo comparten el Coco pequeño y el de la tarjeta)
+ const baseT=(t,m,G)=>{const T={tilt:0,head:2.5*Math.sin(t/955),tail:6+8*Math.sin(t/430),aL:-4*Math.sin(t/509),aR:4*Math.sin(t/509),lL:0,lR:0,sx:1,sy:1+.014*Math.sin(t/509),by:0,bx:0};
+  if(m==='fiesta'){T.by=-2.2*Math.abs(Math.sin(t/420));T.tilt=2.5*Math.sin(t/840);T.lL=5*Math.sin(t/840);T.lR=-T.lL;T.head=-T.tilt*.6}
+  else if(m==='preocupado'){const p=(t%6500)/6500,inh=ss(0,.12,p)-ss(.12,.3,p),exh=ss(.12,.3,p)-ss(.6,.9,p);// suspira
+   T.sy=1+.035*inh-.05*exh;T.sx=2-T.sy;T.by=1.5-1.5*inh+3*exh;T.head=-6+5*inh-5*exh;T.aL=-6*exh;T.aR=6*exh}
+  else if(m==='alerta'||m==='rojo'){const p=(t%5200)/5200,ant=ss(.36,.4,p)-ss(.4,.43,p),a=ss(.4,.44,p)-ss(.86,.92,p);// se lleva las manos a la cara
+   T.by=-2*ant+1.5*a;T.sy=1+.04*ant-.04*a;T.aL=-10*ant+128*a;T.aR=-T.aL;T.head=-3*a;if(a>.9&&p>.5&&p<.82)T.bx=1.3*Math.sin(t/15)}
+  else if(m==='dudoso'){const p=(t%8000)/8000,a=ss(.56,.62,p)-ss(.84,.9,p);// se toca la barbilla
+   T.aR=T.aR*(1-a)-112*a;T.head=T.head*(1-a)+8*a;T.tilt=-1.5*a}
+  if(G.g){const gt=t-G.gt;
+   if(G.g==='look'){if(gt>1900)G.g=null;else{const h=gt<120?3:gt<950?-13:gt<1600?9:0;T.head=h;T.tilt=h*.15;if(gt<120)T.by+=1}}
+   else if(G.g==='wave2'){if(gt>1900)G.g=null;else{const up=ss(120,300,gt)-ss(1500,1800,gt);if(gt<140){T.by+=2;T.aR=10}else T.aR=(-126+16*Math.sin(gt/75))*up;T.head=5*up;T.tilt=-3*up}}
+   else if(G.g==='scratch'){if(gt>1900)G.g=null;else{const up=ss(100,260,gt)-ss(1500,1800,gt);T.aR=(-142+8*Math.sin(gt/34))*up;T.head=7*up;T.tilt=1.5*up}}
+   else if(G.g==='clap'){if(gt>1500)G.g=null;else{const c=Math.sin(gt/48),on=ss(0,120,gt)-ss(1200,1500,gt);T.aL=(-30-14*c)*on;T.aR=(30+14*c)*on;T.head=-4*c*on;T.by=-2*Math.abs(c)*on}}
+   else if(G.g==='hop'){if(gt>900)G.g=null;else if(gt<130){T.sy=.82;T.sx=1.12;T.by=5;T.aL=-8;T.aR=8;T.tail=18;T.head=-3}
+    else if(gt<470){const u=(gt-130)/340;T.by=-18*(1-(2*u-1)**2);T.sy=1.08;T.sx=.94;T.aL=u<.6?105:85;T.aR=-T.aL;T.lL=-14;T.lR=14;T.tail=-26;T.head=u<.5?3:-6}
+    else if(!G.landed){G.landed=1;T._pop=1}}}
+  return T};
+ const gesture=(G,g)=>{G.g=g;G.gt=performance.now();G.landed=0};
+ const ch=mkCh(),PT={};const parts=()=>partsOf(PT,sv());
  const kick=(n,v)=>{ch[n].v+=v};
  const eng={mode:'idle',ph:0,v:0,dir:1,tx:0,onDone:null,g:null,gt:0,j:null,lt:0};let raf2=0,lt=0;
- const PT={};const parts=()=>{const s=sv();if(!s)return null;if(PT.s!==s){PT.s=s;s.classList.add('eng');['rig','legL','legR','armL','armR','head','tail'].forEach(k=>PT[k]=s.querySelector('.'+k))}return PT};
  const VMAX=.11,ACC=.00028,STRIDE=26;
  const go=()=>{if(!raf2&&!RM.matches)raf2=requestAnimationFrame(frame)};
  const endMove=()=>{busy=null;state='idle'};
  function frame(){const now=performance.now();raf2=0;if(!mini.classList.contains('on')||document.hidden){lt=0;return}
   const dt=lt?Math.max(1,Math.min(40,now-lt)):16;lt=now;const t=now,e=eng,m=mood();
-  // reposo: respira, la cola y la cabeza se mueven solas
-  const T={tilt:0,head:2.5*Math.sin(t/955),tail:6+8*Math.sin(t/430),aL:-4*Math.sin(t/509),aR:4*Math.sin(t/509),lL:0,lR:0,sx:1,sy:1+.014*Math.sin(t/509),by:0,bx:0};
-  // ánimo
-  if(m==='fiesta'){T.by=-4*Math.abs(Math.sin(t/330));T.tilt=3.5*Math.sin(t/660);T.lL=7*Math.sin(t/660);T.lR=-T.lL;T.head=-T.tilt*.6}
-  else if(m==='preocupado'){T.head=-6+2*Math.sin(t/900);T.by=1.5}
-  else if(m==='alerta'||m==='rojo'){const p=(t%2600)/2600;if(p>.45&&p<.9){T.aL=128;T.aR=-128;if(p>.6&&p<.8)T.bx=1.4*Math.sin(t/16)}}
-  else if(m==='dudoso'){const p=(t%7000)/7000;if(p>.58&&p<.86){T.aR=-112;T.head=7}}
-  // gestos
-  if(e.g){const gt=now-e.gt;if(gt>1800)e.g=null;else if(e.g==='look'){T.head=gt<750?-12:gt<1500?9:0;T.tilt=gt<750?-2:2}
-   else if(e.g==='wave2'){T.aR=-138+18*Math.sin(gt/75);T.head=5;T.tilt=-2}
-   else if(e.g==='scratch'){T.aR=-142+8*Math.sin(gt/34);T.head=7}
-   else if(e.g==='clap'){const c=Math.sin(gt/48);T.aL=-30-14*c;T.aR=30+14*c;T.head=-4*c;T.by=-2*Math.abs(c)}}
-  // andar
-  if(e.mode==='walk'){const dist=Math.abs(e.tx-X);const want=Math.min(VMAX,Math.sqrt(2*ACC*dist));const acc=Math.max(-ACC,Math.min(ACC,(want-e.v)/dt));e.v=Math.max(0,e.v+acc*dt);const st=Math.min(dist,e.v*dt);
-   X+=st*e.dir;place(X,baseY());e.ph+=st/STRIDE*Math.PI;const a=Math.min(1,e.v/VMAX*1.4),s=Math.sin(e.ph);
-   T.lL=27*s*a;T.lR=-T.lL;T.aL=-22*s*a;T.aR=-T.aL;
-   T.by=-5*(1-Math.abs(s))*a;T.sy=1+.03*Math.cos(2*e.ph)*a;T.sx=2-T.sy;
-   T.tilt=5*a+acc*9000;T.head=-T.tilt*.45+3*Math.sin(2*e.ph+.6)*a;T.tail=-6-10*a+7*Math.sin(e.ph-.8);
-   if(dist<.4){X=e.tx;place(X,baseY());e.mode='idle';e.v=0;endMove();const d=e.onDone;e.onDone=null;d&&d()}}
-  // saltar: anticipación, despegue, vuelo y aterrizaje
+  const T=baseT(t,m,eng);if(T._pop)pop(ch,.6);
+  // andar: se prepara (se echa atrás) antes de arrancar, frena poco a poco y la cabeza y la cola siguen al parar
+  if(e.mode==='walk'){if(e.st&&now-e.st<110){T.tilt=-4;T.sy=.93;T.sx=1.05;T.by=2;T.aL=12;T.aR=-12;T.head=2}
+   else{const dist=Math.abs(e.tx-X);const want=Math.min(VMAX,Math.sqrt(2*ACC*dist));const acc=Math.max(-ACC,Math.min(ACC,(want-e.v)/dt));e.v=Math.max(0,e.v+acc*dt);const st=Math.min(dist,e.v*dt);
+    X+=st*e.dir;place(X,baseY());e.ph+=st/STRIDE*Math.PI;const a=Math.min(1,e.v/VMAX*1.4),s=Math.sin(e.ph);
+    T.lL=27*s*a;T.lR=-T.lL;T.aL=-22*s*a;T.aR=-T.aL;
+    T.by=-5*(1-Math.abs(s))*a;T.sy=1+.03*Math.cos(2*e.ph)*a;T.sx=2-T.sy;
+    T.tilt=5*a+acc*9000;T.head=-T.tilt*.45+3*Math.sin(2*e.ph+.6)*a;T.tail=-6-10*a+7*Math.sin(e.ph-.8);
+    if(dist<.4){X=e.tx;place(X,baseY());e.mode='idle';e.v=0;kick('head',.18);kick('tail',.6);kick('tilt',.1);endMove();const d=e.onDone;e.onDone=null;d&&d()}}}
+  // saltar: anticipación, despegue estirado, subida, pausa arriba, caída más rápida y aterrizaje aplastado
   else if(e.mode==='jump'){const j=e.j,tt=now-j.t0;
-   if(tt<j.ant){const q=tt/j.ant;T.sy=.8;T.sx=1.1;T.by=7;T.aL=24;T.aR=-24;T.tilt=4;T.head=-3;T.tail=-12;T.lL=-6;T.lR=6}
-   else{if(!j.up){j.up=1;kick('sy',.0035);kick('by',-.3)}
+   if(tt<j.ant){T.sy=.8;T.sx=1.12;T.by=6;T.aL=-10;T.aR=10;T.tilt=3;T.head=-4;T.tail=22;T.lL=-6;T.lR=6}
+   else{if(!j.up){j.up=1;ch.sy.x=1.12;ch.sx.x=.9;ch.sy.v=.004;kick('aL',1.1);kick('aR',-1.1);kick('tail',-1);kick('by',-.3)}
     const p=Math.min(1,(tt-j.ant)/j.d);if(j.tgt){const g=j.tgt();j.x1=g.x;j.y1=g.y;j.s1=g.s}
-    place(j.x0+(j.x1-j.x0)*p,j.y0+(j.y1-j.y0)*p-j.h*4*p*(1-p),j.s0+(j.s1-j.s0)*p);
-    const vy=(j.y1-j.y0)-j.h*4*(1-2*p);T.sy=1+Math.max(-.07,Math.min(.12,Math.abs(vy)/1400))*(p<.5?1:.7);T.sx=2-T.sy;
-    T.aL=p<.5?100:55;T.aR=-T.aL;T.lL=p<.65?-20:-3;T.lR=-T.lL;T.tilt=(p-.4)*12;T.head=p<.5?-5:4;T.tail=p<.5?-18:16;
-    if(p>=1){place(j.x1,j.y1,j.s1);e.mode='land';e.lt=now;const soft=j.tgt?.55:1;kick('sy',-.0075*soft);kick('sx',.005*soft);kick('by',.35*soft);kick('head',-.12*soft);kick('aL',-.25);kick('aR',.25)}}}
+    const pr=.42,pd=.16;let sh=0,ph='fall',u=p;
+    if(j.h>0){if(p<pr){u=p/pr;sh=1-(1-u)*(1-u);ph='up'}else if(p<pr+pd){sh=1;ph='hang'}else{u=(p-pr-pd)/(1-pr-pd);sh=1-u*u}}
+    place(j.x0+(j.x1-j.x0)*p,j.y0+(j.y1-j.y0)*(j.h>0?p:p*p)-j.h*sh,j.s0+(j.s1-j.s0)*p);
+    if(ph==='up'){T.sy=1+.16*(1-u);T.sx=1-.11*(1-u);T.aL=105;T.aR=-105;T.lL=-16;T.lR=16;T.tail=-30;T.head=3;T.tilt=-2}
+    else if(ph==='hang'){T.aL=82+7*Math.sin(tt/40);T.aR=-T.aL;T.lL=-8;T.lR=8;T.tail=-10;T.head=-9}
+    else{T.sy=1+.09*u;T.sx=1-.06*u;T.aL=112;T.aR=-112;T.lL=-2;T.lR=2;T.tail=-26;T.head=4;T.tilt=2}
+    if(p>=1){place(j.x1,j.y1,j.s1);e.mode='land';e.lt=now;pop(ch,j.tgt&&j.s1>1.2?.6:1)}}}
   // la hoja le arrastra hacia arriba y, al frenar en seco, sale despedido.
   // Basado en: aplastar al recibir el empujón, las partes sueltas se quedan atrás (drag),
   // estirar al frenar y las extremidades siguen (follow-through), pausa en lo alto (moving hold) y caída más rápida.
@@ -786,27 +810,22 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
     if(q>=1){f.ph='fall';f.vy=0}}
    else{f.vy+=f.gf*dt;y=Y+f.vy*dt;const sp=Math.min(1,f.vy/1.2);T.sy=1+.1*sp;T.sx=1-.07*sp;T.aL=115;T.aR=-115;T.tail=-30;T.lL=-5;T.lR=5;T.head=4;
     if(y>=gy){y=gy;place(perchT().x,y);e.mode='land';e.lt=now;e.j={tgt:null,done:()=>{state='perch'}};
-     ch.sy.x=.74;ch.sx.x=1.22;ch.sy.v=.002;ch.sx.v=-.001;ch.by.x=5;kick('head',-.2);ch.aL.x=60;ch.aR.x=-60;kick('aL',-.6);kick('aR',.6);kick('tail',.8);
+     pop(ch);ch.aL.x=60;ch.aR.x=-60;
      later(()=>{const s=sv();s&&s.classList.remove('wide')},380);return void(raf2=requestAnimationFrame(frame))}}
    place(x,y)}
   else if(e.mode==='land'){if(now-e.lt>(e.j.tgt?300:210)){e.mode='idle';endMove();const d=e.j.done;e.j=null;d&&d()}}
   if(state==='perch'){const g=perchT();place(g.x,g.y)}
   // muelles
-  let rem=dt;while(rem>0){const h=Math.min(8,rem);rem-=h;for(const n in ch){const c=ch[n],tg=T[n];c.v+=(c.k*(tg-c.x)-c.c*c.v)*h;c.x+=c.v*h}}
-  const P=parts();if(P&&P.rig){const f=n=>ch[n].x.toFixed(2);
-   P.rig.style.transform=`translate(${f('bx')}px,${f('by')}px) rotate(${f('tilt')}deg) scale(${Math.min(1.14,Math.max(.88,ch.sx.x)).toFixed(3)},${Math.min(1.16,Math.max(.8,ch.sy.x)).toFixed(3)})`;
-   P.head.style.transform=`rotate(${f('head')}deg)`;P.tail.style.transform=`rotate(${f('tail')}deg)`;
-   P.armL.style.transform=`rotate(${f('aL')}deg)`;P.armR.style.transform=`rotate(${f('aR')}deg)`;
-   P.legL.style.transform=`rotate(${f('lL')}deg)`;P.legR.style.transform=`rotate(${f('lR')}deg)`}
+  stepCh(ch,T,dt);applyCh(parts(),ch);
   raf2=requestAnimationFrame(frame)}
  document.addEventListener('visibilitychange',go);
  const walkTo=(x,done)=>{if(X==null){place(x,baseY());done&&done();return}const dx=x-X;if(Math.abs(dx)<3){done&&done();return}
   if(RM.matches){place(x,baseY());done&&done();return}
-  const d=Math.sign(dx);if(eng.mode!=='walk'||d!==eng.dir)eng.v=eng.mode==='walk'?0:eng.v;faceDir(dx);clearP();state='walk';Object.assign(eng,{mode:'walk',tx:x,dir:d,onDone:done});
+  const d=Math.sign(dx);const fresh=eng.mode!=='walk';if(!fresh&&d!==eng.dir)eng.v=0;if(fresh){eng.v=0;eng.st=performance.now()}faceDir(dx);clearP();state='walk';Object.assign(eng,{mode:'walk',tx:x,dir:d,onDone:done});
   busy={cancel(){if(eng.mode==='walk'){eng.mode='idle';eng.v=0}}};go()};
  const jump=(x0,y0,s0,x1,y1,s1,done,hgt=70,tgt)=>{if(RM.matches){if(typeof tgt==='function'){const g=tgt();x1=g.x;y1=g.y;s1=g.s}place(x1,y1,s1);done&&done();return}
   faceDir(x1-x0||1);clearP();place(x0,y0,s0);state='jump';eng.v=0;
-  eng.mode='jump';eng.j={x0,y0,s0,x1,y1,s1,h:hgt,tgt:typeof tgt==='function'?tgt:null,t0:performance.now(),ant:hgt<35?110:170,d:Math.min(780,380+Math.hypot(x1-x0,y1-y0)*0.55+hgt*1.5),done};
+  eng.mode='jump';eng.j={x0,y0,s0,x1,y1,s1,h:hgt,tgt:typeof tgt==='function'?tgt:null,t0:performance.now(),ant:hgt<=0?0:hgt<35?100:160,d:Math.min(820,400+Math.hypot(x1-x0,y1-y0)*0.55+hgt*1.6),done};
   busy={cancel(){if(eng.mode==='jump'||eng.mode==='land')eng.mode='idle'}};go()};
  const av=document.querySelector('.cocoAv'),avSvg=()=>av&&av.querySelector('svg');
  const heroBox=()=>{const r=avSvg().getBoundingClientRect();const s=r.height/H;return{x:r.left+r.width/2-W*s/2,y:r.bottom-H*s,s}};
@@ -848,15 +867,26 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
  let ly=scrollY,vel=0,lean=0,raf=0;const tick=()=>{lean+=(Math.max(-10,Math.min(10,vel*.45))-lean)*.16;vel*=.85;mini.style.setProperty('--lean',lean.toFixed(2)+'deg');if(Math.abs(vel)>.2||Math.abs(lean)>.15)raf=requestAnimationFrame(tick);else{raf=0;mini.style.setProperty('--lean','0deg')}};
  addEventListener('scroll',()=>{const y=scrollY;vel=vel*.6+(y-ly)*.4;ly=y;if(!raf&&!RM.matches&&state==='idle')raf=requestAnimationFrame(tick)},{passive:true});
  // gestos de vez en cuando
- setInterval(()=>{if((state!=='idle'&&state!=='perch')||document.hidden||RM.matches)return;eng.g=['look','wave2','scratch','look'][Math.floor(Math.random()*4)];eng.gt=performance.now()},9000);
+ // el Coco grande de la tarjeta usa el mismo motor
+ const hch=mkCh(),HP={},hG={g:null,gt:0};let hraf=0,hlt=0;
+ const hframe=()=>{hraf=0;const s=avSvg();if(!s||!onInicio()||document.hidden||av.style.visibility==='hidden'){hlt=0;return}
+  const now=performance.now(),dt=hlt?Math.max(1,Math.min(40,now-hlt)):16;hlt=now;const T=baseT(now,mood(),hG);if(T._pop)pop(hch,.7);stepCh(hch,T,dt);applyCh(partsOf(HP,s),hch);hraf=requestAnimationFrame(hframe)};
+ const hgo=()=>{if(!hraf&&!RM.matches&&av)hraf=requestAnimationFrame(hframe)};
+ setInterval(hgo,800);document.addEventListener('visibilitychange',hgo);
+ window.__cocoHeroHop=()=>{gesture(hG,'hop');hgo()};
+ // gestos de vez en cuando, sin que cansen: cada 12-18 s y no siempre el mismo
+ let lastG='';const pickG=()=>{const m=mood();const opts=m==='fiesta'?['look','wave2','hop','scratch']:['look','wave2','scratch','look'];let g;do g=opts[Math.floor(Math.random()*opts.length)];while(g===lastG&&opts.length>1);lastG=g;return g};
+ const gLoop=()=>{setTimeout(gLoop,12000+Math.random()*6000);if(document.hidden||RM.matches)return;
+  if((state==='idle'||state==='perch')&&mini.classList.contains('on'))gesture(eng,pickG());else if(state==='off'&&onInicio())gesture(hG,pickG())};setTimeout(gLoop,9000);
  mini.addEventListener('click',()=>{if(state!=='idle')return;stopAll();jump(X,baseY(),1,X,baseY(),1,()=>window.__cocoChat&&window.__cocoChat(),34)});
- window.__cocoCheer=()=>{if(state==='perch'){eng.g='clap';eng.gt=performance.now();return}if(state==='idle'&&mini.classList.contains('on')){eng.g='clap';eng.gt=performance.now();jump(X,baseY(),1,X,baseY(),1,null,26);return}const tgt=avSvg();if(!tgt)return;tgt.classList.add('clap');setTimeout(()=>tgt.classList.remove('clap'),1300);if(state==='idle')jump(X,baseY(),1,X,baseY(),1,null,26)};
- setTimeout(()=>{const h=avSvg();if(h&&!RM.matches){h.classList.add('wave2');setTimeout(()=>h.classList.remove('wave2'),1900)}},900);
- window.__cocoMini={eng,ch,walkTo,jump,goDown,goUp,dropIn,pose,place,state:()=>state,X:()=>X};
+ window.__cocoCheer=()=>{if(state==='perch'){gesture(eng,'clap');return}if(state==='idle'&&mini.classList.contains('on')){gesture(eng,'clap');jump(X,baseY(),1,X,baseY(),1,null,26);return}gesture(hG,'hop');setTimeout(()=>gesture(hG,'clap'),900);hgo()};
+ setTimeout(()=>{if(!RM.matches){gesture(hG,'wave2');hgo()}},900);
+ window.__cocoMini={eng,ch,hch,hG,walkTo,jump,goDown,goUp,dropIn,pose,place,state:()=>state,X:()=>X};
  const prev=window.__renderSum;window.__renderSum=()=>{prev&&prev();paint()};paint();setTimeout(sync,300);}
 // selector de tema
-{const c=document.createElement('section');c.className='card thmCard';c.innerHTML='<h2>Aspecto</h2><p class="hint" style="margin:4px 0 0">Oscuro, claro estilo Apple o lo que tenga puesto el iPhone.</p><div class="thm" role="group" aria-label="Aspecto"><button type="button" data-th="oscuro">Oscuro</button><button type="button" data-th="claro">Claro</button><button type="button" data-th="auto">Auto</button></div><div class="bgT"><b>Fondo</b><div class="bgs"><button type="button" data-bg="aurora"><i></i>Aurora</button><button type="button" data-bg="atardecer"><i></i>Atardecer</button><button type="button" data-bg="noche"><i></i>Noche</button></div></div><label class="glT"><span><b>Cristal líquido</b><small>Tarjetas y barra de cristal, estilo iOS 26</small></span><input type="checkbox" id="glC"><i></i></label>';
+{const c=document.createElement('section');c.className='card thmCard';c.innerHTML='<h2>Aspecto</h2><p class="hint" style="margin:4px 0 0">Oscuro, claro estilo Apple o lo que tenga puesto el iPhone.</p><div class="thm" role="group" aria-label="Aspecto"><button type="button" data-th="oscuro">Oscuro</button><button type="button" data-th="claro">Claro</button><button type="button" data-th="auto">Auto</button></div><div class="bgT"><b>Fondo</b><div class="bgs"><button type="button" data-bg="aurora"><i></i>Aurora</button><button type="button" data-bg="atardecer"><i></i>Atardecer</button><button type="button" data-bg="noche"><i></i>Noche</button></div></div><label class="glT"><span><b>Animaciones con rebote</b><small>Botones, tarjetas y ventanas con un rebote suave (prueba)</small></span><input type="checkbox" id="dzC"><i></i></label><label class="glT"><span><b>Cristal líquido</b><small>Tarjetas y barra de cristal, estilo iOS 26</small></span><input type="checkbox" id="glC"><i></i></label>';
  V.casa.insertBefore(c,V.casa.querySelector('#settings'));
+ {const dc=c.querySelector('#dzC');dc.checked=document.documentElement.classList.contains('dz');dc.onchange=()=>{localStorage.setItem('mhDz',dc.checked?'1':'0');document.documentElement.classList.toggle('dz',dc.checked)}}
  {const gc=c.querySelector('#glC');gc.checked=document.documentElement.classList.contains('lg');gc.onchange=()=>{localStorage.setItem('mhGlass',gc.checked?'1':'0');const h=document.documentElement;h.classList.add('thx');window.__applyTheme();setTimeout(()=>h.classList.remove('thx'),450)}}
  {const mb=()=>{const b=localStorage.getItem('mhBg')||'aurora';c.querySelectorAll('[data-bg]').forEach(x=>x.classList.toggle('on',x.dataset.bg===b))};mb();c.querySelector('.bgs').addEventListener('click',e=>{const x=e.target.closest('[data-bg]');if(!x)return;localStorage.setItem('mhBg',x.dataset.bg);window.__applyTheme();mb()})}
  const mark=()=>{const t=localStorage.getItem('mhTheme')||'oscuro';c.querySelectorAll('[data-th]').forEach(b=>b.classList.toggle('on',b.dataset.th===t))};mark();

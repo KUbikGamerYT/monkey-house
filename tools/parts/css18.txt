@@ -1,0 +1,21 @@
+/* PRUEBA: la app con rebote suave estilo dibujos animados (html.dz). Para quitarlo: borrar este bloque y el interruptor de Aspecto */
+@media(prefers-reduced-motion:no-preference){
+html.dz{--bnc:cubic-bezier(.34,1.56,.64,1);--bncS:cubic-bezier(.3,1.35,.6,1)}
+/* botones: se aplastan al pulsar y rebotan al soltar */
+html.dz button,html.dz .chip,html.dz [data-th],html.dz [data-bg]{transition:transform .38s var(--bnc),background-color .2s,color .2s,box-shadow .2s,opacity .2s}
+html.dz button:active,html.dz .chip:active{transform:scale(.93);transition-duration:.08s}
+html.dz .tabbar .plus:active{transform:scale(.86)}
+/* barra de abajo: el icono elegido da un saltito con aplastar y estirar */
+html.dz .tabbar button.on svg{animation:dzTab .55s var(--bncS) both}
+@keyframes dzTab{0%{transform:scale(1,1)}20%{transform:scale(1.18,.82)}45%{transform:translateY(-5px) scale(.9,1.12)}70%{transform:translateY(0) scale(1.06,.95)}100%{transform:none}}
+/* tarjetas al cambiar de sección: entran con un pequeño rebote, una detrás de otra */
+html.dz .view.on.in-r>*,html.dz .view.on.in-l>*,html.dz .view.on.in-u>*{animation:dzIn .55s var(--bncS) both;animation-delay:calc(var(--i,0)*45ms)}
+html.dz .view.on>*{animation-timing-function:var(--bncS)}
+@keyframes dzIn{0%{opacity:0;transform:translate3d(var(--dx,0),16px,0) scale(.97)}60%{opacity:1}}
+/* ventanas que suben: frenan con un pequeño rebote */
+html.dz .msheet>.in{transition:transform .5s var(--bncS)!important}
+html.dz body:not(.apOpen) .apCard{transition:transform .32s cubic-bezier(.4,0,.9,.5),bottom .15s}
+/* interruptores y pestañas del segmentado */
+html.dz .thm button.on,html.dz .seg .on{animation:dzPop .4s var(--bnc)}
+@keyframes dzPop{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:none}}
+}
