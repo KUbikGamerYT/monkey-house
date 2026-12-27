@@ -626,7 +626,7 @@ window.__confetti=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches
  const upd=()=>{greet();const m=window.__mh,hb=window.__hub;if(!m||!hb)return;const s=m.month(m.key);const now=m.NOW(),k=m.key;const ml=new Date(k+'-15').toLocaleDateString('es-ES',{month:'long'});
   const n=document.getElementById('hmN');if(n){const v=m.eur0(s.avail);if(n.textContent!==v)n.textContent=v;n.classList.toggle('neg',s.avail<0)}
   const d=new Date(),left=new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate()+1;
-  const hs=document.getElementById('hmS');if(hs)hs.textContent=k===now&&s.avail>0?`en ${ml} · unos ${m.eur0(s.avail/left)} al día`:k<now?`así cerró ${ml}`:`en ${ml}`;
+  const hs=document.getElementById('hmS');if(hs)hs.textContent=k===now&&s.avail>0?`en ${ml} · ${left===1?'último día':'quedan '+left+' días'}`:k<now?`así cerró ${ml}`:`en ${ml}`;
   const mc=document.getElementById('moodChip'),mn=document.getElementById('moodName');if(mc&&mn)mc.textContent=mn.textContent;
   // meta cumplida: confeti una vez por mes, al ver el resumen
   const sc=document.querySelector('.sumCard:not([hidden]) .ok');const sk=sc&&document.querySelector('.sumCard h3')?.textContent;if(sk&&!localStorage.getItem('mhCelM-'+sk)&&!m.demo){localStorage.setItem('mhCelM-'+sk,'1');setTimeout(window.__confetti,500)}};
@@ -665,7 +665,7 @@ ${brows}${eyes}<ellipse cx="60" cy="71" rx="5.5" ry="3.8" fill="${P}" ${st} stro
  const catN=c=>{const m=window.__mh;const k=m.CAT[c]||m.CAT.otros;return k.e+' '+k.n.toLowerCase()};
  const tips=()=>{const d=D();if(!d)return[];const {s,E,meta,prev,left,isNow,bc,pc}=d;const out=[];
   if(s.inc<=0)return['Hola, soy '+NAME+'. Poned vuestros sueldos en Casa › Ajustes y empiezo a echaros una mano con las cuentas.'];
-  if(isNow&&s.avail>0)out.push(`Os quedan ${E(s.avail)} este mes. Si gastáis menos de ${E(s.avail/left)} al día, vais genial.`);
+  if(isNow&&s.avail>0)out.push(`Si gastáis menos de ${E(s.avail/left)} al día hasta fin de mes, vais genial.`);
   if(meta){if(prev>=meta)out.push(`Vais cumpliendo la meta: ahora mismo ahorraríais ${E(prev)}, ${E(prev-meta)} más de lo que os propusisteis.`);else out.push(`Para llegar a la meta de ${E(meta)} os faltan ${E(meta-prev)}. ${isNow&&left>0?'Recortando unos '+E((meta-prev)*2/left)+' al día lo conseguís.':''}`)}
   const up=Object.entries(bc).map(([c,v])=>[c,v,pc[c]||0]).filter(x=>x[2]>0&&x[1]>x[2]*1.2).sort((a,b)=>(b[1]-b[2])-(a[1]-a[2]))[0];
   if(up)out.push(`Ojo con ${catN(up[0])}: lleváis ${E(up[1])}, ${E(up[1]-up[2])} más que el mes pasado.`);
@@ -694,7 +694,7 @@ ${brows}${eyes}<ellipse cx="60" cy="71" rx="5.5" ry="3.8" fill="${P}" ${st} stro
  const av=document.createElement('button');av.type='button';av.className='cocoAv';av.setAttribute('aria-label','Hablar con '+NAME);if(pt)pt.after(av);
  const say=hc&&hc.querySelector('#moodTitle');let ti=0,lastK='';
  const refresh=()=>{const k=mood();if(k!==lastK){av.innerHTML=svg(k)+'<span class="cocoN">'+NAME+'</span>';lastK=k}const tp=tips();if(say&&tp.length){say.textContent=tp[ti%tp.length];say.dataset.coco='1'}};
- if(say){say.classList.add('cocoSay');say.addEventListener('click',()=>{ti++;say.classList.remove('flip');void say.offsetWidth;say.classList.add('flip');refresh()})}
+ if(say){const hg=hc.querySelector('.heroGrid');hg.appendChild(say);say.classList.add('cocoSay');say.addEventListener('click',()=>{ti++;say.classList.remove('flip');void say.offsetWidth;say.classList.add('flip');refresh()})}
  // chat
  const openChat=()=>{const w=document.createElement('div');w.className='cchat';const k=mood();
   w.innerHTML=`<div class="cch">${svg(k)}<div><b>${NAME}</b><small>El mono de la casa · usa solo vuestros datos</small></div></div><div class="cmsgs" id="cM"></div><div class="csug" id="cS"></div><form class="cin" id="cF"><input id="cQ" placeholder="Pregúntale a ${NAME}…" autocomplete="off" enterkeyhint="send"><button type="submit" aria-label="Enviar">↑</button></form>`;

@@ -842,6 +842,19 @@ html.lt .cin button{color:#fff}
 .coco .qm{animation:qm 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes qm{50%{transform:translateY(-4px) rotate(10deg)}}
 .cocoAv.jump svg{animation:jump .6s var(--ease)}@keyframes jump{30%{transform:translateY(-14px) scale(1.05)}60%{transform:translateY(2px) scale(.97,1.03)}}
 }
+.heroCard .heroGrid{row-gap:0!important;align-items:center!important}
+.heroCard .heroGrid>div:not(.portrait):not(.moodChip){grid-row:1!important;grid-column:1;min-width:0}
+.cocoAv{grid-row:1!important;align-self:center}
+.hmN{font-size:clamp(36px,11vw,48px)!important;white-space:nowrap}
+.hmS{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heroCard .say.cocoSay{grid-column:1/-1;grid-row:2;margin:14px 0 0!important;max-width:none;border-radius:18px!important;font-size:15px!important;padding:12px 16px!important}
+.heroCard .say.cocoSay::before{content:"";position:absolute;right:38px;top:-7px;width:12px;height:12px;background:inherit;border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg);border-radius:2px 0 0 0}
+html.lg .heroCard .say.cocoSay{background:rgba(255,255,255,.08)}
+html.lt .heroCard .say.cocoSay{background:#f2f2f6}
+html.lt.lg .heroCard .say.cocoSay{background:rgba(255,255,255,.7)}
+.heroCard .say.cocoSay::before{display:none}
+.brand h1{font-size:16px!important}.brand::before{width:34px!important;height:34px!important}
+.top{gap:10px}.month{flex:none}.month b{font-size:13px!important}
 /* tema claro (apple) */
 html.lt{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--ink:#1d1d1f;--mut:#6e6e73;--line:rgba(0,0,0,.08);--soft:rgba(0,0,0,.05);
 --money:#0071e3;--mint:#0071e3;--free:#1a9e6a;--sav:#6a5cff;--var:#e5603f;--fix:#a1a1a6;--cush:#d2d2d7;--res:#d2d2d7;--red:#e0352b;
@@ -1695,7 +1708,7 @@ window.__confetti=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches
  const upd=()=>{greet();const m=window.__mh,hb=window.__hub;if(!m||!hb)return;const s=m.month(m.key);const now=m.NOW(),k=m.key;const ml=new Date(k+'-15').toLocaleDateString('es-ES',{month:'long'});
   const n=document.getElementById('hmN');if(n){const v=m.eur0(s.avail);if(n.textContent!==v)n.textContent=v;n.classList.toggle('neg',s.avail<0)}
   const d=new Date(),left=new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate()+1;
-  const hs=document.getElementById('hmS');if(hs)hs.textContent=k===now&&s.avail>0?`en ${ml} · unos ${m.eur0(s.avail/left)} al día`:k<now?`así cerró ${ml}`:`en ${ml}`;
+  const hs=document.getElementById('hmS');if(hs)hs.textContent=k===now&&s.avail>0?`en ${ml} · ${left===1?'último día':'quedan '+left+' días'}`:k<now?`así cerró ${ml}`:`en ${ml}`;
   const mc=document.getElementById('moodChip'),mn=document.getElementById('moodName');if(mc&&mn)mc.textContent=mn.textContent;
   // meta cumplida: confeti una vez por mes, al ver el resumen
   const sc=document.querySelector('.sumCard:not([hidden]) .ok');const sk=sc&&document.querySelector('.sumCard h3')?.textContent;if(sk&&!localStorage.getItem('mhCelM-'+sk)&&!m.demo){localStorage.setItem('mhCelM-'+sk,'1');setTimeout(window.__confetti,500)}};
@@ -1734,7 +1747,7 @@ ${brows}${eyes}<ellipse cx="60" cy="71" rx="5.5" ry="3.8" fill="${P}" ${st} stro
  const catN=c=>{const m=window.__mh;const k=m.CAT[c]||m.CAT.otros;return k.e+' '+k.n.toLowerCase()};
  const tips=()=>{const d=D();if(!d)return[];const {s,E,meta,prev,left,isNow,bc,pc}=d;const out=[];
   if(s.inc<=0)return['Hola, soy '+NAME+'. Poned vuestros sueldos en Casa › Ajustes y empiezo a echaros una mano con las cuentas.'];
-  if(isNow&&s.avail>0)out.push(`Os quedan ${E(s.avail)} este mes. Si gastáis menos de ${E(s.avail/left)} al día, vais genial.`);
+  if(isNow&&s.avail>0)out.push(`Si gastáis menos de ${E(s.avail/left)} al día hasta fin de mes, vais genial.`);
   if(meta){if(prev>=meta)out.push(`Vais cumpliendo la meta: ahora mismo ahorraríais ${E(prev)}, ${E(prev-meta)} más de lo que os propusisteis.`);else out.push(`Para llegar a la meta de ${E(meta)} os faltan ${E(meta-prev)}. ${isNow&&left>0?'Recortando unos '+E((meta-prev)*2/left)+' al día lo conseguís.':''}`)}
   const up=Object.entries(bc).map(([c,v])=>[c,v,pc[c]||0]).filter(x=>x[2]>0&&x[1]>x[2]*1.2).sort((a,b)=>(b[1]-b[2])-(a[1]-a[2]))[0];
   if(up)out.push(`Ojo con ${catN(up[0])}: lleváis ${E(up[1])}, ${E(up[1]-up[2])} más que el mes pasado.`);
@@ -1763,7 +1776,7 @@ ${brows}${eyes}<ellipse cx="60" cy="71" rx="5.5" ry="3.8" fill="${P}" ${st} stro
  const av=document.createElement('button');av.type='button';av.className='cocoAv';av.setAttribute('aria-label','Hablar con '+NAME);if(pt)pt.after(av);
  const say=hc&&hc.querySelector('#moodTitle');let ti=0,lastK='';
  const refresh=()=>{const k=mood();if(k!==lastK){av.innerHTML=svg(k)+'<span class="cocoN">'+NAME+'</span>';lastK=k}const tp=tips();if(say&&tp.length){say.textContent=tp[ti%tp.length];say.dataset.coco='1'}};
- if(say){say.classList.add('cocoSay');say.addEventListener('click',()=>{ti++;say.classList.remove('flip');void say.offsetWidth;say.classList.add('flip');refresh()})}
+ if(say){const hg=hc.querySelector('.heroGrid');hg.appendChild(say);say.classList.add('cocoSay');say.addEventListener('click',()=>{ti++;say.classList.remove('flip');void say.offsetWidth;say.classList.add('flip');refresh()})}
  // chat
  const openChat=()=>{const w=document.createElement('div');w.className='cchat';const k=mood();
   w.innerHTML=`<div class="cch">${svg(k)}<div><b>${NAME}</b><small>El mono de la casa · usa solo vuestros datos</small></div></div><div class="cmsgs" id="cM"></div><div class="csug" id="cS"></div><form class="cin" id="cF"><input id="cQ" placeholder="Pregúntale a ${NAME}…" autocomplete="off" enterkeyhint="send"><button type="submit" aria-label="Enviar">↑</button></form>`;
