@@ -768,6 +768,17 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
     const vy=(j.y1-j.y0)-j.h*4*(1-2*p);T.sy=1+Math.max(-.07,Math.min(.12,Math.abs(vy)/1400))*(p<.5?1:.7);T.sx=2-T.sy;
     T.aL=p<.5?100:55;T.aR=-T.aL;T.lL=p<.65?-20:-3;T.lR=-T.lL;T.tilt=(p-.4)*12;T.head=p<.5?-5:4;T.tail=p<.5?-18:16;
     if(p>=1){place(j.x1,j.y1,j.s1);e.mode='land';e.lt=now;const soft=j.tgt?.55:1;kick('sy',-.0075*soft);kick('sx',.005*soft);kick('by',.35*soft);kick('head',-.12*soft);kick('aL',-.25);kick('aR',.25)}}}
+  // la hoja le arrastra hacia arriba y, al frenar en seco, sale despedido
+  else if(e.mode==='ride'){const r=e.r,st=apEl.getBoundingClientRect().top,feet=Y+H-9;
+   if(r.last!=null){const vs=(st-r.last)/dt;if(r.on){r.vmax=Math.min(r.vmax,vs);if(vs<-.02)r.moved=1}r.vs=vs}r.last=st;
+   if(!r.on){T.head=-4;T.aL=10;T.aR=-10;if(st<=feet+1){r.on=1;kick('sy',-.006);kick('sx',.004);kick('by',.3)}}
+   if(r.on){place(X,st-H+9);T.sy=.9;T.sx=1.08;T.by=3;T.aL=70;T.aR=-70;T.lL=-8;T.lR=8;T.head=-6;T.tail=18;T.tilt=-2;
+    if(r.moved&&r.vs>-.02){const v=Math.max(.7,Math.min(1.15,-r.vmax*.6)),g=v*v/(2*100),tf=2*v/g,px=perchT().x;
+     e.f={vx:(px-X)/tf,vy:-v,g};faceDir(px-X||1);e.mode='fly';kick('sy',.005);kick('by',-.3)}}}
+  else if(e.mode==='fly'){const f=e.f;f.vy+=f.g*dt;let x=X+f.vx*dt,y=Y+f.vy*dt;const gy=perchT().y;
+   const up=f.vy<0;T.sy=up?1.08:1.03;T.sx=2-T.sy;T.aL=up?105:60;T.aR=-T.aL;T.lL=up?-18:-4;T.lR=-T.lL;T.tilt=f.vx*12+(up?-3:4);T.head=up?-5:4;T.tail=up?-16:14;
+   if(!up&&y>=gy){y=gy;place(perchT().x,y);e.mode='land';e.lt=now;e.j={tgt:null,done:()=>{state='perch'}};kick('sy',-.0075);kick('sx',.005);kick('by',.35);kick('head',-.12);kick('aL',-.25);kick('aR',.25)}
+   else place(x,y)}
   else if(e.mode==='land'){if(now-e.lt>(e.j.tgt?300:210)){e.mode='idle';endMove();const d=e.j.done;e.j=null;d&&d()}}
   if(state==='perch'){const g=perchT();place(g.x,g.y)}
   // muelles
@@ -803,8 +814,10 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
  const perchT=()=>{const r=apEl.getBoundingClientRect();return{x:42,y:Math.max(8,r.top)-H+9,s:1}};
  const heroInView=()=>{if(!onInicio()||!av||!avSvg())return false;const r=avSvg().getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight&&r.height>0};
  const perchUp=()=>{perch=1;stopAll();mini.classList.add('top');let x0,y0,s0;
-  if(state==='off'){if(heroInView()){const h=heroBox();x0=h.x;y0=h.y;s0=h.s;av.style.visibility='hidden'}else{x0=tabX();y0=baseY();s0=1}show(true)}else{x0=X;y0=Y;s0=1}
-  const g=perchT();jump(x0,y0,s0,g.x,g.y,1,()=>{state='perch'},95,perchT)};
+  if(state==='off'&&heroInView()){const h=heroBox();x0=h.x;y0=h.y;s0=h.s;av.style.visibility='hidden';show(true);const g=perchT();jump(x0,y0,s0,g.x,g.y,1,()=>{state='perch'},30,perchT);return}
+  if(state==='off'){show(true);place(tabX(),baseY())}else place(X,baseY());
+  if(RM.matches){const g=perchT();place(g.x,g.y);state='perch';return}
+  clearP();state='jump';eng.v=0;eng.mode='ride';eng.r={on:0,moved:0,vmax:0,last:null,vs:0};busy={cancel(){if(['ride','fly','land','jump'].includes(eng.mode))eng.mode='idle'}};go()};
  const perchDown=()=>{perch=0;stopAll();const fin=()=>{mini.classList.remove('top')};
   if(heroInView()){jump(X,Y,1,0,0,1,()=>{av.style.visibility='';show(false);fin();state='off';sync()},60,heroBox)}
   else{const tx=tabX();jump(X,Y,1,tx,baseY(),1,()=>{fin();state='idle';sync()},50,()=>({x:tabX(),y:baseY(),s:1}))}};

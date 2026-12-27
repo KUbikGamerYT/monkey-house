@@ -2,3 +2,5 @@
 .coco.eng .rig,.coco.eng .legL,.coco.eng .legR,.coco.eng .armL,.coco.eng .armR,.coco.eng .head,.coco.eng .tail{animation:none!important;transition:none!important}
 .cocoMini .cmFace{transition:none!important}
 .cocoMini.top{z-index:47}
+/* la hoja de Apuntar sube con fuerza y frena en seco */
+body.apOpen .apCard{transition:transform .36s cubic-bezier(.5,0,.92,.62),bottom .15s}
