@@ -778,6 +778,206 @@ html.lt .bgs [data-bg=noche] i{background:linear-gradient(180deg,#c9d4ff,#f2f1fb
 .pieN{color:var(--ink)!important}
 .heroCard .heroGrid>div:not(.portrait):not(.moodChip){grid-row:1/span 2}
 .moodChip{grid-row:2;align-self:start;margin-top:8px}
+/* Coco, el mono */
+.heroCard .portrait{display:none!important}
+.moodChip{display:none!important}
+.cocoAv{all:unset;cursor:pointer;order:2;grid-column:2;grid-row:1/span 2;align-self:start;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:2px;width:84px;-webkit-tap-highlight-color:transparent}
+.cocoAv svg{width:84px;height:94px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.cocoN{font-size:11px;font-weight:700;color:var(--mut);letter-spacing:.04em}
+.heroCard .heroGrid{grid-template-columns:minmax(0,1fr) 84px!important}
+@media(prefers-reduced-motion:no-preference){
+.coco .body{animation:bob 3.2s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes bob{50%{transform:translateY(-3px) rotate(-2deg)}}
+.coco .eyes{animation:blink 4.5s infinite;transform-origin:50% 51%;transform-box:fill-box}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.coco.m-fiesta .body{animation:dance 1.4s ease-in-out infinite}
+@keyframes dance{25%{transform:rotate(-6deg) translateY(-2px)}75%{transform:rotate(6deg) translateY(-2px)}}
+.coco .sweat{animation:sw 1.6s ease-in infinite}@keyframes sw{to{transform:translateY(10px);opacity:0}}
+.cocoAv:active svg{transform:scale(.92);transition:transform .15s}
+.cocoSay.flip{animation:flip .35s var(--ease)}@keyframes flip{from{opacity:0;transform:translateY(6px) scale(.97)}}
+}
+.cocoSay{cursor:pointer}
+.cocoSay::after{content:"";position:absolute;right:-7px;top:16px;width:12px;height:12px;background:inherit;border-right:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg);display:none}
+.heroCard .say{border-radius:16px 4px 16px 16px!important}
+.cchat{display:flex;flex-direction:column;gap:12px}
+.cch{display:flex;gap:12px;align-items:center}
+.cch svg{width:60px;height:68px;flex:none}
+.cch b{display:block;font-size:18px}.cch small{color:var(--mut);font-size:12px}
+.cmsgs{display:flex;flex-direction:column;gap:8px;min-height:160px;max-height:46vh;overflow:auto;padding:4px 2px}
+.cb{max-width:84%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.4;white-space:pre-line}
+.cb.co{align-self:flex-start;background:var(--soft);border:1px solid var(--line);border-bottom-left-radius:6px}
+.cb.me{align-self:flex-end;background:var(--money);color:#1b1500;border-bottom-right-radius:6px;font-weight:500}
+html.lt .cb.me{color:#fff}
+.cb.typ{display:flex;gap:4px;padding:14px}
+.cb.typ i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:typ 1s infinite}
+.cb.typ i:nth-child(2){animation-delay:.15s}.cb.typ i:nth-child(3){animation-delay:.3s}
+@keyframes typ{50%{opacity:.3;transform:translateY(-3px)}}
+.csug{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.csug::-webkit-scrollbar{display:none}
+.csug button{all:unset;cursor:pointer;flex:none;padding:9px 14px;border-radius:99px;background:var(--soft);border:1px solid var(--line);font-size:13px;white-space:nowrap}
+.cin{display:flex;gap:8px}
+.cin input{flex:1;min-width:0;border-radius:99px!important;padding:13px 16px!important;font-size:16px!important}
+.cin button{all:unset;cursor:pointer;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--money);color:#1b1500;font-size:20px;font-weight:700;flex:none}
+html.lt .cin button{color:#fff}
+/* Coco v2: cuerpo entero */
+.cocoAv{width:96px}.cocoAv svg{width:96px;height:128px}
+.heroCard .heroGrid{grid-template-columns:minmax(0,1fr) 96px!important}
+.cch svg{width:58px;height:78px}
+.coco .head,.coco .armL,.coco .armR,.coco .tail,.coco .hat{transform-box:fill-box}
+@media(prefers-reduced-motion:no-preference){
+.coco .body{animation:bob2 3.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes bob2{50%{transform:translateY(-3px)}}
+.coco .head{animation:tilt 5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes tilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-4deg)}60%{transform:rotate(3deg)}}
+.coco .tail{animation:tail 2.4s ease-in-out infinite;transform-origin:0% 100%}
+@keyframes tail{50%{transform:rotate(10deg)}}
+.coco .armL{transform-origin:85% 10%}.coco .armR{transform-origin:15% 10%}
+.coco.m-fiesta .armR,.cocoAv.wave .coco .armR{animation:wave .5s ease-in-out infinite alternate}
+@keyframes wave{from{transform:rotate(-20deg)}to{transform:rotate(-120deg)}}
+.coco.m-fiesta .body{animation:hop .9s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.coco.m-alerta .body,.coco.m-rojo .body{animation:shake 2.6s ease-in-out infinite}
+@keyframes shake{0%,80%,100%{transform:translateX(0)}84%{transform:translateX(-2px)}88%{transform:translateX(2px)}92%{transform:translateX(-2px)}96%{transform:translateX(2px)}}
+.coco.m-preocupado .head{animation:sad 4s ease-in-out infinite}@keyframes sad{50%{transform:rotate(-6deg) translateY(2px)}}
+.coco .qm{animation:qm 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes qm{50%{transform:translateY(-4px) rotate(10deg)}}
+.cocoAv.jump svg{animation:jump .6s var(--ease)}@keyframes jump{30%{transform:translateY(-14px) scale(1.05)}60%{transform:translateY(2px) scale(.97,1.03)}}
+}
+.heroCard .heroGrid{row-gap:0!important;align-items:center!important}
+.heroCard .heroGrid>div:not(.portrait):not(.moodChip){grid-row:1!important;grid-column:1;min-width:0}
+.cocoAv{grid-row:1!important;align-self:center}
+.hmN{font-size:clamp(36px,11vw,48px)!important;white-space:nowrap}
+.hmS{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heroCard .say.cocoSay{grid-column:1/-1;grid-row:2;margin:14px 0 0!important;max-width:none;border-radius:18px!important;font-size:15px!important;padding:12px 16px!important}
+.heroCard .say.cocoSay::before{content:"";position:absolute;right:38px;top:-7px;width:12px;height:12px;background:inherit;border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg);border-radius:2px 0 0 0}
+html.lg .heroCard .say.cocoSay{background:rgba(255,255,255,.08)}
+html.lt .heroCard .say.cocoSay{background:#f2f2f6}
+html.lt.lg .heroCard .say.cocoSay{background:rgba(255,255,255,.7)}
+.heroCard .say.cocoSay::before{display:none}
+.brand h1{font-size:16px!important}.brand::before{width:34px!important;height:34px!important}
+.top{gap:10px}.month{flex:none}.month b{font-size:13px!important}
+/* Coco mini: personaje que anda por la barra */
+.cocoMini{all:unset;cursor:pointer;position:fixed;left:0;top:0;z-index:43;width:58px;height:76px;opacity:0;pointer-events:none;transform-origin:0 0;-webkit-tap-highlight-color:transparent;transition:opacity .2s}
+.cocoMini.on{opacity:1;pointer-events:auto}
+.cocoMini.hid{opacity:0!important;pointer-events:none!important}
+.cocoMini .cmPop,.cocoMini .cmIn,.cocoMini .cmFace{display:block;width:100%;height:100%}
+.cocoMini .cmIn{transform:rotate(var(--lean,0deg));transform-origin:50% 100%}
+.cocoMini .cmFace{transition:transform .1s linear;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+.cocoMini .cmFace.left{transform:scaleX(-1)}
+.cocoMini svg{width:58px;height:76px;display:block}
+/* Coco articulado */
+.coco .rig,.coco .rig g{transform-box:fill-box}
+.coco .rig{transform-origin:50% 100%}
+.coco .legL,.coco .legR{transform-origin:50% 4%}
+.coco .armL{transform-origin:80% 12%}.coco .armR{transform-origin:20% 12%}
+.coco .head{transform-origin:50% 96%}
+.coco .tail{transform-origin:4% 95%}
+.coco .knot{transform-origin:20% 0%}
+.coco .body{animation:none!important}
+@media(prefers-reduced-motion:no-preference){
+/* reposo: respira, cola, parpadeo, cabeza */
+.coco .rig{animation:cbreath 3.2s ease-in-out infinite}
+@keyframes cbreath{50%{transform:scale(1.012,.985)}}
+.coco .head{animation:chead 6s ease-in-out infinite}
+@keyframes chead{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}55%{transform:rotate(2.5deg)}}
+.coco .tail{animation:ctail 2.6s ease-in-out infinite}
+@keyframes ctail{0%,100%{transform:rotate(0)}50%{transform:rotate(12deg)}}
+.coco .armL{animation:carmL 3.2s ease-in-out infinite}.coco .armR{animation:carmR 3.2s ease-in-out infinite}
+@keyframes carmL{50%{transform:rotate(-5deg)}}@keyframes carmR{50%{transform:rotate(5deg)}}
+.coco .knot{animation:cknot 3.2s ease-in-out infinite}@keyframes cknot{50%{transform:rotate(8deg)}}
+/* fiesta: baila y saluda */
+.coco.m-fiesta .rig{animation:cdance 1s ease-in-out infinite}
+@keyframes cdance{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-4px) rotate(-4deg)}50%{transform:translateY(0) scale(1.03,.96)}75%{transform:translateY(-4px) rotate(4deg)}}
+.coco.m-fiesta .legL{animation:cstepL 1s ease-in-out infinite}.coco.m-fiesta .legR{animation:cstepR 1s ease-in-out infinite}
+@keyframes cstepL{25%{transform:rotate(14deg)}75%{transform:rotate(-4deg)}}@keyframes cstepR{25%{transform:rotate(4deg)}75%{transform:rotate(-14deg)}}
+.coco.m-fiesta .armR{animation:cwave .9s ease-in-out infinite}
+.coco.m-fiesta .armL{animation:cpump 1s ease-in-out infinite}@keyframes cpump{25%,75%{transform:rotate(25deg)}50%{transform:rotate(60deg)}}
+@keyframes cwave{0%,100%{transform:rotate(-140deg)}50%{transform:rotate(-105deg)}}
+/* preocupado: cabeza gacha, se rasca */
+.coco.m-preocupado .head{animation:csad 4.5s ease-in-out infinite}@keyframes csad{0%,100%{transform:rotate(-4deg) translateY(2px)}50%{transform:rotate(3deg) translateY(3px)}}
+.coco.m-preocupado .armR{animation:cscratch 4.5s ease-in-out infinite}
+@keyframes cscratch{0%,30%,100%{transform:rotate(0)}40%,70%{transform:rotate(-138deg)}45%,55%,65%{transform:rotate(-128deg)}50%,60%{transform:rotate(-146deg)}}
+/* alerta / rojo: tiembla, manos a la cara */
+.coco.m-alerta .rig,.coco.m-rojo .rig{animation:cshake 2.4s ease-in-out infinite}
+@keyframes cshake{0%,70%,100%{transform:translateX(0)}74%,82%,90%{transform:translateX(-1.6px)}78%,86%,94%{transform:translateX(1.6px)}}
+.coco.m-alerta .armL,.coco.m-rojo .armL{animation:none;transform:rotate(128deg)}.coco.m-alerta .armR,.coco.m-rojo .armR{animation:none;transform:rotate(-128deg)}
+/* dudoso: mano en la barbilla, cabeza ladeada */
+.coco.m-dudoso .armR{animation:none;transform:rotate(-118deg)}.coco.m-dudoso .head{animation:cthink 3s ease-in-out infinite}@keyframes cthink{50%{transform:rotate(7deg)}}
+/* ANDAR */
+.coco.walk .rig{animation:wbob .46s linear infinite}
+@keyframes wbob{0%,50%,100%{transform:translateY(0)}25%,75%{transform:translateY(-3.5px)}}
+.coco.walk .legL{animation:wlegL .46s linear infinite}.coco.walk .legR{animation:wlegR .46s linear infinite}
+@keyframes wlegL{0%,100%{transform:rotate(26deg)}50%{transform:rotate(-26deg)}}@keyframes wlegR{0%,100%{transform:rotate(-26deg)}50%{transform:rotate(26deg)}}
+.coco.walk .armL{animation:warmL .46s linear infinite}.coco.walk .armR{animation:warmR .46s linear infinite}
+@keyframes warmL{0%,100%{transform:rotate(-28deg)}50%{transform:rotate(22deg)}}@keyframes warmR{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(28deg)}}
+.coco.walk .head{animation:whead .46s linear infinite}@keyframes whead{0%,50%,100%{transform:rotate(-2deg)}25%,75%{transform:rotate(2deg) translateY(1px)}}
+.coco.walk .tail{animation:wtail .46s ease-in-out infinite}@keyframes wtail{50%{transform:rotate(18deg)}}
+/* AGACHARSE, SALTAR, ATERRIZAR */
+.coco.crouch .rig{animation:none;transform:translateY(6px) scale(1.08,.88);transition:transform .14s ease-out}
+.coco.crouch .armL{animation:none;transform:rotate(-35deg)}.coco.crouch .armR{animation:none;transform:rotate(35deg)}
+.coco.crouch .legL{animation:none;transform:rotate(-14deg)}.coco.crouch .legR{animation:none;transform:rotate(14deg)}
+.coco.air .rig{animation:none;transform:scale(.95,1.06)}
+.coco.air .armL{animation:none;transform:rotate(128deg);transition:transform .16s ease-out}.coco.air .armR{animation:none;transform:rotate(-128deg);transition:transform .16s ease-out}
+.coco.air .legL{animation:none;transform:rotate(-30deg) translateY(-3px);transition:transform .16s}.coco.air .legR{animation:none;transform:rotate(30deg) translateY(-3px);transition:transform .16s}
+.coco.air .tail{animation:none;transform:rotate(-25deg)}
+.coco.air .head{animation:none;transform:rotate(-4deg)}
+.coco.land .rig{animation:none;transform:translateY(5px) scale(1.12,.86)}
+.coco.land .armL{animation:none;transform:rotate(55deg)}.coco.land .armR{animation:none;transform:rotate(-55deg)}
+.coco.land .legL{animation:none;transform:rotate(-18deg)}.coco.land .legR{animation:none;transform:rotate(18deg)}
+.coco.crouch .rig g,.coco.land .rig g,.coco.land .rig{transition:transform .14s ease-out}
+/* gestos en reposo */
+.coco.look .head{animation:clook 1.8s ease-in-out}@keyframes clook{0%,100%{transform:rotate(0)}25%,40%{transform:rotate(-12deg)}60%,75%{transform:rotate(12deg)}}
+.coco.wave2 .armR{animation:cwave .45s ease-in-out 4}
+.coco.scratch .armR{animation:cscratch2 1.8s ease-in-out}@keyframes cscratch2{0%,100%{transform:rotate(0)}20%,80%{transform:rotate(-138deg)}30%,50%,70%{transform:rotate(-128deg)}40%,60%{transform:rotate(-146deg)}}
+.coco.scratch .head{animation:clook2 1.8s ease-in-out}@keyframes clook2{20%,80%{transform:rotate(6deg)}}
+}
+/* Coco más amigable: brazos relajados, saluda solo a ratos, aplaude */
+@media(prefers-reduced-motion:no-preference){
+.coco.m-fiesta .armR{animation:carmR 3.2s ease-in-out infinite}
+.coco.m-fiesta .armL{animation:carmL 3.2s ease-in-out infinite}
+.coco.m-fiesta .rig{animation:cdance2 2.2s ease-in-out infinite}
+@keyframes cdance2{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-2px) rotate(-2.5deg)}50%{transform:scale(1.015,.985)}75%{transform:translateY(-2px) rotate(2.5deg)}}
+.coco.m-fiesta .legL{animation:cstepL 2.2s ease-in-out infinite}.coco.m-fiesta .legR{animation:cstepR 2.2s ease-in-out infinite}
+.cocoAv.wave .coco .armR{animation:cwave .45s ease-in-out 3}
+.coco.wave2 .armR{animation:cwave .45s ease-in-out 4!important}
+.coco.clap .armL{animation:clapL .28s ease-in-out 4!important}.coco.clap .armR{animation:clapR .28s ease-in-out 4!important}
+@keyframes clapL{0%,100%{transform:rotate(-30deg)}50%{transform:rotate(-46deg)}}@keyframes clapR{0%,100%{transform:rotate(30deg)}50%{transform:rotate(46deg)}}
+.coco.clap .head{animation:chappy .56s ease-in-out 2}@keyframes chappy{50%{transform:rotate(-5deg) translateY(-1px)}}
+}
+@media(prefers-reduced-motion:no-preference){.coco.m-preocupado .armR{animation:carmR 3.2s ease-in-out infinite}}
+/* dudoso: brazo relajado, solo a ratos se toca la barbilla */
+@media(prefers-reduced-motion:no-preference){.coco.m-dudoso .armR{animation:cchin 7s ease-in-out infinite;transform:none}}
+@media(prefers-reduced-motion:reduce){.coco.m-dudoso .armR{transform:none}}
+@keyframes cchin{0%,55%,100%{transform:rotate(0)}65%,85%{transform:rotate(-112deg)}}
+/* motor de animación: el JS mueve las piezas del Coco pequeño */
+.coco.eng .rig,.coco.eng .legL,.coco.eng .legR,.coco.eng .armL,.coco.eng .armR,.coco.eng .head,.coco.eng .tail{animation:none!important;transition:none!important}
+.cocoMini .cmFace{transition:none!important}
+.cocoMini.top{z-index:47}
+/* la hoja de Apuntar sube con fuerza y frena en seco */
+body.apOpen .apCard{transition:transform .36s cubic-bezier(.5,0,.92,.62),bottom .15s}
+/* cara de sorpresa mientras lo lanzan */
+.coco .eyes{transform-box:fill-box;transform-origin:50% 50%;transition:transform .12s}
+.coco.wide .eyes{animation:none!important;transform:scale(1.3)}
+/* PRUEBA: la app con rebote suave estilo dibujos animados (html.dz). Para quitarlo: borrar este bloque y el interruptor de Aspecto */
+@media(prefers-reduced-motion:no-preference){
+html.dz{--bnc:cubic-bezier(.34,1.56,.64,1);--bncS:cubic-bezier(.3,1.35,.6,1)}
+/* botones: se aplastan al pulsar y rebotan al soltar */
+html.dz button,html.dz .chip,html.dz [data-th],html.dz [data-bg]{transition:transform .38s var(--bnc),background-color .2s,color .2s,box-shadow .2s,opacity .2s}
+html.dz button:active,html.dz .chip:active{transform:scale(.93);transition-duration:.08s}
+html.dz .tabbar .plus:active{transform:scale(.86)}
+/* barra de abajo: el icono elegido da un saltito con aplastar y estirar */
+html.dz .tabbar button.on svg{animation:dzTab .55s var(--bncS) both}
+@keyframes dzTab{0%{transform:scale(1,1)}20%{transform:scale(1.18,.82)}45%{transform:translateY(-5px) scale(.9,1.12)}70%{transform:translateY(0) scale(1.06,.95)}100%{transform:none}}
+/* tarjetas al cambiar de sección: entran con un pequeño rebote, una detrás de otra */
+html.dz .view.on.in-r>*,html.dz .view.on.in-l>*,html.dz .view.on.in-u>*{animation:dzIn .55s var(--bncS) both;animation-delay:calc(var(--i,0)*45ms)}
+html.dz .view.on>*{animation-timing-function:var(--bncS)}
+@keyframes dzIn{0%{opacity:0;transform:translate3d(var(--dx,0),16px,0) scale(.97)}60%{opacity:1}}
+/* ventanas que suben: frenan con un pequeño rebote */
+html.dz .msheet>.in{transition:transform .5s var(--bncS)!important}
+html.dz body:not(.apOpen) .apCard{transition:transform .32s cubic-bezier(.4,0,.9,.5),bottom .15s}
+/* interruptores y pestañas del segmentado */
+html.dz .thm button.on,html.dz .seg .on{animation:dzPop .4s var(--bnc)}
+@keyframes dzPop{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:none}}
+}
 /* tema claro (apple) */
 html.lt{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--ink:#1d1d1f;--mut:#6e6e73;--line:rgba(0,0,0,.08);--soft:rgba(0,0,0,.05);
 --money:#0071e3;--mint:#0071e3;--free:#1a9e6a;--sav:#6a5cff;--var:#e5603f;--fix:#a1a1a6;--cush:#d2d2d7;--res:#d2d2d7;--red:#e0352b;
@@ -839,7 +1039,7 @@ html.lt .list li.mv:active{background:rgba(0,0,0,0.030)!important}
 html.lt .tabbar{border:1px solid rgba(0,0,0,0.075)!important}
 html.lt .tabbar .ind{background:rgba(0,0,0,0.075)!important}
 html.lt .tabbar .plus{background:linear-gradient(145deg,#3a95ff,#0071e3)!important;color:#ffffff!important;box-shadow:0 10px 24px -6px rgba(0,113,227,.45),0 0 0 6px #f5f5f7!important}
-html.lt .toast{background:#1d1d1f!important;color:#f5f5f7!important}</style><script>(()=>{const m=matchMedia('(prefers-color-scheme: light)');const ap=()=>{const t=localStorage.getItem('mhTheme')||'oscuro';const lt=t==='claro'||(t==='auto'&&m.matches);document.documentElement.classList.toggle('lt',lt);const bg=localStorage.getItem('mhBg')||'aurora';['aurora','atardecer','noche'].forEach(k=>document.documentElement.classList.toggle('bg-'+k,k===bg));const g=localStorage.getItem('mhGlass');document.documentElement.classList.toggle('lg',g?g==='1':true);const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=lt?'#f5f5f7':'#0e0d14'};window.__applyTheme=ap;ap();m.addEventListener&&m.addEventListener('change',ap)})()</script>
+html.lt .toast{background:#1d1d1f!important;color:#f5f5f7!important}</style><script>(()=>{const m=matchMedia('(prefers-color-scheme: light)');const ap=()=>{const t=localStorage.getItem('mhTheme')||'oscuro';const lt=t==='claro'||(t==='auto'&&m.matches);document.documentElement.classList.toggle('lt',lt);const bg=localStorage.getItem('mhBg')||'aurora';['aurora','atardecer','noche'].forEach(k=>document.documentElement.classList.toggle('bg-'+k,k===bg));const g=localStorage.getItem('mhGlass');document.documentElement.classList.toggle('lg',g?g==='1':true);const z=localStorage.getItem('mhDz');document.documentElement.classList.toggle('dz',z?z==='1':location.pathname.indexOf('/preview/')>=0);const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=lt?'#f5f5f7':'#0e0d14'};window.__applyTheme=ap;ap();m.addEventListener&&m.addEventListener('change',ap)})()</script>
 
 
 <section class="hero band">
@@ -1273,7 +1473,7 @@ addEventListener('hashchange',fromHash);setTimeout(fromHash,600);
 $('form').onsubmit=async e=>{e.preventDefault();const a=Math.round(parseFloat($('amt').value)*100)/100;if(!(a>0))return;
  const x={kind,amount:a,note:$('desc').value.trim().slice(0,60),who:+$('payer').value,date:$('date').value||today(),t:Date.now()};
  if(kind==='gasto'){x.cat=cat;x.for=$('forWhom').value}
- if(await put('movs',uid(),x)){$('amt').value='';$('desc').value='';document.body.classList.remove('apOpen');toast(kind==='gasto'?'Apuntado. El mono toma nota.':'Ingreso apuntado.');
+ if(await put('movs',uid(),x)){$('amt').value='';$('desc').value='';document.body.classList.remove('apOpen');toast(kind==='gasto'?['¡Apuntado! Coco toma nota 🍌','¡Hecho! Así da gusto llevar las cuentas','¡Apuntado! Vais como un reloj 🐒','Guardado. ¡Buen trabajo, equipo!'][Math.floor(Math.random()*4)]:'¡Ingreso apuntado! Coco aplaude 👏');window.__cocoCheer&&window.__cocoCheer();
   const [y,m]=x.date.split('-');if(mk(cur)!==y+'-'+m){cur=new Date(+y,+m-1,1);render()}}};
 document.addEventListener('click',e=>{
  const d=e.target.closest('[data-del]');if(d){if(d.classList.contains('sure')){del('movs',d.dataset.del);if(!demo&&db)db.collection('tickets').doc(d.dataset.del).delete().catch(()=>{})}else{d.classList.add('sure');d.textContent='¿Borrar?';setTimeout(()=>{d.classList.remove('sure');d.textContent='×'},3000)}return}
@@ -1631,15 +1831,271 @@ window.__confetti=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches
  const upd=()=>{greet();const m=window.__mh,hb=window.__hub;if(!m||!hb)return;const s=m.month(m.key);const now=m.NOW(),k=m.key;const ml=new Date(k+'-15').toLocaleDateString('es-ES',{month:'long'});
   const n=document.getElementById('hmN');if(n){const v=m.eur0(s.avail);if(n.textContent!==v)n.textContent=v;n.classList.toggle('neg',s.avail<0)}
   const d=new Date(),left=new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate()+1;
-  const hs=document.getElementById('hmS');if(hs)hs.textContent=k===now&&s.avail>0?`en ${ml} · unos ${m.eur0(s.avail/left)} al día`:k<now?`así cerró ${ml}`:`en ${ml}`;
+  const hs=document.getElementById('hmS');if(hs)hs.textContent=k===now&&s.avail>0?`en ${ml} · ${left===1?'último día':'quedan '+left+' días'}`:k<now?`así cerró ${ml}`:`en ${ml}`;
   const mc=document.getElementById('moodChip'),mn=document.getElementById('moodName');if(mc&&mn)mc.textContent=mn.textContent;
   // meta cumplida: confeti una vez por mes, al ver el resumen
   const sc=document.querySelector('.sumCard:not([hidden]) .ok');const sk=sc&&document.querySelector('.sumCard h3')?.textContent;if(sk&&!localStorage.getItem('mhCelM-'+sk)&&!m.demo){localStorage.setItem('mhCelM-'+sk,'1');setTimeout(window.__confetti,500)}};
  const prev=window.__renderSum;window.__renderSum=()=>{prev&&prev();upd()};upd();
  const plus=document.querySelector('.tabbar .plus'),fm=document.getElementById('form');if(fm&&plus)fm.addEventListener('submit',()=>setTimeout(()=>{if(!document.body.classList.contains('apOpen')){plus.classList.remove('pop');void plus.offsetWidth;plus.classList.add('pop');setTimeout(()=>plus.classList.remove('pop'),750)}},450));}
+// el mono como personaje
+{const NAME='Coco';
+ const svg=k=>{const O='#2a1608',B='#9a5a32',F='#f6cf9a',P='#f08a9a';const st=`stroke="${O}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"`;
+  const eyes=k==='fiesta'?`<path d="M42 62 Q47 55 52 62 M68 62 Q73 55 78 62" ${st} fill="none"/>`:`<g class="eyes"><ellipse cx="47" cy="62" rx="6.2" ry="7.4" fill="${O}"/><ellipse cx="73" cy="62" rx="6.2" ry="7.4" fill="${O}"/><circle cx="49.4" cy="59" r="2.4" fill="#fff"/><circle cx="75.4" cy="59" r="2.4" fill="#fff"/><circle cx="45.2" cy="65" r="1.1" fill="#fff" opacity=".85"/><circle cx="71.2" cy="65" r="1.1" fill="#fff" opacity=".85"/></g>`;
+  const brows={preocupado:`<path d="M40 52 Q45 48 51 48 M80 52 Q75 48 69 48" ${st} fill="none"/>`,alerta:`<path d="M41 47 L51 49 M79 47 L69 49" ${st} fill="none"/>`,rojo:`<path d="M40 53 L51 48 M80 53 L69 48" ${st} fill="none"/>`,dudoso:`<path d="M41 50 Q46 47 51 49 M69 48 Q74 45 79 48" ${st} fill="none"/>`}[k]||`<path d="M42 51 Q47 48 52 51 M68 51 Q73 48 78 51" ${st} fill="none"/>`;
+  const mouth={fiesta:`<path d="M52 77 Q60 88 68 77 Z" fill="${O}" ${st}/><path d="M56 82 Q60 85 64 82" fill="${P}"/>`,tranqui:`<path d="M53 78 Q60 84 67 78" ${st} fill="none"/>`,preocupado:`<path d="M54 82 Q60 77 66 82" ${st} fill="none"/>`,alerta:`<ellipse cx="60" cy="81" rx="4" ry="5" fill="${O}"/>`,rojo:`<path d="M53 84 Q60 74 67 84 Z" fill="${O}" ${st}/>`,dudoso:`<path d="M54 80 Q58 78 62 80 T68 79" ${st} fill="none"/>`}[k]||'';
+  const extra=k==='fiesta'?`<g class="hat"><path d="M48 18 L60 -6 L72 18 Z" fill="#ffc94d" ${st}/><circle cx="60" cy="-7" r="4.5" fill="#ff7f66" stroke="${O}" stroke-width="2.4"/><path d="M53 9 L67 9" stroke="#ff7f66" stroke-width="3"/></g>`:k==='rojo'||k==='alerta'?`<path class="sweat" d="M92 30 q4 8 0 12 q-4-4 0-12Z" fill="#7cc6ff" stroke="${O}" stroke-width="2"/>`:k==='dudoso'?`<text x="88" y="26" font-size="18" font-weight="800" fill="#ffc94d" stroke="${O}" stroke-width="1.2" class="qm">?</text>`:'';
+  const arm=(c,d,hx)=>`<g class="${c}"><path d="${d}" fill="none" stroke="${O}" stroke-width="11" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${B}" stroke-width="5.5" stroke-linecap="round"/><circle cx="${hx}" cy="123" r="5.5" fill="${F}" ${st} stroke-width="2.6"/></g>`;
+  return `<svg viewBox="-4 -14 128 172" class="coco m-${k}" aria-hidden="true"><g class="rig">
+<g class="tail"><path d="M78 128 C100 134 110 120 104 108 C99 98 86 102 90 111 C93 117 100 113 98 109" fill="none" stroke="${O}" stroke-width="10" stroke-linecap="round"/><path d="M78 128 C100 134 110 120 104 108 C99 98 86 102 90 111 C93 117 100 113 98 109" fill="none" stroke="${B}" stroke-width="4.5" stroke-linecap="round"/></g>
+<g class="legL"><path d="M45 122 L45 145 Q45 150 50 150 L56 150 Q59 150 59 145 L59 122 Z" fill="${B}" ${st}/><path d="M46 144 Q52 147 58 144" ${st} fill="none" stroke-width="2.4"/></g>
+<g class="legR"><path d="M61 122 L61 145 Q61 150 64 150 L70 150 Q75 150 75 145 L75 122 Z" fill="${B}" ${st}/><path d="M62 144 Q68 147 74 144" ${st} fill="none" stroke-width="2.4"/></g>
+<g class="torso"><path d="M40 100 Q36 86 60 86 Q84 86 80 100 L82 130 Q60 138 38 130 Z" fill="${B}" ${st}/><path d="M50 104 Q60 98 70 104 Q73 116 60 122 Q47 116 50 104Z" fill="${F}" ${st} stroke-width="2.6"/></g>
+<g class="scarf"><path d="M44 92 Q60 101 76 92 L80 97 Q60 108 40 97 Z" fill="#ffc94d" ${st} stroke-width="2.6"/><path class="knot" d="M70 98 L76 110 L68 108 Z" fill="#ffc94d" ${st} stroke-width="2.4"/></g>
+<g class="head"><circle cx="16" cy="62" r="13" fill="${B}" ${st}/><circle cx="17" cy="62" r="7" fill="${P}"/><circle cx="104" cy="62" r="13" fill="${B}" ${st}/><circle cx="103" cy="62" r="7" fill="${P}"/>
+<ellipse cx="60" cy="56" rx="44" ry="40" fill="${B}" ${st}/>
+<path d="M60 40 C52 30 30 32 29 54 C28 64 30 70 34 76 C40 88 52 92 60 92 C68 92 80 88 86 76 C90 70 92 64 91 54 C90 32 68 30 60 40 Z" fill="${F}" ${st}/>
+<path class="tuft" d="M56 16 Q58 4 64 10 Q66 2 72 8" ${st} fill="none"/>
+${brows}${eyes}<ellipse cx="60" cy="71" rx="5.5" ry="3.8" fill="${P}" ${st} stroke-width="2.4"/>${mouth}
+<ellipse cx="38" cy="74" rx="6" ry="3.6" fill="#ff8fa3" opacity=".55"/><ellipse cx="82" cy="74" rx="6" ry="3.6" fill="#ff8fa3" opacity=".55"/>${extra}</g>
+${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90)}
+</g></svg>`};
+
+ const mood=()=>{const m=document.getElementById('monkey');const c=(m&&m.className.match(/m-(\w+)/)||[])[1];return c||'dudoso'};
+ window.__cocoSvg=svg;
+ // datos
+ const D=()=>{const m=window.__mh;if(!m)return null;const k=m.key,now=m.NOW(),s=m.month(k),d=new Date(),left=new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate()+1;
+  const hist=[];for(let x=m.START();x<now;x=m.addM(x,1))hist.push(m.closeM(x).ahorro);const tot=hist.reduce((a,b)=>a+b,0);const avgS=hist.length?tot/hist.length:Math.max(0,s.avail)/2;
+  const pk=m.addM(k,-1),bc={},pc={};for(const x of m.movs)if(x.kind==='gasto'){const mm=(x.date||'').slice(0,7);if(mm===k)bc[x.cat]=(bc[x.cat]||0)+x.amount;else if(mm===pk)pc[x.cat]=(pc[x.cat]||0)+x.amount}
+  return{m,s,left,isNow:k===now,meta:+(m.cfg.metaAhorro??400)||0,prev:Math.max(0,s.avail)/2,tot,avgS,hist,bc,pc,ml:new Date(k+'-15').toLocaleDateString('es-ES',{month:'long'}),E:m.eur0}};
+ const catN=c=>{const m=window.__mh;const k=m.CAT[c]||m.CAT.otros;return k.e+' '+k.n.toLowerCase()};
+ const tips=()=>{const d=D();if(!d)return[];const {s,E,meta,prev,left,isNow,bc,pc}=d;const out=[];
+  {const h=new Date().getHours(),g=h>=6&&h<13?'¡Buenos días':h>=13&&h<21?'¡Buenas tardes':'¡Buenas noches',nm=(d.m.cfg.names||[]).filter(Boolean);out.push(`${g}${nm.length===2?', '+nm[0]+' y '+nm[1]:''}! Aquí estoy para echaros una mano con las cuentas 🐒`)}
+  if(s.inc<=0)return[out[0],'Soy '+NAME+', vuestro mono de las cuentas. Cuando pongáis los sueldos en Casa › Ajustes, empiezo a echaros una mano de verdad 🍌'];
+  if(isNow&&s.avail>0)out.push(`Si gastáis menos de ${E(s.avail/left)} al día hasta fin de mes, vais genial.`);
+  if(meta){if(prev>=meta)out.push(`Vais cumpliendo la meta: ahora mismo ahorraríais ${E(prev)}, ${E(prev-meta)} más de lo que os propusisteis.`);else out.push(`Para llegar a la meta de ${E(meta)} os faltan ${E(meta-prev)}. ${isNow&&left>0?'Recortando unos '+E((meta-prev)*2/left)+' al día lo conseguís.':''}`)}
+  const up=Object.entries(bc).map(([c,v])=>[c,v,pc[c]||0]).filter(x=>x[2]>0&&x[1]>x[2]*1.2).sort((a,b)=>(b[1]-b[2])-(a[1]-a[2]))[0];
+  if(up)out.push(`${catN(up[0])[0].toUpperCase()+catN(up[0]).slice(1)} va un poquito por encima del mes pasado (${E(up[1]-up[2])} más). Sin agobios: con un par de planes caseros lo equilibráis 🍝`);
+  const top=Object.entries(bc).sort((a,b)=>b[1]-a[1])[0];if(top&&!up)out.push(`Donde más se os va este mes es ${catN(top[0])}, con ${E(top[1])}.`);
+  if(d.tot>0)out.push(`Desde que empezamos lleváis ${E(d.tot)} ahorrados. ¡Así me gusta!`);
+  return out};
+ // respuestas
+ const parseNum=t=>{const r=[];t.replace(/(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?\s*(k|mil)?/gi,(a,n,dc,k)=>{let v=+(n.replace(/\./g,'')+(dc?'.'+dc:''));if(k)v*=1000;r.push(v)});return r};
+ const MN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+ const monthsIn=t=>{let x=t.match(/(\d+)\s*mes/);if(x)return +x[1];x=t.match(/(\d+)\s*año/);if(x)return +x[1]*12;if(/un año|1 año/.test(t))return 12;if(/medio año/.test(t))return 6;for(let i=0;i<12;i++)if(t.includes(MN[i])){const n=new Date();let d=i-n.getMonth();if(d<=0)d+=12;return d}return null};
+ const answer=q=>{const d=D();if(!d)return 'Dame un segundo, que estoy cargando vuestros números.';const {s,E,meta,prev,left,isNow,avgS,tot}=d;const t=q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const nums=parseNum(t.replace(/\d+\s*(mes|año)/g,''));
+  if(/hola|buenas|que tal/.test(t)&&t.length<20)return `¡Hola! Soy ${NAME}, el mono de la casa. Pregúntame cómo vais, cuánto podéis gastar al día, si os podéis permitir algo o cómo ahorrar para un plan.`;
+  if(/ahorrar|plan|juntar|conseguir|necesito/.test(t)&&nums.length){const goal=nums[0],mo=monthsIn(t);
+   if(mo){const pm=goal/mo,ok=pm<=Math.max(0,prev-meta);const ok2=pm<=prev;return `Para juntar ${E(goal)} en ${mo} ${mo===1?'mes':'meses'} necesitáis apartar ${E(pm)} al mes.\n\n${ok?`Os da de sobra: este mes ahorraríais ${E(prev)} y aun cumpliendo la meta os sobran ${E(prev-meta)}.`:ok2?`Llegáis, pero a costa de la meta de ${E(meta)}: solo os quedarían ${E(prev-pm)} para ella.`:`Ahora mismo no llega: este mes ahorraríais ${E(prev)}. Necesitaríais ${Math.ceil(goal/Math.max(1,prev-meta>0?prev-meta:prev))} meses, o recortar ${E((pm-prev)*2/30)} al día.`}\n\nTruco: créalo como previsión en Plan › Previsiones y lo voy descontando solo cada mes.`}
+   const base=Math.max(1,prev-meta>50?prev-meta:avgS);const n=Math.ceil(goal/base);return `Si apartáis lo que os sobra por encima de la meta (unos ${E(base)} al mes), juntaríais ${E(goal)} en unos ${n} ${n===1?'mes':'meses'}. Dime en cuánto tiempo lo queréis y lo ajusto.`}
+  if(/permitir|comprar|cuesta|capricho|podemos gastar/.test(t)&&nums.length){const p=nums[0];const after=s.avail-p;return after>=0?(after/2>=meta?`Sí, sin problema. Después os quedarían ${E(after)} libres y seguiríais cumpliendo la meta (ahorraríais ${E(after/2)}).`:`Poder, podéis: os quedarían ${E(after)} libres. Pero ahorraríais ${E(after/2)} y no llegaríais a la meta de ${E(meta)}. Yo esperaría al mes que viene.`):`Este mes no llega: faltarían ${E(-after)} y habría que tocar el colchón. ¿Lo apuntamos en Deseos? Os aviso en cuanto se pueda 🙌`}
+  if(/dia|diario/.test(t))return isNow&&s.avail>0?`Os quedan ${left} días de ${d.ml} y ${E(s.avail)} libres: unos ${E(s.avail/left)} al día. Si queréis cumplir la meta, mejor no pasar de ${E(Math.max(0,s.avail-Math.max(0,meta*2-s.avail))/left)}.`:'Este mes ya no queda margen para gastos del día a día. Toca plan de sofá.';
+  if(/cuanto.*ahorrad|llevamos|total/.test(t))return tot>0?`Lleváis ${E(tot)} ahorrados en total, unos ${E(avgS)} al mes de media.`:`Todavía no hay meses cerrados. Este mes, si seguís así, ahorraríais ${E(prev)}.`;
+  if(/cuando|llegar a/.test(t)&&nums.length){const g=nums[0],need=g-tot;if(need<=0)return `¡Ya lo tenéis! Lleváis ${E(tot)} ahorrados.`;const n=Math.ceil(need/Math.max(1,avgS));const dt=new Date();dt.setMonth(dt.getMonth()+n);return `A vuestro ritmo (${E(avgS)} al mes) llegaríais a ${E(g)} en unos ${n} meses, hacia ${dt.toLocaleDateString('es-ES',{month:'long',year:'numeric'})}.`}
+  if(/gastamos|mas se va|donde|categor/.test(t)){const e=Object.entries(d.bc).sort((a,b)=>b[1]-a[1]).slice(0,3);return e.length?'Este mes se os va sobre todo en:\n'+e.map(([c,v])=>`• ${catN(c)}: ${E(v)}${d.pc[c]?' ('+(v>d.pc[c]?'↑ ':'↓ ')+E(Math.abs(v-d.pc[c]))+' vs el mes pasado)':''}`).join('\n'):'Este mes aún no habéis apuntado gastos.'}
+  if(/meta/.test(t))return meta?(prev>=meta?`Vais cumpliendo: ahorraríais ${E(prev)} y la meta es ${E(meta)}.`:`Os faltan ${E(meta-prev)} para la meta de ${E(meta)}.`):'No tenéis meta puesta. Podéis ponerla en Casa › Ajustes.';
+  if(/consejo|ayuda|truco|mejorar|como vamos|que tal vamos|resumen/.test(t)){const tp=tips();return tp.join('\n\n')||'Todo en orden por aquí.'}
+  return `Esa no me la sé todavía 🙈. Puedo ayudaros con:\n• "¿Cómo vamos?"\n• "¿Cuánto podemos gastar al día?"\n• "¿Nos podemos permitir 150 €?"\n• "Quiero ahorrar 1.200 € en 6 meses"\n• "¿Cuándo llegamos a 5.000 €?"\n• "¿En qué gastamos más?"`};
+ // hero: el mono sin marco + burbuja que habla
+ const hc=V.inicio.querySelector('.heroCard'),pt=hc&&hc.querySelector('.portrait');
+ const av=document.createElement('button');av.type='button';av.className='cocoAv';av.setAttribute('aria-label','Hablar con '+NAME);if(pt)pt.after(av);
+ const say=hc&&hc.querySelector('#moodTitle');let ti=0,lastK='';
+ const refresh=()=>{const k=mood();if(k!==lastK){av.innerHTML=svg(k)+'<span class="cocoN">'+NAME+'</span>';lastK=k}const tp=tips();if(say&&tp.length){say.textContent=tp[ti%tp.length];say.dataset.coco='1'}};
+ if(say){const hg=hc.querySelector('.heroGrid');hg.appendChild(say);say.classList.add('cocoSay');say.addEventListener('click',()=>{ti++;say.classList.remove('flip');void say.offsetWidth;say.classList.add('flip');refresh()})}
+ // chat
+ const openChat=()=>{const w=document.createElement('div');w.className='cchat';const k=mood();
+  w.innerHTML=`<div class="cch">${svg(k)}<div><b>${NAME}</b><small>El mono de la casa · usa solo vuestros datos</small></div></div><div class="cmsgs" id="cM"></div><div class="csug" id="cS"></div><form class="cin" id="cF"><input id="cQ" placeholder="Pregúntale a ${NAME}…" autocomplete="off" enterkeyhint="send"><button type="submit" aria-label="Enviar">↑</button></form>`;
+  const M=w.querySelector('#cM');const add=(t,me)=>{const b=document.createElement('div');b.className='cb '+(me?'me':'co');b.textContent=t;M.appendChild(b);b.scrollIntoView({block:'end',behavior:'smooth'});return b};
+  const ask=q=>{if(!q.trim())return;add(q,true);const ty=add('',false);ty.classList.add('typ');ty.innerHTML='<i></i><i></i><i></i>';setTimeout(()=>{ty.classList.remove('typ');ty.textContent=answer(q);ty.scrollIntoView({block:'end',behavior:'smooth'})},650)};
+  const SUG=['¿Cómo vamos?','¿Cuánto podemos gastar al día?','¿Nos podemos permitir 150 €?','Quiero ahorrar 1.200 € en 6 meses','¿En qué gastamos más?','¿Cuándo llegamos a 10.000 €?'];
+  w.querySelector('#cS').innerHTML=SUG.map(s=>`<button type="button">${s}</button>`).join('');
+  w.querySelector('#cS').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
+  w.querySelector('#cF').onsubmit=e=>{e.preventDefault();const i=w.querySelector('#cQ');ask(i.value);i.value=''};
+  add(`¡Hola! Soy ${NAME}. ${tips()[0]||''}\n\n¿Qué queréis saber?`,false);
+  window.__sh[0]('Habla con '+NAME,w)};
+ av.addEventListener('click',()=>{if(window.__cocoHeroHop)window.__cocoHeroHop();else av.classList.add('jump');setTimeout(()=>{av.classList.remove('jump');openChat()},650)});
+ setInterval(()=>{if(document.hidden||!V.inicio.classList.contains('on'))return;av.classList.add('wave');setTimeout(()=>av.classList.remove('wave'),1600)},14000);
+ const prev=window.__renderSum;window.__renderSum=()=>{prev&&prev();refresh()};refresh();
+ window.__cocoChat=openChat;}
+// Coco nos acompaña (personaje animado)
+{const mini=document.createElement('button');mini.type='button';mini.className='cocoMini';mini.setAttribute('aria-label','Hablar con Coco');document.body.appendChild(mini);
+ mini.innerHTML='<span class="cmPop"><span class="cmIn"><span class="cmFace"></span></span></span>';
+ const face=mini.querySelector('.cmFace'),RM=matchMedia('(prefers-reduced-motion: reduce)');
+ const W=58,H=76;let lk='',X=null,Y=0,state='off',seen=true,busy=null,timers=[];
+ const mood=()=>{const m=document.getElementById('monkey');return (m&&m.className.match(/m-(\w+)/)||[])[1]||'dudoso'};
+ const sv=()=>face.querySelector('svg');
+ const paint=()=>{const k=mood();if(k!==lk){const cls=sv()?[...sv().classList].filter(c=>!/^m-|coco/.test(c)):[];face.innerHTML=window.__cocoSvg(k);cls.forEach(c=>sv().classList.add(c));lk=k}};
+ const pose=(p,on=true)=>{const s=sv();if(s)s.classList.toggle(p,on)};
+ const poses=['walk','crouch','air','land','look','wave2','scratch'];const clearP=()=>poses.forEach(p=>pose(p,false));
+ const later=(f,ms)=>{const t=setTimeout(f,ms);timers.push(t);return t};const stopAll=()=>{timers.forEach(clearTimeout);timers=[];if(busy){busy.cancel();busy=null}};
+ const bar=()=>document.querySelector('.tabbar');
+ const baseY=()=>{const b=bar().getBoundingClientRect();return b.top-H+6};
+ const tabX=()=>{const v=(document.querySelector('.view.on')||{}).dataset?.v;const t=document.querySelector(`.tabbar [data-t="${v}"]`);const r=(t||bar()).getBoundingClientRect();return Math.round(r.left+r.width/2-W/2)};
+ const place=(x,y,s=1)=>{X=x;Y=y;mini.style.transform=`translate(${x}px,${y}px) scale(${s})`};
+ const faceDir=d=>face.classList.toggle('left',d<0);
+ const show=on=>{mini.style.transition='none';mini.classList.toggle('on',on);void mini.offsetWidth;mini.style.transition='';if(on)go()};
+ // ===== motor de animación estilo dibujos animados =====
+ // Cada pieza es un muelle con peso. Las poses siguen los principios clásicos: anticipación, aplastar y estirar,
+ // follow-through y overlap (cola, brazos y cabeza llegan tarde), pausa en lo alto (moving hold) y caída más rápida.
+ const SP=(hz,z,x0=0)=>{const w=2*Math.PI*hz/1000;return{x:x0,v:0,k:w*w,c:2*z*w}};
+ const mkCh=()=>({tilt:SP(3,.55),head:SP(2.4,.38),tail:SP(1.4,.2),aL:SP(5,.5),aR:SP(5,.5),lL:SP(14,.85),lR:SP(14,.85),sx:SP(4.5,.3,1),sy:SP(4.5,.3,1),by:SP(7,.55),bx:SP(9,.5)});
+ const stepCh=(c,T,dt)=>{let rem=dt;while(rem>0){const h=Math.min(8,rem);rem-=h;for(const n in c){const q=c[n],tg=T[n];q.v+=(q.k*(tg-q.x)-q.c*q.v)*h;q.x+=q.v*h}}};
+ const partsOf=(cache,s)=>{if(!s)return null;if(cache.s!==s){cache.s=s;s.classList.add('eng');['rig','legL','legR','armL','armR','head','tail'].forEach(k=>cache[k]=s.querySelector('.'+k))}return cache};
+ const applyCh=(P,c)=>{if(!P||!P.rig)return;const f=n=>c[n].x.toFixed(2);
+  P.rig.style.transform=`translate(${f('bx')}px,${f('by')}px) rotate(${f('tilt')}deg) scale(${Math.min(1.16,Math.max(.86,c.sx.x)).toFixed(3)},${Math.min(1.18,Math.max(.74,c.sy.x)).toFixed(3)})`;
+  P.head.style.transform=`rotate(${f('head')}deg)`;P.tail.style.transform=`rotate(${f('tail')}deg)`;
+  P.armL.style.transform=`rotate(${f('aL')}deg)`;P.armR.style.transform=`rotate(${f('aR')}deg)`;
+  P.legL.style.transform=`rotate(${f('lL')}deg)`;P.legR.style.transform=`rotate(${f('lR')}deg)`};
+ // golpe al aterrizar: se aplasta de golpe y todo lo suelto sigue por inercia
+ const pop=(c,k=1)=>{c.sy.x=1-.26*k;c.sx.x=1+.2*k;c.sy.v=.001;c.sx.v=0;c.by.x=5*k;c.head.v-=.2*k;c.aL.v-=.5*k;c.aR.v+=.5*k;c.tail.v+=.7*k};
+ const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+ // reposo, ánimo y gestos (lo comparten el Coco pequeño y el de la tarjeta)
+ const baseT=(t,m,G)=>{const T={tilt:0,head:2.5*Math.sin(t/955),tail:6+8*Math.sin(t/430),aL:-4*Math.sin(t/509),aR:4*Math.sin(t/509),lL:0,lR:0,sx:1,sy:1+.014*Math.sin(t/509),by:0,bx:0};
+  if(m==='fiesta'){T.by=-2.2*Math.abs(Math.sin(t/420));T.tilt=2.5*Math.sin(t/840);T.lL=5*Math.sin(t/840);T.lR=-T.lL;T.head=-T.tilt*.6}
+  else if(m==='preocupado'){const p=(t%6500)/6500,inh=ss(0,.12,p)-ss(.12,.3,p),exh=ss(.12,.3,p)-ss(.6,.9,p);// suspira
+   T.sy=1+.035*inh-.05*exh;T.sx=2-T.sy;T.by=1.5-1.5*inh+3*exh;T.head=-6+5*inh-5*exh;T.aL=-6*exh;T.aR=6*exh}
+  else if(m==='alerta'||m==='rojo'){const p=(t%5200)/5200,ant=ss(.36,.4,p)-ss(.4,.43,p),a=ss(.4,.44,p)-ss(.86,.92,p);// se lleva las manos a la cara
+   T.by=-2*ant+1.5*a;T.sy=1+.04*ant-.04*a;T.aL=-10*ant+128*a;T.aR=-T.aL;T.head=-3*a;if(a>.9&&p>.5&&p<.82)T.bx=1.3*Math.sin(t/15)}
+  else if(m==='dudoso'){const p=(t%8000)/8000,a=ss(.56,.62,p)-ss(.84,.9,p);// se toca la barbilla
+   T.aR=T.aR*(1-a)-112*a;T.head=T.head*(1-a)+8*a;T.tilt=-1.5*a}
+  if(G.g){const gt=t-G.gt;
+   if(G.g==='look'){if(gt>1900)G.g=null;else{const h=gt<120?3:gt<950?-13:gt<1600?9:0;T.head=h;T.tilt=h*.15;if(gt<120)T.by+=1}}
+   else if(G.g==='wave2'){if(gt>1900)G.g=null;else{const up=ss(120,300,gt)-ss(1500,1800,gt);if(gt<140){T.by+=2;T.aR=10}else T.aR=(-126+16*Math.sin(gt/75))*up;T.head=5*up;T.tilt=-3*up}}
+   else if(G.g==='scratch'){if(gt>1900)G.g=null;else{const up=ss(100,260,gt)-ss(1500,1800,gt);T.aR=(-142+8*Math.sin(gt/34))*up;T.head=7*up;T.tilt=1.5*up}}
+   else if(G.g==='clap'){if(gt>1500)G.g=null;else{const c=Math.sin(gt/48),on=ss(0,120,gt)-ss(1200,1500,gt);T.aL=(-30-14*c)*on;T.aR=(30+14*c)*on;T.head=-4*c*on;T.by=-2*Math.abs(c)*on}}
+   else if(G.g==='hop'){if(gt>900)G.g=null;else if(gt<130){T.sy=.82;T.sx=1.12;T.by=5;T.aL=-8;T.aR=8;T.tail=18;T.head=-3}
+    else if(gt<470){const u=(gt-130)/340;T.by=-18*(1-(2*u-1)**2);T.sy=1.08;T.sx=.94;T.aL=u<.6?105:85;T.aR=-T.aL;T.lL=-14;T.lR=14;T.tail=-26;T.head=u<.5?3:-6}
+    else if(!G.landed){G.landed=1;T._pop=1}}}
+  return T};
+ const gesture=(G,g)=>{G.g=g;G.gt=performance.now();G.landed=0};
+ const ch=mkCh(),PT={};const parts=()=>partsOf(PT,sv());
+ const kick=(n,v)=>{ch[n].v+=v};
+ const eng={mode:'idle',ph:0,v:0,dir:1,tx:0,onDone:null,g:null,gt:0,j:null,lt:0};let raf2=0,lt=0;
+ const VMAX=.11,ACC=.00028,STRIDE=26;
+ const go=()=>{if(!raf2&&!RM.matches)raf2=requestAnimationFrame(frame)};
+ const endMove=()=>{busy=null;state='idle'};
+ function frame(){const now=performance.now();raf2=0;if(!mini.classList.contains('on')||document.hidden){lt=0;return}
+  const dt=lt?Math.max(1,Math.min(40,now-lt)):16;lt=now;const t=now,e=eng,m=mood();
+  const T=baseT(t,m,eng);if(T._pop)pop(ch,.6);
+  // andar: se prepara (se echa atrás) antes de arrancar, frena poco a poco y la cabeza y la cola siguen al parar
+  if(e.mode==='walk'){if(e.st&&now-e.st<110){T.tilt=-4;T.sy=.93;T.sx=1.05;T.by=2;T.aL=12;T.aR=-12;T.head=2}
+   else{const dist=Math.abs(e.tx-X);const want=Math.min(VMAX,Math.sqrt(2*ACC*dist));const acc=Math.max(-ACC,Math.min(ACC,(want-e.v)/dt));e.v=Math.max(0,e.v+acc*dt);const st=Math.min(dist,e.v*dt);
+    X+=st*e.dir;place(X,baseY());e.ph+=st/STRIDE*Math.PI;const a=Math.min(1,e.v/VMAX*1.4),s=Math.sin(e.ph);
+    T.lL=27*s*a;T.lR=-T.lL;T.aL=-22*s*a;T.aR=-T.aL;
+    T.by=-5*(1-Math.abs(s))*a;T.sy=1+.03*Math.cos(2*e.ph)*a;T.sx=2-T.sy;
+    T.tilt=5*a+acc*9000;T.head=-T.tilt*.45+3*Math.sin(2*e.ph+.6)*a;T.tail=-6-10*a+7*Math.sin(e.ph-.8);
+    if(dist<.4){X=e.tx;place(X,baseY());e.mode='idle';e.v=0;kick('head',.18);kick('tail',.6);kick('tilt',.1);endMove();const d=e.onDone;e.onDone=null;d&&d()}}}
+  // saltar: anticipación, despegue estirado, subida, pausa arriba, caída más rápida y aterrizaje aplastado
+  else if(e.mode==='jump'){const j=e.j,tt=now-j.t0;
+   if(tt<j.ant){T.sy=.8;T.sx=1.12;T.by=6;T.aL=-10;T.aR=10;T.tilt=3;T.head=-4;T.tail=22;T.lL=-6;T.lR=6}
+   else{if(!j.up){j.up=1;ch.sy.x=1.12;ch.sx.x=.9;ch.sy.v=.004;kick('aL',1.1);kick('aR',-1.1);kick('tail',-1);kick('by',-.3)}
+    const p=Math.min(1,(tt-j.ant)/j.d);if(j.tgt){const g=j.tgt();j.x1=g.x;j.y1=g.y;j.s1=g.s}
+    const pr=.42,pd=.16;let sh=0,ph='fall',u=p;
+    if(j.h>0){if(p<pr){u=p/pr;sh=1-(1-u)*(1-u);ph='up'}else if(p<pr+pd){sh=1;ph='hang'}else{u=(p-pr-pd)/(1-pr-pd);sh=1-u*u}}
+    place(j.x0+(j.x1-j.x0)*p,j.y0+(j.y1-j.y0)*(j.h>0?p:p*p)-j.h*sh,j.s0+(j.s1-j.s0)*p);
+    if(ph==='up'){T.sy=1+.16*(1-u);T.sx=1-.11*(1-u);T.aL=105;T.aR=-105;T.lL=-16;T.lR=16;T.tail=-30;T.head=3;T.tilt=-2}
+    else if(ph==='hang'){T.aL=82+7*Math.sin(tt/40);T.aR=-T.aL;T.lL=-8;T.lR=8;T.tail=-10;T.head=-9}
+    else{T.sy=1+.09*u;T.sx=1-.06*u;T.aL=112;T.aR=-112;T.lL=-2;T.lR=2;T.tail=-26;T.head=4;T.tilt=2}
+    if(p>=1){place(j.x1,j.y1,j.s1);e.mode='land';e.lt=now;pop(ch,j.tgt&&j.s1>1.2?.6:1)}}}
+  // la hoja le arrastra hacia arriba y, al frenar en seco, sale despedido.
+  // Basado en: aplastar al recibir el empujón, las partes sueltas se quedan atrás (drag),
+  // estirar al frenar y las extremidades siguen (follow-through), pausa en lo alto (moving hold) y caída más rápida.
+  else if(e.mode==='ride'){const r=e.r,st=apEl.getBoundingClientRect().top,feet=Y+H-9;
+   if(r.last!=null){const vs=(st-r.last)/dt;if(r.on){r.vmax=Math.min(r.vmax,vs);if(vs<-.05)r.moved=1}r.vs=vs}r.last=st;
+   if(!r.on){if(st-feet<70){T.head=-7;T.sy=.97;T.aL=-6;T.aR=6;T.tail=10}
+    if(st<=feet+1){r.on=1;r.t0=now;const s=sv();s&&s.classList.add('wide');ch.sy.x=.72;ch.sx.x=1.22;ch.sy.v=0;ch.sx.v=0;ch.by.x=4;kick('head',-.25);kick('tail',.5)}}
+   if(r.on){place(X,st-H+9);T.sy=.86;T.sx=1.1;T.by=2;T.lL=10;T.lR=-10;T.aL=-14;T.aR=14;T.tail=36;T.head=-4;T.tilt=0;
+    if(r.moved&&r.vs>-.05){const v=Math.max(.75,Math.min(1.2,-r.vmax*.6)),g=v*v/(2*96),gf=g*1.7,hang=140;
+     const tu=v/g,tf=Math.sqrt(2*96/gf),px=perchT().x;e.f={ph:'up',vx:(px-X)/(tu+hang*.5+tf),vy:-v,g,gf,hang,th:0};faceDir(px-X||1);e.mode='fly';
+     ch.sy.x=1.12;ch.sx.x=.9;ch.sy.v+=.008;ch.sx.v-=.005;ch.aL.x=30;ch.aR.x=-30;kick('aL',1.4);kick('aR',-1.4);kick('tail',-1.2);kick('head',.25)}}}
+  else if(e.mode==='fly'){const f=e.f,gy=perchT().y;let x=X+f.vx*dt,y=Y;
+   if(f.ph==='up'){f.vy+=f.g*dt;y=Y+f.vy*dt;const sp=Math.min(1,-f.vy/1.1);T.sy=1+.2*sp;T.sx=1-.14*sp;T.aL=108;T.aR=-108;T.tail=-38;T.lL=0;T.lR=0;T.head=3;T.by=0;
+    if(f.vy>=0){f.ph='hang';f.th=now;f.vy=0;f.y0=Y}}
+   else if(f.ph==='hang'){const q=(now-f.th)/f.hang;y=f.y0-1.5*Math.sin(q*Math.PI);x=X+f.vx*dt*.5;T.sy=1;T.sx=1;T.aL=82+8*Math.sin((now-f.th)/40);T.aR=-T.aL;T.tail=-12;T.lL=-6;T.lR=6;T.head=q<.45?-11:7;
+    if(q>=1){f.ph='fall';f.vy=0}}
+   else{f.vy+=f.gf*dt;y=Y+f.vy*dt;const sp=Math.min(1,f.vy/1.2);T.sy=1+.1*sp;T.sx=1-.07*sp;T.aL=115;T.aR=-115;T.tail=-30;T.lL=-5;T.lR=5;T.head=4;
+    if(y>=gy){y=gy;place(perchT().x,y);e.mode='land';e.lt=now;e.j={tgt:null,done:()=>{state='perch'}};
+     pop(ch);ch.aL.x=60;ch.aR.x=-60;
+     later(()=>{const s=sv();s&&s.classList.remove('wide')},380);return void(raf2=requestAnimationFrame(frame))}}
+   place(x,y)}
+  else if(e.mode==='land'){if(now-e.lt>(e.j.tgt?300:210)){e.mode='idle';endMove();const d=e.j.done;e.j=null;d&&d()}}
+  if(state==='perch'){const g=perchT();place(g.x,g.y)}
+  // muelles
+  stepCh(ch,T,dt);applyCh(parts(),ch);
+  raf2=requestAnimationFrame(frame)}
+ document.addEventListener('visibilitychange',go);
+ const walkTo=(x,done)=>{if(X==null){place(x,baseY());done&&done();return}const dx=x-X;if(Math.abs(dx)<3){done&&done();return}
+  if(RM.matches){place(x,baseY());done&&done();return}
+  const d=Math.sign(dx);const fresh=eng.mode!=='walk';if(!fresh&&d!==eng.dir)eng.v=0;if(fresh){eng.v=0;eng.st=performance.now()}faceDir(dx);clearP();state='walk';Object.assign(eng,{mode:'walk',tx:x,dir:d,onDone:done});
+  busy={cancel(){if(eng.mode==='walk'){eng.mode='idle';eng.v=0}}};go()};
+ const jump=(x0,y0,s0,x1,y1,s1,done,hgt=70,tgt,dur)=>{if(RM.matches){if(typeof tgt==='function'){const g=tgt();x1=g.x;y1=g.y;s1=g.s}place(x1,y1,s1);done&&done();return}
+  faceDir(x1-x0||1);clearP();place(x0,y0,s0);state='jump';eng.v=0;
+  eng.mode='jump';eng.j={x0,y0,s0,x1,y1,s1,h:hgt,tgt:typeof tgt==='function'?tgt:null,t0:performance.now(),ant:hgt<=0?0:hgt<35?100:160,d:dur||Math.min(820,400+Math.hypot(x1-x0,y1-y0)*0.55+hgt*1.6),done};
+  busy={cancel(){if(eng.mode==='jump'||eng.mode==='land')eng.mode='idle'}};go()};
+ // salto suave al cambiar de sección desde Inicio (más lento y con curva más amplia). SOFT=false vuelve al salto de antes
+ const SOFT=true,SOFT_H=95,SOFT_D=980;let heroPos=null;
+ const softDown=done=>{stopAll();paint();const h=heroPos;show(true);jump(h.x,h.y,h.s,tabX(),baseY(),1,()=>{state='idle';done&&done()},SOFT_H,()=>({x:tabX(),y:baseY(),s:1}),SOFT_D)};
+ const softUp=done=>{stopAll();av.style.visibility='hidden';const hb=heroBox();jump(X??tabX(),Y||baseY(),1,hb.x,hb.y,hb.s,done,SOFT_H,heroBox,SOFT_D)};
+ const av=document.querySelector('.cocoAv'),avSvg=()=>av&&av.querySelector('svg');
+ const heroBox=()=>{const r=avSvg().getBoundingClientRect();const s=r.height/H;return{x:r.left+r.width/2-W*s/2,y:r.bottom-H*s,s}};
+ const onInicio=()=>(document.querySelector('.view.on')||{}).dataset?.v==='inicio';
+ const sheetOpen=()=>document.body.classList.contains('apOpen')||!!document.querySelector('.msheet.on');
+ // bajar del sitio de arriba a la barra
+ const goDown=()=>{stopAll();paint();const h=heroBox();av.style.visibility='hidden';show(true);
+  const x1=Math.min(Math.max(12,h.x),innerWidth-W-12);jump(h.x,h.y,h.s,x1,baseY(),1,()=>{state='idle';sync()},40)};
+ // volver arriba
+ const goUp=()=>{stopAll();av.style.visibility='hidden';const h=heroBox();jump(X??tabX(),baseY(),1,h.x,h.y,h.s,()=>{av.style.visibility='';show(false);state='off';sync()},60,heroBox)};
+ // aparecer descolgándose desde arriba
+ const dropIn=()=>{stopAll();paint();const x=tabX();show(true);jump(x,-H-40,1,x,baseY(),1,null,0)};
+ // la hoja de Apuntar: Coco sale volando y se sube encima; al cerrarla vuelve a la barra o a su sitio
+ const apEl=document.getElementById('apCard'),apIs=()=>document.body.classList.contains('apOpen');let perch=0;
+ const perchT=()=>{const r=apEl.getBoundingClientRect();return{x:42,y:Math.max(8,r.top)-H+9,s:1}};
+ const heroInView=()=>{if(!onInicio()||!av||!avSvg())return false;const r=avSvg().getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight&&r.height>0};
+ const perchUp=()=>{perch=1;stopAll();mini.classList.add('top');let x0,y0,s0;
+  if(state==='off'&&heroInView()){const h=heroBox();x0=h.x;y0=h.y;s0=h.s;av.style.visibility='hidden';show(true);const g=perchT();jump(x0,y0,s0,g.x,g.y,1,()=>{state='perch'},30,perchT);return}
+  if(state==='off'){show(true);place(tabX(),baseY())}else place(X,baseY());
+  if(RM.matches){const g=perchT();place(g.x,g.y);state='perch';return}
+  clearP();state='jump';eng.v=0;eng.mode='ride';eng.r={on:0,moved:0,vmax:0,last:null,vs:0};busy={cancel(){if(['ride','fly','land','jump'].includes(eng.mode))eng.mode='idle'}};go()};
+ const perchDown=()=>{perch=0;stopAll();const fin=()=>{mini.classList.remove('top')};
+  if(heroInView()){jump(X,Y,1,0,0,1,()=>{av.style.visibility='';show(false);fin();state='off';sync()},60,heroBox)}
+  else{const tx=tabX();jump(X,Y,1,tx,baseY(),1,()=>{fin();state='idle';sync()},50,()=>({x:tabX(),y:baseY(),s:1}))}};
+ const sync=()=>{if(apIs()){mini.classList.remove('hid');if(!perch)perchUp();return}if(perch){mini.classList.remove('hid');perchDown();return}
+  if(sheetOpen()){mini.classList.add('hid');return}mini.classList.remove('hid');if(av&&onInicio()&&state!=='off')av.style.visibility='hidden';
+  const want=!onInicio()||!seen;
+  if(want&&state==='off'){if(onInicio()&&av&&avSvg())goDown();else dropIn();return}
+  if(!want&&state!=='off'){if(onInicio()&&av)goUp();else{stopAll();show(false);state='off'}return}
+  if(want&&state==='idle')walkTo(tabX())};
+ let tabT=0;if(av)new IntersectionObserver(es=>{seen=es[0].intersectionRatio>=.55;if(state!=='jump'&&performance.now()-tabT>250)sync()},{threshold:[0,.3,.55,.8,1]}).observe(av);
+ let lv=(document.querySelector('.view.on')||{}).dataset?.v;
+ new MutationObserver(()=>{const v=(document.querySelector('.view.on')||{}).dataset?.v;if(v!==lv){const from=lv;lv=v;tabT=performance.now();const heroWasThere=SOFT&&from==='inicio'&&state==='off'&&heroPos&&heroPos.y>-40;if(av&&v!=='inicio')av.style.visibility='';if(state==='jump'){stopAll();place(tabX(),baseY());clearP();state='idle';if(!onInicio())av.style.visibility=''}
+   if(onInicio()&&state!=='off'){seen=false;if(av)av.style.visibility='hidden';setTimeout(()=>{const r=av.getBoundingClientRect();seen=r.top>=0&&r.bottom<=innerHeight;if(SOFT&&seen&&!apIs()&&!sheetOpen()&&(state==='idle'||state==='walk'))softUp(()=>{av.style.visibility='';show(false);state='off';sync()});else sync()},80)}
+   else if(!onInicio()&&heroWasThere&&!apIs()&&!sheetOpen())softDown(()=>sync());else sync()}}).observe(document.querySelector('.views'),{subtree:true,attributes:true,attributeFilter:['class']});
+ new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
+ document.querySelectorAll('.msheet').forEach(s=>new MutationObserver(sync).observe(s,{attributes:true,attributeFilter:['class']}));
+ addEventListener('resize',()=>{if(state==='idle')place(tabX(),baseY())});
+ // inclinarse con el scroll (inercia)
+ let ly=scrollY,vel=0,lean=0,raf=0;const tick=()=>{lean+=(Math.max(-10,Math.min(10,vel*.45))-lean)*.16;vel*=.85;mini.style.setProperty('--lean',lean.toFixed(2)+'deg');if(Math.abs(vel)>.2||Math.abs(lean)>.15)raf=requestAnimationFrame(tick);else{raf=0;mini.style.setProperty('--lean','0deg')}};
+ addEventListener('scroll',()=>{const y=scrollY;vel=vel*.6+(y-ly)*.4;ly=y;if(!raf&&!RM.matches&&state==='idle')raf=requestAnimationFrame(tick)},{passive:true});
+ // gestos de vez en cuando
+ // el Coco grande de la tarjeta usa el mismo motor
+ const hch=mkCh(),HP={},hG={g:null,gt:0};let hraf=0,hlt=0;
+ const hframe=()=>{hraf=0;const s=avSvg();if(!s||!onInicio()||document.hidden||av.style.visibility==='hidden'){hlt=0;return}
+  const now=performance.now(),dt=hlt?Math.max(1,Math.min(40,now-hlt)):16;hlt=now;const T=baseT(now,mood(),hG);if(T._pop)pop(hch,.7);stepCh(hch,T,dt);applyCh(partsOf(HP,s),hch);{const r=s.getBoundingClientRect();if(r.height>0&&r.bottom>0)heroPos=heroBox()}hraf=requestAnimationFrame(hframe)};
+ const hgo=()=>{if(!hraf&&!RM.matches&&av)hraf=requestAnimationFrame(hframe)};
+ setInterval(hgo,800);document.addEventListener('visibilitychange',hgo);
+ window.__cocoHeroHop=()=>{gesture(hG,'hop');hgo()};
+ // gestos de vez en cuando, sin que cansen: cada 12-18 s y no siempre el mismo
+ let lastG='';const pickG=()=>{const m=mood();const opts=m==='fiesta'?['look','wave2','hop','scratch']:['look','wave2','scratch','look'];let g;do g=opts[Math.floor(Math.random()*opts.length)];while(g===lastG&&opts.length>1);lastG=g;return g};
+ const gLoop=()=>{setTimeout(gLoop,12000+Math.random()*6000);if(document.hidden||RM.matches)return;
+  if((state==='idle'||state==='perch')&&mini.classList.contains('on'))gesture(eng,pickG());else if(state==='off'&&onInicio())gesture(hG,pickG())};setTimeout(gLoop,9000);
+ mini.addEventListener('click',()=>{if(state!=='idle')return;stopAll();jump(X,baseY(),1,X,baseY(),1,()=>window.__cocoChat&&window.__cocoChat(),34)});
+ window.__cocoCheer=()=>{if(state==='perch'){gesture(eng,'clap');return}if(state==='idle'&&mini.classList.contains('on')){gesture(eng,'clap');jump(X,baseY(),1,X,baseY(),1,null,26);return}gesture(hG,'hop');setTimeout(()=>gesture(hG,'clap'),900);hgo()};
+ setTimeout(()=>{if(!RM.matches){gesture(hG,'wave2');hgo()}},900);
+ window.__cocoMini={eng,ch,hch,hG,walkTo,jump,goDown,goUp,dropIn,pose,place,state:()=>state,X:()=>X};
+ const prev=window.__renderSum;window.__renderSum=()=>{prev&&prev();paint()};paint();setTimeout(sync,300);}
 // selector de tema
-{const c=document.createElement('section');c.className='card thmCard';c.innerHTML='<h2>Aspecto</h2><p class="hint" style="margin:4px 0 0">Oscuro, claro estilo Apple o lo que tenga puesto el iPhone.</p><div class="thm" role="group" aria-label="Aspecto"><button type="button" data-th="oscuro">Oscuro</button><button type="button" data-th="claro">Claro</button><button type="button" data-th="auto">Auto</button></div><div class="bgT"><b>Fondo</b><div class="bgs"><button type="button" data-bg="aurora"><i></i>Aurora</button><button type="button" data-bg="atardecer"><i></i>Atardecer</button><button type="button" data-bg="noche"><i></i>Noche</button></div></div><label class="glT"><span><b>Cristal líquido</b><small>Tarjetas y barra de cristal, estilo iOS 26</small></span><input type="checkbox" id="glC"><i></i></label>';
+{const c=document.createElement('section');c.className='card thmCard';c.innerHTML='<h2>Aspecto <small style=\"font-weight:500;font-size:12px;opacity:.55;margin-left:6px\">versión 27/12 15:44</small></h2><p class="hint" style="margin:4px 0 0">Oscuro, claro estilo Apple o lo que tenga puesto el iPhone.</p><div class="thm" role="group" aria-label="Aspecto"><button type="button" data-th="oscuro">Oscuro</button><button type="button" data-th="claro">Claro</button><button type="button" data-th="auto">Auto</button></div><div class="bgT"><b>Fondo</b><div class="bgs"><button type="button" data-bg="aurora"><i></i>Aurora</button><button type="button" data-bg="atardecer"><i></i>Atardecer</button><button type="button" data-bg="noche"><i></i>Noche</button></div></div><label class="glT"><span><b>Animaciones con rebote</b><small>Botones, tarjetas y ventanas con un rebote suave (prueba)</small></span><input type="checkbox" id="dzC"><i></i></label><label class="glT"><span><b>Cristal líquido</b><small>Tarjetas y barra de cristal, estilo iOS 26</small></span><input type="checkbox" id="glC"><i></i></label>';
  V.casa.insertBefore(c,V.casa.querySelector('#settings'));
+ {const dc=c.querySelector('#dzC');dc.checked=document.documentElement.classList.contains('dz');dc.onchange=()=>{localStorage.setItem('mhDz',dc.checked?'1':'0');document.documentElement.classList.toggle('dz',dc.checked)}}
  {const gc=c.querySelector('#glC');gc.checked=document.documentElement.classList.contains('lg');gc.onchange=()=>{localStorage.setItem('mhGlass',gc.checked?'1':'0');const h=document.documentElement;h.classList.add('thx');window.__applyTheme();setTimeout(()=>h.classList.remove('thx'),450)}}
  {const mb=()=>{const b=localStorage.getItem('mhBg')||'aurora';c.querySelectorAll('[data-bg]').forEach(x=>x.classList.toggle('on',x.dataset.bg===b))};mb();c.querySelector('.bgs').addEventListener('click',e=>{const x=e.target.closest('[data-bg]');if(!x)return;localStorage.setItem('mhBg',x.dataset.bg);window.__applyTheme();mb()})}
  const mark=()=>{const t=localStorage.getItem('mhTheme')||'oscuro';c.querySelectorAll('[data-th]').forEach(b=>b.classList.toggle('on',b.dataset.th===t))};mark();
