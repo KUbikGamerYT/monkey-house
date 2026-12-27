@@ -1026,7 +1026,7 @@ applyLazy();
 // tab bar
 const ic={inicio:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',movs:'<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r=".8"/><circle cx="3.5" cy="12" r=".8"/><circle cx="3.5" cy="18" r=".8"/>',plan:'<path d="M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.8 5 3.4 5 1.5 5 3.6-2.2 3.2-5 3.2-5-1.2-5-3.2"/>',casa:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 14.1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'};
 const tb=document.createElement('nav');tb.className='tabbar';tb.setAttribute('aria-label','Secciones');
-const btn=(k,l)=>'<button type="button" data-t="'+k+'"><svg viewBox="0 0 24 24">'+ic[k]+'</svg>'+l+'</button>';
+const btn=(k,l)=>'<button type="button" data-t="'+k+'" data-l="'+l+'"><svg viewBox="0 0 24 24">'+ic[k]+'</svg>'+l+'</button>';
 tb.innerHTML='<span class="ind"></span>'+btn('inicio','Inicio')+btn('movs','Movimientos')+'<button type="button" class="plus" aria-label="Apuntar"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>'+btn('plan','Plan')+btn('casa','Casa');
 document.body.appendChild(tb);
 const ind=tb.querySelector('.ind');
@@ -1071,21 +1071,24 @@ const goSet=$('goSet');if(goSet)goSet.addEventListener('click',e=>{e.stopImmedia
   else{cur.style.transform='translateX(0)';if(nb)nb.style.transform=`translateX(${q.dx<0?w+GAP:-w-GAP}px)`;setTimeout(()=>{cur.style.cssText='';if(nb){nb.classList.remove('peek');nb.style.cssText=''}g=null},300)}
   q.ax=2};
  vs.addEventListener('touchend',()=>finish(false));vs.addEventListener('touchcancel',()=>finish(true));
- // la barra: mantén y desliza el dedo por ella (Coco te sigue) y al soltar se abre esa sección
+ // la barra como el Dock del Mac: al mantener el dedo los iconos cercanos crecen, cada uno da un toque de vibración y al soltar vas donde está el dedo
  let sb=null;const btns=()=>[...tb.querySelectorAll('[data-t]')];
- tb.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-t]');if(!b||blocked())return;sb={x:e.clientX,id:e.pointerId,on:0,k:b.dataset.t}});
- tb.addEventListener('pointermove',e=>{if(!sb||e.pointerId!==sb.id)return;if(!sb.on){if(Math.abs(e.clientX-sb.x)<12)return;sb.on=1;tb.classList.add('scrub');try{tb.setPointerCapture(sb.id)}catch(_){}}
-  let best=null,bd=1e9;btns().forEach(x=>{const r=x.getBoundingClientRect(),d=Math.abs(e.clientX-(r.left+r.width/2));if(d<bd){bd=d;best=x}});
-  if(best&&(best.dataset.t!==sb.k||!sb.hv)){sb.k=best.dataset.t;sb.hv=1;moveInd(best);btns().forEach(x=>x.classList.toggle('hov',x===best));try{navigator.vibrate&&navigator.vibrate(6)}catch(_){}}
-  window.__cocoScrub&&window.__cocoScrub(e.clientX)});
- const sEnd=e=>{if(!sb||e.pointerId!==sb.id)return;const k=sb.k,on=sb.on;sb=null;tb.classList.remove('scrub');btns().forEach(x=>x.classList.remove('hov'));
+ const hap=(()=>{const l=document.createElement('label');l.style.cssText='position:fixed;left:-99px;top:-99px;opacity:0;pointer-events:none';l.innerHTML='<input type="checkbox" switch>';document.body.appendChild(l);return()=>{try{if(navigator.vibrate)navigator.vibrate(8);else l.click()}catch(_){}}})();
+ const mag=x=>{btns().forEach(b=>{const r=b.getBoundingClientRect(),c=r.left+r.width/2-(parseFloat(b.dataset.dx)||0),d=Math.abs(x-c),k=Math.max(0,1-d/95),e=k*k*(3-2*k);b.style.transform=`translateY(${(-20*e).toFixed(1)}px) scale(${(1+.55*e).toFixed(3)})`})};
+ const unmag=()=>btns().forEach(b=>{b.style.transform=''});
+ tb.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-t]');if(!b||blocked())return;sb={x:e.clientX,id:e.pointerId,on:0,k:b.dataset.t,t:setTimeout(()=>{if(sb&&!sb.on){sb.on=1;tb.classList.add('scrub');mag(sb.x);hov(sb.x,true)}},180)}});
+ const hov=(x,force)=>{let best=null,bd=1e9;btns().forEach(b=>{const r=b.getBoundingClientRect(),d=Math.abs(x-(r.left+r.width/2));if(d<bd){bd=d;best=b}});
+  if(best&&(best.dataset.t!==sb.k||force||!sb.hv)){if(sb.hv||force)hap();sb.k=best.dataset.t;sb.hv=1;btns().forEach(b=>b.classList.toggle('hov',b===best))}};
+ tb.addEventListener('pointermove',e=>{if(!sb||e.pointerId!==sb.id)return;if(!sb.on){if(Math.abs(e.clientX-sb.x)<8)return;clearTimeout(sb.t);sb.on=1;tb.classList.add('scrub');try{tb.setPointerCapture(sb.id)}catch(_){}}
+  mag(e.clientX);hov(e.clientX);window.__cocoScrub&&window.__cocoScrub(e.clientX)});
+ const sEnd=e=>{if(!sb||e.pointerId!==sb.id)return;clearTimeout(sb.t);const k=sb.k,on=sb.on;sb=null;tb.classList.remove('scrub');unmag();btns().forEach(x=>x.classList.remove('hov'));
   if(on){tb.__noClick=Date.now();if(k!==curV)show(k);else{moveInd(tb.querySelector('[data-t].on'));window.__cocoScrubEnd&&window.__cocoScrubEnd()}}};
  tb.addEventListener('pointerup',sEnd);tb.addEventListener('pointercancel',sEnd);}
 // chuleta de gestos: botón pequeño "?" junto al saludo
 {const hb=document.querySelector('.brand');if(hb){
  const C=k=>window.__cocoSvg?window.__cocoSvg(k):'🐒';
  const R=[['sw','Desliza a los lados','Cambias de sección: Inicio, Movimientos, Plan y Casa, en ese orden. Si sueltas a medias, vuelve.'],
-  ['bar','Mantén y desliza por la barra','Coco te sigue y, al soltar, se abre esa sección. Para saltar de Inicio a Casa de una vez.'],
+  ['bar','Mantén el dedo en la barra','Los iconos crecen como en el Dock del Mac. Desliza, Coco te sigue y, al soltar, vas a la sección donde está el dedo.'],
   ['plus','Botón +','Apuntar un gasto o un ingreso. Siempre a la vista.'],
   ['tap','Toca a Coco','Te habla y puedes preguntarle o escribirle un gasto, tipo “12 € de café, pagó la conjunta”.'],
   ['tap3','Tres toques seguidos','Cosquillas 🙈. Con seis, se marea.'],

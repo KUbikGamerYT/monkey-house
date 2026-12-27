@@ -72,3 +72,10 @@ html.nobar .tabbar .plus{box-shadow:0 10px 24px -6px rgba(255,190,60,.7)!importa
 .gHelp::after{content:"";position:absolute;inset:-10px}
 html.lt .gHelp{background:rgba(0,0,0,.05)}
 .brand::before{flex:none}
+/* barra tipo Dock */
+.tabbar button[data-t]{transform-origin:50% 100%;transition:transform .18s cubic-bezier(.3,.7,.3,1),color .2s}
+.tabbar.scrub button[data-t]{transition:transform .07s linear,color .15s}
+.tabbar.scrub .ind{opacity:0}
+.tabbar.scrub button.hov{color:var(--money)}
+.tabbar button[data-t]::after{content:attr(data-l);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%) scale(.8);opacity:0;pointer-events:none;white-space:nowrap;font:600 11px/1 -apple-system,system-ui,sans-serif;padding:6px 9px;border-radius:9px;background:rgba(20,18,30,.92);color:#fff;transition:opacity .12s,transform .12s}
+.tabbar.scrub button.hov::after{opacity:1;transform:translateX(-50%) scale(.72)}
