@@ -12,3 +12,7 @@
 .coco.clap .head{animation:chappy .56s ease-in-out 2}@keyframes chappy{50%{transform:rotate(-5deg) translateY(-1px)}}
 }
 @media(prefers-reduced-motion:no-preference){.coco.m-preocupado .armR{animation:carmR 3.2s ease-in-out infinite}}
+/* dudoso: brazo relajado, solo a ratos se toca la barbilla */
+@media(prefers-reduced-motion:no-preference){.coco.m-dudoso .armR{animation:cchin 7s ease-in-out infinite;transform:none}}
+@media(prefers-reduced-motion:reduce){.coco.m-dudoso .armR{transform:none}}
+@keyframes cchin{0%,55%,100%{transform:rotate(0)}65%,85%{transform:rotate(-112deg)}}
