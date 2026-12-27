@@ -1086,16 +1086,16 @@ html:not(.nobar) .tabbar{background:transparent!important;border-color:transpare
 html:not(.nobar) .tabbar.scrub .plus{z-index:20}
 html:not(.nobar) .tabbar.scrub button[data-t]::after{bottom:calc(100% + 14px)}
 .tabbar .tbGlass{position:absolute;left:0;bottom:0;width:100%;pointer-events:none;z-index:0;display:none}
-html.tbG:not(.nobar) .tabbar .tbGlass{display:block;-webkit-backdrop-filter:blur(24px) saturate(200%);backdrop-filter:blur(24px) saturate(200%);background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05))}
-html.tbG:not(.nobar) .tabbar .tbShape path{fill:rgba(255,255,255,.02);stroke:rgba(255,255,255,.35)}
-html.tbG:not(.nobar) .tabbar .tbShape{filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
-html.lt.tbG:not(.nobar) .tabbar .tbGlass{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.45))}
-html.lt.tbG:not(.nobar) .tabbar .tbShape path{stroke:rgba(255,255,255,.95)}
+html:not(.nobar) .tabbar .tbGlass{display:block;-webkit-backdrop-filter:blur(24px) saturate(200%);backdrop-filter:blur(24px) saturate(200%);background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05))}
+html:not(.nobar) .tabbar .tbShape path{fill:rgba(255,255,255,.02);stroke:rgba(255,255,255,.35)}
+html:not(.nobar) .tabbar .tbShape{filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
+html.lt:not(.nobar) .tabbar .tbGlass{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.45))}
+html.lt:not(.nobar) .tabbar .tbShape path{stroke:rgba(255,255,255,.95)}
 html.tbAu:not(.nobar) .tabbar .tbGlass{display:block;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 html.tbAu:not(.nobar) .tabbar .tbShape path{fill:url(#tbAuG);stroke:rgba(255,200,170,.35)}
 html.lt.tbAu:not(.nobar) .tabbar .tbShape path{fill:url(#tbAuL);stroke:rgba(255,255,255,.9)}
-html.tbG:not(.nobar) .tabbar .plus,html.tbAu:not(.nobar) .tabbar .plus{box-shadow:0 10px 22px -6px rgba(255,190,60,.6)!important}
-html.lt.tbG:not(.nobar) .tabbar .plus,html.lt.tbAu:not(.nobar) .tabbar .plus{box-shadow:0 10px 22px -6px rgba(0,113,227,.45)!important}
+html:not(.nobar) .tabbar .plus,html.tbAu:not(.nobar) .tabbar .plus{box-shadow:0 10px 22px -6px rgba(255,190,60,.6)!important}
+html.lt:not(.nobar) .tabbar .plus,html.lt.tbAu:not(.nobar) .tabbar .plus{box-shadow:0 10px 22px -6px rgba(0,113,227,.45)!important}
 /* tema claro (apple) */
 html.lt{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--ink:#1d1d1f;--mut:#6e6e73;--line:rgba(0,0,0,.08);--soft:rgba(0,0,0,.05);
 --money:#0071e3;--mint:#0071e3;--free:#1a9e6a;--sav:#6a5cff;--var:#e5603f;--fix:#a1a1a6;--cush:#d2d2d7;--res:#d2d2d7;--red:#e0352b;
@@ -2325,7 +2325,7 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
  window.__cocoMini={dbg:()=>({perch,seen,X,Y,busy:!!busy,ap:apIs(),sh:sheetOpen(),hid:mini.className,zz,tabX:tabX()}),eng,ch,hch,hG,setZ,wake,walkTo,jump,goDown,goUp,dropIn,pose,place,state:()=>state,X:()=>X};
  const prev=window.__renderSum;window.__renderSum=()=>{prev&&prev();paint()};paint();setTimeout(sync,300);}
 // selector de tema
-{const c=document.createElement('section');c.className='card thmCard';c.innerHTML='<h2>Aspecto <small style=\"font-weight:500;font-size:12px;opacity:.55;margin-left:6px\">versión 27/12 18:07</small></h2><p class="hint" style="margin:4px 0 0">Oscuro, claro estilo Apple o lo que tenga puesto el iPhone.</p><div class="thm" role="group" aria-label="Aspecto"><button type="button" data-th="oscuro">Oscuro</button><button type="button" data-th="claro">Claro</button><button type="button" data-th="auto">Auto</button></div><div class="bgT"><b>Fondo</b><div class="bgs"><button type="button" data-bg="aurora"><i></i>Aurora</button><button type="button" data-bg="atardecer"><i></i>Atardecer</button><button type="button" data-bg="noche"><i></i>Noche</button></div></div><label class="glT"><span><b>Animaciones con rebote</b><small>Botones, tarjetas y ventanas con un rebote suave (prueba)</small></span><input type="checkbox" id="dzC"><i></i></label><label class="glT"><span><b>Barra de abajo</b><small>Quítala para cambiar de sección deslizando a los lados o por los puntos de abajo (prueba)</small></span><input type="checkbox" id="nbC"><i></i></label><label class="glT"><span><b>Cristal líquido</b><small>Tarjetas y barra de cristal, estilo iOS 26</small></span><input type="checkbox" id="glC"><i></i></label>';
+{const c=document.createElement('section');c.className='card thmCard';c.innerHTML='<h2>Aspecto <small style=\"font-weight:500;font-size:12px;opacity:.55;margin-left:6px\">versión 27/12 18:08</small></h2><p class="hint" style="margin:4px 0 0">Oscuro, claro estilo Apple o lo que tenga puesto el iPhone.</p><div class="thm" role="group" aria-label="Aspecto"><button type="button" data-th="oscuro">Oscuro</button><button type="button" data-th="claro">Claro</button><button type="button" data-th="auto">Auto</button></div><div class="bgT"><b>Fondo</b><div class="bgs"><button type="button" data-bg="aurora"><i></i>Aurora</button><button type="button" data-bg="atardecer"><i></i>Atardecer</button><button type="button" data-bg="noche"><i></i>Noche</button></div></div><label class="glT"><span><b>Animaciones con rebote</b><small>Botones, tarjetas y ventanas con un rebote suave (prueba)</small></span><input type="checkbox" id="dzC"><i></i></label><label class="glT"><span><b>Barra de abajo</b><small>Quítala para cambiar de sección deslizando a los lados o por los puntos de abajo (prueba)</small></span><input type="checkbox" id="nbC"><i></i></label><label class="glT"><span><b>Cristal líquido</b><small>Tarjetas y barra de cristal, estilo iOS 26</small></span><input type="checkbox" id="glC"><i></i></label>';
  V.casa.insertBefore(c,V.casa.querySelector('#settings'));
  {const nc=c.querySelector('#nbC');nc.checked=!document.documentElement.classList.contains('nobar');nc.onchange=()=>{localStorage.setItem('mhNoBar',nc.checked?'0':'1');document.documentElement.classList.toggle('nobar',!nc.checked);setTimeout(()=>{dispatchEvent(new Event('resize'))},60)}}
  {const dc=c.querySelector('#dzC');dc.checked=document.documentElement.classList.contains('dz');dc.onchange=()=>{localStorage.setItem('mhDz',dc.checked?'1':'0');document.documentElement.classList.toggle('dz',dc.checked)}}

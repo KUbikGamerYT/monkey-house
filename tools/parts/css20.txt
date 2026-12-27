@@ -16,13 +16,13 @@ html:not(.nobar) .tabbar{background:transparent!important;border-color:transpare
 html:not(.nobar) .tabbar.scrub .plus{z-index:20}
 html:not(.nobar) .tabbar.scrub button[data-t]::after{bottom:calc(100% + 14px)}
 .tabbar .tbGlass{position:absolute;left:0;bottom:0;width:100%;pointer-events:none;z-index:0;display:none}
-html.tbG:not(.nobar) .tabbar .tbGlass{display:block;-webkit-backdrop-filter:blur(24px) saturate(200%);backdrop-filter:blur(24px) saturate(200%);background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05))}
-html.tbG:not(.nobar) .tabbar .tbShape path{fill:rgba(255,255,255,.02);stroke:rgba(255,255,255,.35)}
-html.tbG:not(.nobar) .tabbar .tbShape{filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
-html.lt.tbG:not(.nobar) .tabbar .tbGlass{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.45))}
-html.lt.tbG:not(.nobar) .tabbar .tbShape path{stroke:rgba(255,255,255,.95)}
+html:not(.nobar) .tabbar .tbGlass{display:block;-webkit-backdrop-filter:blur(24px) saturate(200%);backdrop-filter:blur(24px) saturate(200%);background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05))}
+html:not(.nobar) .tabbar .tbShape path{fill:rgba(255,255,255,.02);stroke:rgba(255,255,255,.35)}
+html:not(.nobar) .tabbar .tbShape{filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
+html.lt:not(.nobar) .tabbar .tbGlass{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.45))}
+html.lt:not(.nobar) .tabbar .tbShape path{stroke:rgba(255,255,255,.95)}
 html.tbAu:not(.nobar) .tabbar .tbGlass{display:block;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 html.tbAu:not(.nobar) .tabbar .tbShape path{fill:url(#tbAuG);stroke:rgba(255,200,170,.35)}
 html.lt.tbAu:not(.nobar) .tabbar .tbShape path{fill:url(#tbAuL);stroke:rgba(255,255,255,.9)}
-html.tbG:not(.nobar) .tabbar .plus,html.tbAu:not(.nobar) .tabbar .plus{box-shadow:0 10px 22px -6px rgba(255,190,60,.6)!important}
-html.lt.tbG:not(.nobar) .tabbar .plus,html.lt.tbAu:not(.nobar) .tabbar .plus{box-shadow:0 10px 22px -6px rgba(0,113,227,.45)!important}
+html:not(.nobar) .tabbar .plus,html.tbAu:not(.nobar) .tabbar .plus{box-shadow:0 10px 22px -6px rgba(255,190,60,.6)!important}
+html.lt:not(.nobar) .tabbar .plus,html.lt.tbAu:not(.nobar) .tabbar .plus{box-shadow:0 10px 22px -6px rgba(0,113,227,.45)!important}
