@@ -1,0 +1,16 @@
+/* Coco: acciones en el chat */
+.cact{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;white-space:normal}
+.cact button{all:unset;cursor:pointer;padding:9px 14px;border-radius:99px;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--card,rgba(255,255,255,.08))}
+.cact button.ok{background:var(--acc,#ffd23f);color:#1d1530;border-color:transparent}
+.cact button:active{transform:scale(.95)}
+/* Coco: dormido, bostezo y accesorios */
+.coco .zEyes,.coco .ym,.coco .zzz{display:none}
+.coco.zz .zEyes,.coco.yawn .zEyes,.coco.yawn .ym,.coco.zz .zzz{display:inline}
+.coco.zz .eyes,.coco.zz .eyesF,.coco.zz .glasses,.coco.zz .qm,.coco.zz .sweat,.coco.yawn .eyes,.coco.yawn .eyesF,.coco.yawn .mouth,.coco.yawn .qm{display:none}
+.coco .zzz text{transform-box:fill-box;transform-origin:center;opacity:0;animation:czz 3.6s ease-in-out infinite}
+.coco .zzz text:nth-child(2){animation-delay:1.2s}.coco .zzz text:nth-child(3){animation-delay:2.4s}
+@keyframes czz{0%{opacity:0;transform:translate(-6px,8px) scale(.5)}25%{opacity:1}80%{opacity:.8}100%{opacity:0;transform:translate(6px,-10px) scale(1.15)}}
+.coco .flame{transform-box:fill-box;transform-origin:50% 100%;animation:cfl .5s ease-in-out infinite alternate}
+@keyframes cfl{to{transform:scale(.85,1.12) rotate(4deg)}}
+.cocoAv:has(.coco.zz),.cocoMini:has(.coco.zz){filter:saturate(.85)}
+@media (prefers-reduced-motion:reduce){.coco .zzz text{animation:none;opacity:1}.coco .flame{animation:none}}

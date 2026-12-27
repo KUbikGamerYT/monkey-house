@@ -2023,7 +2023,7 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
   stepCh(ch,T,dt);applyCh(parts(),ch);
   raf2=requestAnimationFrame(frame)}
  document.addEventListener('visibilitychange',go);
- const walkTo=(x,done)=>{if(X==null){place(x,baseY());done&&done();return}const dx=x-X;if(Math.abs(dx)<3){done&&done();return}
+ const walkTo=(x,done)=>{if(X==null){place(x,baseY());done&&done();return}const dx=x-X;if(Math.abs(dx)<3){if(eng.mode==='walk'){if(Math.abs(dx)<.4){X=x;place(X,baseY());eng.mode='idle';eng.v=0;endMove()}else Object.assign(eng,{tx:x,dir:Math.sign(dx),onDone:done});if(eng.mode==='walk')return}done&&done();return}
   if(RM.matches){place(x,baseY());done&&done();return}
   const d=Math.sign(dx);const fresh=eng.mode!=='walk';if(!fresh&&d!==eng.dir)eng.v=0;if(fresh){eng.v=0;eng.st=performance.now()}faceDir(dx);clearP();state='walk';Object.assign(eng,{mode:'walk',tx:x,dir:d,onDone:done});
   busy={cancel(){if(eng.mode==='walk'){eng.mode='idle';eng.v=0}}};go()};
@@ -2063,7 +2063,7 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
   const want=!onInicio()||!seen;
   if(want&&state==='off'){if(onInicio()&&av&&avSvg())goDown();else dropIn();return}
   if(!want&&state!=='off'){if(onInicio()&&av)goUp();else{stopAll();show(false);state='off'}return}
-  if(want&&state==='idle')walkTo(tabX())};
+  if(want&&(state==='idle'||state==='walk'))walkTo(tabX())};
  let tabT=0;if(av)new IntersectionObserver(es=>{seen=es[0].intersectionRatio>=.55;if(state!=='jump'&&performance.now()-tabT>250)sync()},{threshold:[0,.3,.55,.8,1]}).observe(av);
  let lv=(document.querySelector('.view.on')||{}).dataset?.v;
  new MutationObserver(()=>{const v=(document.querySelector('.view.on')||{}).dataset?.v;if(v!==lv){const from=lv;lv=v;tabT=performance.now();const heroWasThere=SOFT&&from==='inicio'&&state==='off'&&heroPos&&heroPos.y>-40;if(av&&v!=='inicio')av.style.visibility='';if(state==='jump'){stopAll();place(tabX(),baseY());clearP();state='idle';if(!onInicio())av.style.visibility=''}
@@ -2093,7 +2093,7 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
  window.__cocoMini={eng,ch,hch,hG,walkTo,jump,goDown,goUp,dropIn,pose,place,state:()=>state,X:()=>X};
  const prev=window.__renderSum;window.__renderSum=()=>{prev&&prev();paint()};paint();setTimeout(sync,300);}
 // selector de tema
-{const c=document.createElement('section');c.className='card thmCard';c.innerHTML='<h2>Aspecto <small style=\"font-weight:500;font-size:12px;opacity:.55;margin-left:6px\">versión 27/12 15:44</small></h2><p class="hint" style="margin:4px 0 0">Oscuro, claro estilo Apple o lo que tenga puesto el iPhone.</p><div class="thm" role="group" aria-label="Aspecto"><button type="button" data-th="oscuro">Oscuro</button><button type="button" data-th="claro">Claro</button><button type="button" data-th="auto">Auto</button></div><div class="bgT"><b>Fondo</b><div class="bgs"><button type="button" data-bg="aurora"><i></i>Aurora</button><button type="button" data-bg="atardecer"><i></i>Atardecer</button><button type="button" data-bg="noche"><i></i>Noche</button></div></div><label class="glT"><span><b>Animaciones con rebote</b><small>Botones, tarjetas y ventanas con un rebote suave (prueba)</small></span><input type="checkbox" id="dzC"><i></i></label><label class="glT"><span><b>Cristal líquido</b><small>Tarjetas y barra de cristal, estilo iOS 26</small></span><input type="checkbox" id="glC"><i></i></label>';
+{const c=document.createElement('section');c.className='card thmCard';c.innerHTML='<h2>Aspecto <small style=\"font-weight:500;font-size:12px;opacity:.55;margin-left:6px\">versión 27/12 16:06</small></h2><p class="hint" style="margin:4px 0 0">Oscuro, claro estilo Apple o lo que tenga puesto el iPhone.</p><div class="thm" role="group" aria-label="Aspecto"><button type="button" data-th="oscuro">Oscuro</button><button type="button" data-th="claro">Claro</button><button type="button" data-th="auto">Auto</button></div><div class="bgT"><b>Fondo</b><div class="bgs"><button type="button" data-bg="aurora"><i></i>Aurora</button><button type="button" data-bg="atardecer"><i></i>Atardecer</button><button type="button" data-bg="noche"><i></i>Noche</button></div></div><label class="glT"><span><b>Animaciones con rebote</b><small>Botones, tarjetas y ventanas con un rebote suave (prueba)</small></span><input type="checkbox" id="dzC"><i></i></label><label class="glT"><span><b>Cristal líquido</b><small>Tarjetas y barra de cristal, estilo iOS 26</small></span><input type="checkbox" id="glC"><i></i></label>';
  V.casa.insertBefore(c,V.casa.querySelector('#settings'));
  {const dc=c.querySelector('#dzC');dc.checked=document.documentElement.classList.contains('dz');dc.onchange=()=>{localStorage.setItem('mhDz',dc.checked?'1':'0');document.documentElement.classList.toggle('dz',dc.checked)}}
  {const gc=c.querySelector('#glC');gc.checked=document.documentElement.classList.contains('lg');gc.onchange=()=>{localStorage.setItem('mhGlass',gc.checked?'1':'0');const h=document.documentElement;h.classList.add('thx');window.__applyTheme();setTimeout(()=>h.classList.remove('thx'),450)}}
