@@ -664,7 +664,7 @@ window.__confetti=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches
 ${brows}${eyes}<ellipse cx="60" cy="71" rx="5.5" ry="3.8" fill="${P}" ${st} stroke-width="2.4"/><g class="mouth">${mouth}</g><ellipse class="ym" cx="60" cy="82" rx="5" ry="6.5" fill="${O}"/>
 <ellipse cx="38" cy="74" rx="6" ry="3.6" fill="#ff8fa3" opacity=".55"/><ellipse cx="82" cy="74" rx="6" ry="3.6" fill="#ff8fa3" opacity=".55"/>${extra}</g>
 ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90)}
-</g><g class="zzz" fill="#eef2ff" stroke="${O}" stroke-width="1.6" paint-order="stroke" font-weight="900" font-family="ui-rounded,system-ui,sans-serif"><text x="16" y="38" font-size="19">z</text><text x="4" y="20" font-size="25">z</text><text x="-6" y="-2" font-size="31">Z</text></g></svg>`};
+</g><g class="zzz" fill="#eef2ff" stroke="${O}" stroke-width="1.6" paint-order="stroke" font-weight="900" font-family="ui-rounded,system-ui,sans-serif"><text x="16" y="50" font-size="18">z</text><text x="5" y="34" font-size="23">z</text><text x="-5" y="14" font-size="28">Z</text></g></svg>`};
 
  const mood=()=>{const m=document.getElementById('monkey');const c=(m&&m.className.match(/m-(\w+)/)||[])[1];return c||'dudoso'};
  window.__cocoSvg=svg;
