@@ -1,0 +1,1 @@
+rep("toast(kind==='gasto'?'Apuntado. El mono toma nota.':'Ingreso apuntado.')","toast(kind==='gasto'?['¡Apuntado! Coco toma nota 🍌','¡Hecho! Así da gusto llevar las cuentas','¡Apuntado! Vais como un reloj 🐒','Guardado. ¡Buen trabajo, equipo!'][Math.floor(Math.random()*4)]:'¡Ingreso apuntado! Coco aplaude 👏');window.__cocoCheer&&window.__cocoCheer()")

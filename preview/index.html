@@ -930,6 +930,20 @@ html.lt.lg .heroCard .say.cocoSay{background:rgba(255,255,255,.7)}
 .coco.scratch .armR{animation:cscratch2 1.8s ease-in-out}@keyframes cscratch2{0%,100%{transform:rotate(0)}20%,80%{transform:rotate(-138deg)}30%,50%,70%{transform:rotate(-128deg)}40%,60%{transform:rotate(-146deg)}}
 .coco.scratch .head{animation:clook2 1.8s ease-in-out}@keyframes clook2{20%,80%{transform:rotate(6deg)}}
 }
+/* Coco más amigable: brazos relajados, saluda solo a ratos, aplaude */
+@media(prefers-reduced-motion:no-preference){
+.coco.m-fiesta .armR{animation:carmR 3.2s ease-in-out infinite}
+.coco.m-fiesta .armL{animation:carmL 3.2s ease-in-out infinite}
+.coco.m-fiesta .rig{animation:cdance2 2.2s ease-in-out infinite}
+@keyframes cdance2{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-2px) rotate(-2.5deg)}50%{transform:scale(1.015,.985)}75%{transform:translateY(-2px) rotate(2.5deg)}}
+.coco.m-fiesta .legL{animation:cstepL 2.2s ease-in-out infinite}.coco.m-fiesta .legR{animation:cstepR 2.2s ease-in-out infinite}
+.cocoAv.wave .coco .armR{animation:cwave .45s ease-in-out 3}
+.coco.wave2 .armR{animation:cwave .45s ease-in-out 4!important}
+.coco.clap .armL{animation:clapL .28s ease-in-out 4!important}.coco.clap .armR{animation:clapR .28s ease-in-out 4!important}
+@keyframes clapL{0%,100%{transform:rotate(-30deg)}50%{transform:rotate(-46deg)}}@keyframes clapR{0%,100%{transform:rotate(30deg)}50%{transform:rotate(46deg)}}
+.coco.clap .head{animation:chappy .56s ease-in-out 2}@keyframes chappy{50%{transform:rotate(-5deg) translateY(-1px)}}
+}
+@media(prefers-reduced-motion:no-preference){.coco.m-preocupado .armR{animation:carmR 3.2s ease-in-out infinite}}
 /* tema claro (apple) */
 html.lt{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--ink:#1d1d1f;--mut:#6e6e73;--line:rgba(0,0,0,.08);--soft:rgba(0,0,0,.05);
 --money:#0071e3;--mint:#0071e3;--free:#1a9e6a;--sav:#6a5cff;--var:#e5603f;--fix:#a1a1a6;--cush:#d2d2d7;--res:#d2d2d7;--red:#e0352b;
@@ -1425,7 +1439,7 @@ addEventListener('hashchange',fromHash);setTimeout(fromHash,600);
 $('form').onsubmit=async e=>{e.preventDefault();const a=Math.round(parseFloat($('amt').value)*100)/100;if(!(a>0))return;
  const x={kind,amount:a,note:$('desc').value.trim().slice(0,60),who:+$('payer').value,date:$('date').value||today(),t:Date.now()};
  if(kind==='gasto'){x.cat=cat;x.for=$('forWhom').value}
- if(await put('movs',uid(),x)){$('amt').value='';$('desc').value='';document.body.classList.remove('apOpen');toast(kind==='gasto'?'Apuntado. El mono toma nota.':'Ingreso apuntado.');
+ if(await put('movs',uid(),x)){$('amt').value='';$('desc').value='';document.body.classList.remove('apOpen');toast(kind==='gasto'?['¡Apuntado! Coco toma nota 🍌','¡Hecho! Así da gusto llevar las cuentas','¡Apuntado! Vais como un reloj 🐒','Guardado. ¡Buen trabajo, equipo!'][Math.floor(Math.random()*4)]:'¡Ingreso apuntado! Coco aplaude 👏');window.__cocoCheer&&window.__cocoCheer();
   const [y,m]=x.date.split('-');if(mk(cur)!==y+'-'+m){cur=new Date(+y,+m-1,1);render()}}};
 document.addEventListener('click',e=>{
  const d=e.target.closest('[data-del]');if(d){if(d.classList.contains('sure')){del('movs',d.dataset.del);if(!demo&&db)db.collection('tickets').doc(d.dataset.del).delete().catch(()=>{})}else{d.classList.add('sure');d.textContent='¿Borrar?';setTimeout(()=>{d.classList.remove('sure');d.textContent='×'},3000)}return}
@@ -1792,8 +1806,8 @@ window.__confetti=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches
 // el mono como personaje
 {const NAME='Coco';
  const svg=k=>{const O='#2a1608',B='#9a5a32',F='#f6cf9a',P='#f08a9a';const st=`stroke="${O}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"`;
-  const eyes=k==='fiesta'?`<path d="M42 62 Q47 55 52 62 M68 62 Q73 55 78 62" ${st} fill="none"/>`:k==='dudoso'?`<g class="eyes"><ellipse cx="47" cy="62" rx="5" ry="6" fill="${O}"/><path d="M68 62 L78 62" ${st} fill="none"/></g>`:`<g class="eyes"><ellipse cx="47" cy="62" rx="5.4" ry="6.4" fill="${O}"/><ellipse cx="73" cy="62" rx="5.4" ry="6.4" fill="${O}"/><circle cx="49" cy="59.5" r="2" fill="#fff"/><circle cx="75" cy="59.5" r="2" fill="#fff"/></g>`;
-  const brows={preocupado:`<path d="M40 50 L50 53 M80 50 L70 53" ${st} fill="none"/>`,alerta:`<path d="M41 47 L51 49 M79 47 L69 49" ${st} fill="none"/>`,rojo:`<path d="M40 53 L51 48 M80 53 L69 48" ${st} fill="none"/>`,dudoso:`<path d="M41 51 L51 51 M70 47 L79 50" ${st} fill="none"/>`}[k]||`<path d="M42 51 Q47 48 52 51 M68 51 Q73 48 78 51" ${st} fill="none"/>`;
+  const eyes=k==='fiesta'?`<path d="M42 62 Q47 55 52 62 M68 62 Q73 55 78 62" ${st} fill="none"/>`:k==='dudoso'?`<g class="eyes"><ellipse cx="47" cy="62" rx="5" ry="6" fill="${O}"/><path d="M68 62 L78 62" ${st} fill="none"/></g>`:`<g class="eyes"><ellipse cx="47" cy="62" rx="6.2" ry="7.4" fill="${O}"/><ellipse cx="73" cy="62" rx="6.2" ry="7.4" fill="${O}"/><circle cx="49.4" cy="59" r="2.4" fill="#fff"/><circle cx="75.4" cy="59" r="2.4" fill="#fff"/><circle cx="45.2" cy="65" r="1.1" fill="#fff" opacity=".85"/><circle cx="71.2" cy="65" r="1.1" fill="#fff" opacity=".85"/></g>`;
+  const brows={preocupado:`<path d="M40 52 Q45 48 51 48 M80 52 Q75 48 69 48" ${st} fill="none"/>`,alerta:`<path d="M41 47 L51 49 M79 47 L69 49" ${st} fill="none"/>`,rojo:`<path d="M40 53 L51 48 M80 53 L69 48" ${st} fill="none"/>`,dudoso:`<path d="M41 51 L51 51 M70 47 L79 50" ${st} fill="none"/>`}[k]||`<path d="M42 51 Q47 48 52 51 M68 51 Q73 48 78 51" ${st} fill="none"/>`;
   const mouth={fiesta:`<path d="M52 77 Q60 88 68 77 Z" fill="${O}" ${st}/><path d="M56 82 Q60 85 64 82" fill="${P}"/>`,tranqui:`<path d="M53 78 Q60 84 67 78" ${st} fill="none"/>`,preocupado:`<path d="M54 82 Q60 77 66 82" ${st} fill="none"/>`,alerta:`<ellipse cx="60" cy="81" rx="4" ry="5" fill="${O}"/>`,rojo:`<path d="M53 84 Q60 74 67 84 Z" fill="${O}" ${st}/>`,dudoso:`<path d="M54 80 Q58 78 62 80 T68 79" ${st} fill="none"/>`}[k]||'';
   const extra=k==='fiesta'?`<g class="hat"><path d="M48 18 L60 -6 L72 18 Z" fill="#ffc94d" ${st}/><circle cx="60" cy="-7" r="4.5" fill="#ff7f66" stroke="${O}" stroke-width="2.4"/><path d="M53 9 L67 9" stroke="#ff7f66" stroke-width="3"/></g>`:k==='rojo'||k==='alerta'?`<path class="sweat" d="M92 30 q4 8 0 12 q-4-4 0-12Z" fill="#7cc6ff" stroke="${O}" stroke-width="2"/>`:k==='dudoso'?`<text x="88" y="26" font-size="18" font-weight="800" fill="#ffc94d" stroke="${O}" stroke-width="1.2" class="qm">?</text>`:'';
   const arm=(c,d,hx)=>`<g class="${c}"><path d="${d}" fill="none" stroke="${O}" stroke-width="11" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${B}" stroke-width="5.5" stroke-linecap="round"/><circle cx="${hx}" cy="123" r="5.5" fill="${F}" ${st} stroke-width="2.6"/></g>`;
@@ -1808,7 +1822,7 @@ window.__confetti=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches
 <path d="M60 40 C52 30 30 32 29 54 C28 64 30 70 34 76 C40 88 52 92 60 92 C68 92 80 88 86 76 C90 70 92 64 91 54 C90 32 68 30 60 40 Z" fill="${F}" ${st}/>
 <path class="tuft" d="M56 16 Q58 4 64 10 Q66 2 72 8" ${st} fill="none"/>
 ${brows}${eyes}<ellipse cx="60" cy="71" rx="5.5" ry="3.8" fill="${P}" ${st} stroke-width="2.4"/>${mouth}
-<circle cx="37" cy="72" r="1.8" fill="${O}" opacity=".55"/><circle cx="41" cy="74" r="1.8" fill="${O}" opacity=".55"/><circle cx="83" cy="72" r="1.8" fill="${O}" opacity=".55"/><circle cx="79" cy="74" r="1.8" fill="${O}" opacity=".55"/>${extra}</g>
+<ellipse cx="38" cy="74" rx="6" ry="3.6" fill="#ff8fa3" opacity=".55"/><ellipse cx="82" cy="74" rx="6" ry="3.6" fill="#ff8fa3" opacity=".55"/>${extra}</g>
 ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90)}
 </g></svg>`};
 
@@ -1821,11 +1835,12 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
   return{m,s,left,isNow:k===now,meta:+(m.cfg.metaAhorro??400)||0,prev:Math.max(0,s.avail)/2,tot,avgS,hist,bc,pc,ml:new Date(k+'-15').toLocaleDateString('es-ES',{month:'long'}),E:m.eur0}};
  const catN=c=>{const m=window.__mh;const k=m.CAT[c]||m.CAT.otros;return k.e+' '+k.n.toLowerCase()};
  const tips=()=>{const d=D();if(!d)return[];const {s,E,meta,prev,left,isNow,bc,pc}=d;const out=[];
+  {const h=new Date().getHours(),g=h>=6&&h<13?'¡Buenos días':h>=13&&h<21?'¡Buenas tardes':'¡Buenas noches',nm=(d.m.cfg.names||[]).filter(Boolean);out.push(`${g}${nm.length===2?', '+nm[0]+' y '+nm[1]:''}! Aquí estoy para echaros una mano con las cuentas 🐒`)}
   if(s.inc<=0)return['Hola, soy '+NAME+'. Poned vuestros sueldos en Casa › Ajustes y empiezo a echaros una mano con las cuentas.'];
   if(isNow&&s.avail>0)out.push(`Si gastáis menos de ${E(s.avail/left)} al día hasta fin de mes, vais genial.`);
   if(meta){if(prev>=meta)out.push(`Vais cumpliendo la meta: ahora mismo ahorraríais ${E(prev)}, ${E(prev-meta)} más de lo que os propusisteis.`);else out.push(`Para llegar a la meta de ${E(meta)} os faltan ${E(meta-prev)}. ${isNow&&left>0?'Recortando unos '+E((meta-prev)*2/left)+' al día lo conseguís.':''}`)}
   const up=Object.entries(bc).map(([c,v])=>[c,v,pc[c]||0]).filter(x=>x[2]>0&&x[1]>x[2]*1.2).sort((a,b)=>(b[1]-b[2])-(a[1]-a[2]))[0];
-  if(up)out.push(`Ojo con ${catN(up[0])}: lleváis ${E(up[1])}, ${E(up[1]-up[2])} más que el mes pasado.`);
+  if(up)out.push(`${catN(up[0])[0].toUpperCase()+catN(up[0]).slice(1)} va un poquito por encima del mes pasado (${E(up[1]-up[2])} más). Sin agobios: con un par de planes caseros lo equilibráis 🍝`);
   const top=Object.entries(bc).sort((a,b)=>b[1]-a[1])[0];if(top&&!up)out.push(`Donde más se os va este mes es ${catN(top[0])}, con ${E(top[1])}.`);
   if(d.tot>0)out.push(`Desde que empezamos lleváis ${E(d.tot)} ahorrados. ¡Así me gusta!`);
   return out};
@@ -1838,7 +1853,7 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
   if(/ahorrar|plan|juntar|conseguir|necesito/.test(t)&&nums.length){const goal=nums[0],mo=monthsIn(t);
    if(mo){const pm=goal/mo,ok=pm<=Math.max(0,prev-meta);const ok2=pm<=prev;return `Para juntar ${E(goal)} en ${mo} ${mo===1?'mes':'meses'} necesitáis apartar ${E(pm)} al mes.\n\n${ok?`Os da de sobra: este mes ahorraríais ${E(prev)} y aun cumpliendo la meta os sobran ${E(prev-meta)}.`:ok2?`Llegáis, pero a costa de la meta de ${E(meta)}: solo os quedarían ${E(prev-pm)} para ella.`:`Ahora mismo no llega: este mes ahorraríais ${E(prev)}. Necesitaríais ${Math.ceil(goal/Math.max(1,prev-meta>0?prev-meta:prev))} meses, o recortar ${E((pm-prev)*2/30)} al día.`}\n\nTruco: créalo como previsión en Plan › Previsiones y lo voy descontando solo cada mes.`}
    const base=Math.max(1,prev-meta>50?prev-meta:avgS);const n=Math.ceil(goal/base);return `Si apartáis lo que os sobra por encima de la meta (unos ${E(base)} al mes), juntaríais ${E(goal)} en unos ${n} ${n===1?'mes':'meses'}. Dime en cuánto tiempo lo queréis y lo ajusto.`}
-  if(/permitir|comprar|cuesta|capricho|podemos gastar/.test(t)&&nums.length){const p=nums[0];const after=s.avail-p;return after>=0?(after/2>=meta?`Sí, sin problema. Después os quedarían ${E(after)} libres y seguiríais cumpliendo la meta (ahorraríais ${E(after/2)}).`:`Poder, podéis: os quedarían ${E(after)} libres. Pero ahorraríais ${E(after/2)} y no llegaríais a la meta de ${E(meta)}. Yo esperaría al mes que viene.`):`Ahora no: os faltarían ${E(-after)} y tocaría el colchón. Mejor apuntarlo en Deseos y esperar.`}
+  if(/permitir|comprar|cuesta|capricho|podemos gastar/.test(t)&&nums.length){const p=nums[0];const after=s.avail-p;return after>=0?(after/2>=meta?`Sí, sin problema. Después os quedarían ${E(after)} libres y seguiríais cumpliendo la meta (ahorraríais ${E(after/2)}).`:`Poder, podéis: os quedarían ${E(after)} libres. Pero ahorraríais ${E(after/2)} y no llegaríais a la meta de ${E(meta)}. Yo esperaría al mes que viene.`):`Este mes no llega: faltarían ${E(-after)} y habría que tocar el colchón. ¿Lo apuntamos en Deseos? Os aviso en cuanto se pueda 🙌`}
   if(/dia|diario/.test(t))return isNow&&s.avail>0?`Os quedan ${left} días de ${d.ml} y ${E(s.avail)} libres: unos ${E(s.avail/left)} al día. Si queréis cumplir la meta, mejor no pasar de ${E(Math.max(0,s.avail-Math.max(0,meta*2-s.avail))/left)}.`:'Este mes ya no queda margen para gastos del día a día. Toca plan de sofá.';
   if(/cuanto.*ahorrad|llevamos|total/.test(t))return tot>0?`Lleváis ${E(tot)} ahorrados en total, unos ${E(avgS)} al mes de media.`:`Todavía no hay meses cerrados. Este mes, si seguís así, ahorraríais ${E(prev)}.`;
   if(/cuando|llegar a/.test(t)&&nums.length){const g=nums[0],need=g-tot;if(need<=0)return `¡Ya lo tenéis! Lleváis ${E(tot)} ahorrados.`;const n=Math.ceil(need/Math.max(1,avgS));const dt=new Date();dt.setMonth(dt.getMonth()+n);return `A vuestro ritmo (${E(avgS)} al mes) llegaríais a ${E(g)} en unos ${n} meses, hacia ${dt.toLocaleDateString('es-ES',{month:'long',year:'numeric'})}.`}
@@ -1924,6 +1939,8 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
  // gestos de vez en cuando
  setInterval(()=>{if(state!=='idle'||document.hidden||RM.matches)return;const g=['look','wave2','scratch'][Math.floor(Math.random()*3)];pose(g);later(()=>pose(g,false),1900)},9000);
  mini.addEventListener('click',()=>{if(state!=='idle')return;stopAll();jump(X,baseY(),1,X,baseY(),1,()=>window.__cocoChat&&window.__cocoChat(),34)});
+ window.__cocoCheer=()=>{const tgt=state==='idle'&&mini.classList.contains('on')?sv():avSvg();if(!tgt)return;tgt.classList.add('clap');setTimeout(()=>tgt.classList.remove('clap'),1300);if(state==='idle')jump(X,baseY(),1,X,baseY(),1,null,26)};
+ setTimeout(()=>{const h=avSvg();if(h&&!RM.matches){h.classList.add('wave2');setTimeout(()=>h.classList.remove('wave2'),1900)}},900);
  window.__cocoMini={walkTo,jump,goDown,goUp,dropIn,pose,place,state:()=>state,X:()=>X};
  const prev=window.__renderSum;window.__renderSum=()=>{prev&&prev();paint()};paint();setTimeout(sync,300);}
 // selector de tema

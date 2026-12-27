@@ -1,0 +1,14 @@
+/* Coco más amigable: brazos relajados, saluda solo a ratos, aplaude */
+@media(prefers-reduced-motion:no-preference){
+.coco.m-fiesta .armR{animation:carmR 3.2s ease-in-out infinite}
+.coco.m-fiesta .armL{animation:carmL 3.2s ease-in-out infinite}
+.coco.m-fiesta .rig{animation:cdance2 2.2s ease-in-out infinite}
+@keyframes cdance2{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-2px) rotate(-2.5deg)}50%{transform:scale(1.015,.985)}75%{transform:translateY(-2px) rotate(2.5deg)}}
+.coco.m-fiesta .legL{animation:cstepL 2.2s ease-in-out infinite}.coco.m-fiesta .legR{animation:cstepR 2.2s ease-in-out infinite}
+.cocoAv.wave .coco .armR{animation:cwave .45s ease-in-out 3}
+.coco.wave2 .armR{animation:cwave .45s ease-in-out 4!important}
+.coco.clap .armL{animation:clapL .28s ease-in-out 4!important}.coco.clap .armR{animation:clapR .28s ease-in-out 4!important}
+@keyframes clapL{0%,100%{transform:rotate(-30deg)}50%{transform:rotate(-46deg)}}@keyframes clapR{0%,100%{transform:rotate(30deg)}50%{transform:rotate(46deg)}}
+.coco.clap .head{animation:chappy .56s ease-in-out 2}@keyframes chappy{50%{transform:rotate(-5deg) translateY(-1px)}}
+}
+@media(prefers-reduced-motion:no-preference){.coco.m-preocupado .armR{animation:carmR 3.2s ease-in-out infinite}}
