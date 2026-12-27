@@ -823,10 +823,14 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
   if(RM.matches){place(x,baseY());done&&done();return}
   const d=Math.sign(dx);const fresh=eng.mode!=='walk';if(!fresh&&d!==eng.dir)eng.v=0;if(fresh){eng.v=0;eng.st=performance.now()}faceDir(dx);clearP();state='walk';Object.assign(eng,{mode:'walk',tx:x,dir:d,onDone:done});
   busy={cancel(){if(eng.mode==='walk'){eng.mode='idle';eng.v=0}}};go()};
- const jump=(x0,y0,s0,x1,y1,s1,done,hgt=70,tgt)=>{if(RM.matches){if(typeof tgt==='function'){const g=tgt();x1=g.x;y1=g.y;s1=g.s}place(x1,y1,s1);done&&done();return}
+ const jump=(x0,y0,s0,x1,y1,s1,done,hgt=70,tgt,dur)=>{if(RM.matches){if(typeof tgt==='function'){const g=tgt();x1=g.x;y1=g.y;s1=g.s}place(x1,y1,s1);done&&done();return}
   faceDir(x1-x0||1);clearP();place(x0,y0,s0);state='jump';eng.v=0;
-  eng.mode='jump';eng.j={x0,y0,s0,x1,y1,s1,h:hgt,tgt:typeof tgt==='function'?tgt:null,t0:performance.now(),ant:hgt<=0?0:hgt<35?100:160,d:Math.min(820,400+Math.hypot(x1-x0,y1-y0)*0.55+hgt*1.6),done};
+  eng.mode='jump';eng.j={x0,y0,s0,x1,y1,s1,h:hgt,tgt:typeof tgt==='function'?tgt:null,t0:performance.now(),ant:hgt<=0?0:hgt<35?100:160,d:dur||Math.min(820,400+Math.hypot(x1-x0,y1-y0)*0.55+hgt*1.6),done};
   busy={cancel(){if(eng.mode==='jump'||eng.mode==='land')eng.mode='idle'}};go()};
+ // salto suave al cambiar de sección desde Inicio (más lento y con curva más amplia). SOFT=false vuelve al salto de antes
+ const SOFT=true,SOFT_H=95,SOFT_D=980;let heroPos=null;
+ const softDown=done=>{stopAll();paint();const h=heroPos;show(true);jump(h.x,h.y,h.s,tabX(),baseY(),1,()=>{state='idle';done&&done()},SOFT_H,()=>({x:tabX(),y:baseY(),s:1}),SOFT_D)};
+ const softUp=done=>{stopAll();av.style.visibility='hidden';const hb=heroBox();jump(X??tabX(),Y||baseY(),1,hb.x,hb.y,hb.s,done,SOFT_H,heroBox,SOFT_D)};
  const av=document.querySelector('.cocoAv'),avSvg=()=>av&&av.querySelector('svg');
  const heroBox=()=>{const r=avSvg().getBoundingClientRect();const s=r.height/H;return{x:r.left+r.width/2-W*s/2,y:r.bottom-H*s,s}};
  const onInicio=()=>(document.querySelector('.view.on')||{}).dataset?.v==='inicio';
@@ -856,10 +860,11 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
   if(want&&state==='off'){if(onInicio()&&av&&avSvg())goDown();else dropIn();return}
   if(!want&&state!=='off'){if(onInicio()&&av)goUp();else{stopAll();show(false);state='off'}return}
   if(want&&state==='idle')walkTo(tabX())};
- if(av)new IntersectionObserver(es=>{seen=es[0].intersectionRatio>=.55;if(state!=='jump')sync()},{threshold:[0,.3,.55,.8,1]}).observe(av);
+ let tabT=0;if(av)new IntersectionObserver(es=>{seen=es[0].intersectionRatio>=.55;if(state!=='jump'&&performance.now()-tabT>250)sync()},{threshold:[0,.3,.55,.8,1]}).observe(av);
  let lv=(document.querySelector('.view.on')||{}).dataset?.v;
- new MutationObserver(()=>{const v=(document.querySelector('.view.on')||{}).dataset?.v;if(v!==lv){lv=v;if(av&&v!=='inicio')av.style.visibility='';if(state==='jump'){stopAll();place(tabX(),baseY());clearP();state='idle';if(!onInicio())av.style.visibility=''}
-   if(onInicio()&&state!=='off'){seen=false;setTimeout(()=>{const r=av.getBoundingClientRect();seen=r.top>=0&&r.bottom<=innerHeight;sync()},80)}else sync()}}).observe(document.querySelector('.views'),{subtree:true,attributes:true,attributeFilter:['class']});
+ new MutationObserver(()=>{const v=(document.querySelector('.view.on')||{}).dataset?.v;if(v!==lv){const from=lv;lv=v;tabT=performance.now();const heroWasThere=SOFT&&from==='inicio'&&state==='off'&&heroPos&&heroPos.y>-40;if(av&&v!=='inicio')av.style.visibility='';if(state==='jump'){stopAll();place(tabX(),baseY());clearP();state='idle';if(!onInicio())av.style.visibility=''}
+   if(onInicio()&&state!=='off'){seen=false;if(av)av.style.visibility='hidden';setTimeout(()=>{const r=av.getBoundingClientRect();seen=r.top>=0&&r.bottom<=innerHeight;if(SOFT&&seen&&!apIs()&&!sheetOpen()&&(state==='idle'||state==='walk'))softUp(()=>{av.style.visibility='';show(false);state='off';sync()});else sync()},80)}
+   else if(!onInicio()&&heroWasThere&&!apIs()&&!sheetOpen())softDown(()=>sync());else sync()}}).observe(document.querySelector('.views'),{subtree:true,attributes:true,attributeFilter:['class']});
  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
  document.querySelectorAll('.msheet').forEach(s=>new MutationObserver(sync).observe(s,{attributes:true,attributeFilter:['class']}));
  addEventListener('resize',()=>{if(state==='idle')place(tabX(),baseY())});
@@ -870,7 +875,7 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
  // el Coco grande de la tarjeta usa el mismo motor
  const hch=mkCh(),HP={},hG={g:null,gt:0};let hraf=0,hlt=0;
  const hframe=()=>{hraf=0;const s=avSvg();if(!s||!onInicio()||document.hidden||av.style.visibility==='hidden'){hlt=0;return}
-  const now=performance.now(),dt=hlt?Math.max(1,Math.min(40,now-hlt)):16;hlt=now;const T=baseT(now,mood(),hG);if(T._pop)pop(hch,.7);stepCh(hch,T,dt);applyCh(partsOf(HP,s),hch);hraf=requestAnimationFrame(hframe)};
+  const now=performance.now(),dt=hlt?Math.max(1,Math.min(40,now-hlt)):16;hlt=now;const T=baseT(now,mood(),hG);if(T._pop)pop(hch,.7);stepCh(hch,T,dt);applyCh(partsOf(HP,s),hch);{const r=s.getBoundingClientRect();if(r.height>0&&r.bottom>0)heroPos=heroBox()}hraf=requestAnimationFrame(hframe)};
  const hgo=()=>{if(!hraf&&!RM.matches&&av)hraf=requestAnimationFrame(hframe)};
  setInterval(hgo,800);document.addEventListener('visibilitychange',hgo);
  window.__cocoHeroHop=()=>{gesture(hG,'hop');hgo()};
