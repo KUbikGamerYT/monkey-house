@@ -4,3 +4,4 @@ rep("addEventListener('hashchange',fromHash);","window.__prefill=p=>{const kb=do
 rep("<input id=\"metaA\" type=\"number\" min=\"0\" step=\"10\"></label>","<input id=\"metaA\" type=\"number\" min=\"0\" step=\"10\"></label><label class=\"f\"><span id=\"cuL0\">Cumpleaños de la persona 1</span> (Coco os felicita)<input id=\"cu0\" type=\"date\"></label><label class=\"f\"><span id=\"cuL1\">Cumpleaños de la persona 2</span><input id=\"cu1\" type=\"date\"></label>")
 rep("metaAhorro:Math.max(0,+$('metaA').value||0),","metaAhorro:Math.max(0,+$('metaA').value||0),cumples:[0,1].map(i=>($('cu'+i).value||'').slice(5)),")
 rep("$('metaA').value=cfg.metaAhorro??400;","$('metaA').value=cfg.metaAhorro??400;[0,1].forEach(i=>{const v=(cfg.cumples||[])[i];$('cu'+i).value=v?'2000-'+v:'';$('cuL'+i).textContent='Cumpleaños de '+(cfg.names[i]||('la persona '+(i+1)))});")
+rep("window.__cocoCheer&&window.__cocoCheer()","window.__cocoCheer&&window.__cocoCheer(x)")

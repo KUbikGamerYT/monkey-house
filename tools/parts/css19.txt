@@ -14,3 +14,13 @@
 @keyframes cfl{to{transform:scale(.85,1.12) rotate(4deg)}}
 .cocoAv:has(.coco.zz),.cocoMini:has(.coco.zz){filter:saturate(.85)}
 @media (prefers-reduced-motion:reduce){.coco .zzz text{animation:none;opacity:1}.coco .flame{animation:none}}
+/* Coco: ojos que siguen, parpadeo, cosquillas, mareo, arrastrar */
+.coco .eyes{animation:none!important}
+.coco.bl .eyes,.coco.bl .eyesF{transform:scaleY(.1)!important;transition:transform .05s}
+.coco .look{transition:none}
+.coco .hapE,.coco .dzE{display:none}
+.coco.happy .hapE,.coco.dizzy .dzE{display:inline}
+.coco.happy .look,.coco.dizzy .look,.coco.happy .glasses,.coco.dizzy .glasses{display:none}
+.coco.dizzy .dzE path{transform-box:fill-box;transform-origin:center;animation:cdz .6s linear infinite}
+@keyframes cdz{to{transform:rotate(360deg)}}
+.cocoMini,.cocoAv{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
