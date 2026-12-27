@@ -624,7 +624,7 @@ window.__confetti=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches
  if(tx){const hm=document.createElement('div');hm.innerHTML='<p class="hmK">Os quedan libres</p><div class="hmN num" id="hmN"></div><p class="hmS" id="hmS"></p>';tx.before(...hm.children);
   const mc=document.createElement('div');mc.className='moodChip';mc.id='moodChip';hc.querySelector('.heroGrid').appendChild(mc)}
  const h1=document.querySelector('.brand h1');
- const greet=()=>{const h=new Date().getHours();const g=h>=6&&h<13?'Buenos días':h<21&&h>=13?'Buenas tardes':'Buenas noches';if(h1)h1.innerHTML=g+'<small class="gr">Monkey House</small>'};
+ const greet=()=>{const h=new Date().getHours();const g=h>=6&&h<13?'Buenos días':h<21&&h>=13?'Buenas tardes':'Buenas noches';if(h1)h1.innerHTML=g+'<small class="gr">Monkey House<button type="button" class="gHelp" aria-label="Ver los gestos">?</button></small>'};
  const upd=()=>{greet();const m=window.__mh,hb=window.__hub;if(!m||!hb)return;const s=m.month(m.key);const now=m.NOW(),k=m.key;const ml=new Date(k+'-15').toLocaleDateString('es-ES',{month:'long'});
   const n=document.getElementById('hmN');if(n){const v=m.eur0(s.avail);if(n.textContent!==v)n.textContent=v;n.classList.toggle('neg',s.avail<0)}
   const d=new Date(),left=new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate()+1;
@@ -999,11 +999,13 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
  const wake=()=>{setZ(false);lastAct=performance.now();svgs().forEach(x=>{x.classList.add('yawn');setTimeout(()=>x.classList.remove('yawn'),2000)});gesture(eng,'yawn');gesture(hG,'yawn');go();hgo()};
  window.__cocoWake=()=>{if(zz){wake();return true}return false};window.__cocoSleep=()=>setZ(true);
  setInterval(()=>{if(zz&&state!=='idle'&&state!=='off'&&state!=='perch')setZ(false)},300);
+ window.__cocoScrub=x=>{if(state==='idle'||state==='walk'){if(zz)setZ(false);walkTo(Math.round(Math.min(innerWidth-W-6,Math.max(6,x-W/2))))}};window.__cocoScrubEnd=()=>sync();
  window.__cocoMini={dbg:()=>({perch,seen,X,Y,busy:!!busy,ap:apIs(),sh:sheetOpen(),hid:mini.className,zz,tabX:tabX()}),eng,ch,hch,hG,setZ,wake,walkTo,jump,goDown,goUp,dropIn,pose,place,state:()=>state,X:()=>X};
  const prev=window.__renderSum;window.__renderSum=()=>{prev&&prev();paint()};paint();setTimeout(sync,300);}
 // selector de tema
-{const c=document.createElement('section');c.className='card thmCard';c.innerHTML='<h2>Aspecto</h2><p class="hint" style="margin:4px 0 0">Oscuro, claro estilo Apple o lo que tenga puesto el iPhone.</p><div class="thm" role="group" aria-label="Aspecto"><button type="button" data-th="oscuro">Oscuro</button><button type="button" data-th="claro">Claro</button><button type="button" data-th="auto">Auto</button></div><div class="bgT"><b>Fondo</b><div class="bgs"><button type="button" data-bg="aurora"><i></i>Aurora</button><button type="button" data-bg="atardecer"><i></i>Atardecer</button><button type="button" data-bg="noche"><i></i>Noche</button></div></div><label class="glT"><span><b>Animaciones con rebote</b><small>Botones, tarjetas y ventanas con un rebote suave (prueba)</small></span><input type="checkbox" id="dzC"><i></i></label><label class="glT"><span><b>Cristal líquido</b><small>Tarjetas y barra de cristal, estilo iOS 26</small></span><input type="checkbox" id="glC"><i></i></label>';
+{const c=document.createElement('section');c.className='card thmCard';c.innerHTML='<h2>Aspecto</h2><p class="hint" style="margin:4px 0 0">Oscuro, claro estilo Apple o lo que tenga puesto el iPhone.</p><div class="thm" role="group" aria-label="Aspecto"><button type="button" data-th="oscuro">Oscuro</button><button type="button" data-th="claro">Claro</button><button type="button" data-th="auto">Auto</button></div><div class="bgT"><b>Fondo</b><div class="bgs"><button type="button" data-bg="aurora"><i></i>Aurora</button><button type="button" data-bg="atardecer"><i></i>Atardecer</button><button type="button" data-bg="noche"><i></i>Noche</button></div></div><label class="glT"><span><b>Animaciones con rebote</b><small>Botones, tarjetas y ventanas con un rebote suave (prueba)</small></span><input type="checkbox" id="dzC"><i></i></label><label class="glT"><span><b>Barra de abajo</b><small>Quítala para cambiar de sección deslizando a los lados o por los puntos de abajo (prueba)</small></span><input type="checkbox" id="nbC"><i></i></label><label class="glT"><span><b>Cristal líquido</b><small>Tarjetas y barra de cristal, estilo iOS 26</small></span><input type="checkbox" id="glC"><i></i></label>';
  V.casa.insertBefore(c,V.casa.querySelector('#settings'));
+ {const nc=c.querySelector('#nbC');nc.checked=!document.documentElement.classList.contains('nobar');nc.onchange=()=>{localStorage.setItem('mhNoBar',nc.checked?'0':'1');document.documentElement.classList.toggle('nobar',!nc.checked);setTimeout(()=>{dispatchEvent(new Event('resize'))},60)}}
  {const dc=c.querySelector('#dzC');dc.checked=document.documentElement.classList.contains('dz');dc.onchange=()=>{localStorage.setItem('mhDz',dc.checked?'1':'0');document.documentElement.classList.toggle('dz',dc.checked)}}
  {const gc=c.querySelector('#glC');gc.checked=document.documentElement.classList.contains('lg');gc.onchange=()=>{localStorage.setItem('mhGlass',gc.checked?'1':'0');const h=document.documentElement;h.classList.add('thx');window.__applyTheme();setTimeout(()=>h.classList.remove('thx'),450)}}
  {const mb=()=>{const b=localStorage.getItem('mhBg')||'aurora';c.querySelectorAll('[data-bg]').forEach(x=>x.classList.toggle('on',x.dataset.bg===b))};mb();c.querySelector('.bgs').addEventListener('click',e=>{const x=e.target.closest('[data-bg]');if(!x)return;localStorage.setItem('mhBg',x.dataset.bg);window.__applyTheme();mb()})}
@@ -1042,14 +1044,55 @@ let watchOn=true;new MutationObserver(ms=>{if(!watchOn)return;const els=new Set(
  els.forEach(el=>{if(el.textContent===el.__w)return;if(el.__final&&el.textContent===el.__final)return;el.__final=null;const t=valOf(el.textContent);if(!t)return;const k=keyOf(el);const prev=last.has(k)?last.get(k):0;last.set(k,(t.neg?-1:1)*t.v);if(curV==='inicio')anim(el,prev)})}).observe(document.querySelector('.view[data-v=inicio]'),{childList:true,subtree:true,characterData:true});
 let curV='';
 const ORD=['inicio','movs','plan','casa'];const show=(k,anim=true)=>{const dir=curV?(ORD.indexOf(k)>ORD.indexOf(curV)?'in-r':'in-l'):'in-u';if(k===curV){if(k==='plan'&&window.__planClose){window.__planClose();window.__planReplay()}return}curV=k;Object.values(V).forEach(v=>{v.classList.toggle('on',v===V[k]);v.classList.remove('in-r','in-l','in-u')});if(anim){void V[k].offsetWidth;V[k].classList.add(dir)}tb.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===k));moveInd(tb.querySelector('[data-t="'+k+'"]'));scrollTo({top:0,behavior:'instant'});if(k==='plan'&&window.__planClose){window.__planClose();window.__planReplay()}if(anim){countUp(V[k],true);if(k==='inicio')replayPie()}try{sessionStorage.setItem('mhTab',k)}catch(e){}};
-tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('plus')){$('fab').click();return}show(b.dataset.t)});
+tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(Date.now()-(tb.__noClick||0)<450)return;if(b.classList.contains('plus')){$('fab').click();return}show(b.dataset.t)});
 addEventListener('resize',()=>moveInd(tb.querySelector('.on')||tb.querySelector('[data-t]')));
 const goSet=$('goSet');if(goSet)goSet.addEventListener('click',e=>{e.stopImmediatePropagation();show('casa')},true);
-// swipe entre pestañas
-{const order=['inicio','movs','plan','casa'];let sx=0,sy=0,st=0,ok=false;
- const vs=document.querySelector('.views');
- vs.addEventListener('touchstart',e=>{if(document.body.classList.contains('apOpen')||document.querySelector('.msheet.on'))return;const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();ok=!e.target.closest('input,select,textarea,.cstack')},{passive:true});
- vs.addEventListener('touchend',e=>{if(!ok)return;ok=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6||Date.now()-st>600)return;const i=order.indexOf(curV);const j=i+(dx<0?1:-1);if(j>=0&&j<order.length)show(order[j])},{passive:true});}
+// gestos: la página sigue al dedo a los lados; deslizar por la barra salta a cualquier sección
+{const order=['inicio','movs','plan','casa'];const vs=document.querySelector('.views');let g=null;
+ const blocked=()=>document.body.classList.contains('apOpen')||!!document.querySelector('.msheet.on');
+ const hScroll=el=>{for(let n=el;n&&n!==vs;n=n.parentElement){if(n.scrollWidth>n.clientWidth+2){const o=getComputedStyle(n).overflowX;if(o==='auto'||o==='scroll')return true}}return false};
+ const GAP=18,EZ='transform .3s cubic-bezier(.22,.8,.24,1)';
+ const clearNb=()=>{if(g&&g.nb){const n=g.nb;n.classList.remove('peek');n.style.cssText='';g.nb=null}};
+ const setDrag=(d,k)=>{const cur=V[curV],w=innerWidth;cur.style.transition='none';cur.style.transform=`translateX(${d}px)`;
+  if(k&&(!g.nb||g.nb!==V[k])){clearNb();const n=V[k],r=vs.getBoundingClientRect();n.classList.add('peek');n.style.top=(r.top+scrollY)+'px';n.style.left=r.left+'px';n.style.width=r.width+'px';g.nb=n;g.top=r.top+scrollY}
+  if(!k)clearNb();if(g.nb){g.nb.style.transition='none';g.nb.style.top=g.top+'px';g.nb.style.transform=`translateX(${d+(d<0?w+GAP:-w-GAP)}px)`}};
+ vs.addEventListener('touchstart',e=>{g=null;if(blocked()||e.touches.length>1)return;const t=e.touches[0];if(t.clientX<24||t.clientX>innerWidth-24)return;
+  if(e.target.closest('input,select,textarea,.cstack,.cocoAv,.cocoMini,[data-noswipe]')||hScroll(e.target))return;
+  g={x:t.clientX,y:t.clientY,ax:0,dx:0,j:-1,i:order.indexOf(curV),lt:performance.now(),lx:t.clientX,v:0,nb:null}},{passive:true});
+ vs.addEventListener('touchmove',e=>{if(!g)return;const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;
+  if(!g.ax){if(Math.hypot(dx,dy)<10)return;if(Math.abs(dx)>Math.abs(dy)*1.3)g.ax=1;else{g=null;return}}
+  if(e.cancelable)e.preventDefault();const now=performance.now();g.v=g.v*.5+.5*(t.clientX-g.lx)/Math.max(1,now-g.lt);g.lx=t.clientX;g.lt=now;
+  const j=g.i+(dx<0?1:-1),has=j>=0&&j<order.length;const d=has?dx:dx*.25;g.dx=d;g.j=has?j:-1;setDrag(d,has?order[j]:null)},{passive:false});
+ const finish=cancel=>{const q=g;if(!q||!q.ax){g=null;return}const cur=V[curV],nb=q.nb,w=innerWidth,k=q.j>=0?order[q.j]:null;
+  const go=!cancel&&k&&(Math.abs(q.dx)>w*.28||(Math.abs(q.v)>.4&&Math.sign(q.v)===Math.sign(q.dx)&&Math.abs(q.dx)>30));
+  cur.style.transition=EZ;if(nb)nb.style.transition=EZ;
+  if(go){cur.style.transform=`translateX(${q.dx<0?-w-GAP:w+GAP}px)`;nb.style.transform='translateX(0)';
+   setTimeout(()=>{nb.classList.remove('peek');nb.style.cssText='';cur.style.cssText='';show(k,false);g=null},300)}
+  else{cur.style.transform='translateX(0)';if(nb)nb.style.transform=`translateX(${q.dx<0?w+GAP:-w-GAP}px)`;setTimeout(()=>{cur.style.cssText='';if(nb){nb.classList.remove('peek');nb.style.cssText=''}g=null},300)}
+  q.ax=2};
+ vs.addEventListener('touchend',()=>finish(false));vs.addEventListener('touchcancel',()=>finish(true));
+ // la barra: mantén y desliza el dedo por ella (Coco te sigue) y al soltar se abre esa sección
+ let sb=null;const btns=()=>[...tb.querySelectorAll('[data-t]')];
+ tb.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-t]');if(!b||blocked())return;sb={x:e.clientX,id:e.pointerId,on:0,k:b.dataset.t}});
+ tb.addEventListener('pointermove',e=>{if(!sb||e.pointerId!==sb.id)return;if(!sb.on){if(Math.abs(e.clientX-sb.x)<12)return;sb.on=1;tb.classList.add('scrub');try{tb.setPointerCapture(sb.id)}catch(_){}}
+  let best=null,bd=1e9;btns().forEach(x=>{const r=x.getBoundingClientRect(),d=Math.abs(e.clientX-(r.left+r.width/2));if(d<bd){bd=d;best=x}});
+  if(best&&(best.dataset.t!==sb.k||!sb.hv)){sb.k=best.dataset.t;sb.hv=1;moveInd(best);btns().forEach(x=>x.classList.toggle('hov',x===best));try{navigator.vibrate&&navigator.vibrate(6)}catch(_){}}
+  window.__cocoScrub&&window.__cocoScrub(e.clientX)});
+ const sEnd=e=>{if(!sb||e.pointerId!==sb.id)return;const k=sb.k,on=sb.on;sb=null;tb.classList.remove('scrub');btns().forEach(x=>x.classList.remove('hov'));
+  if(on){tb.__noClick=Date.now();if(k!==curV)show(k);else{moveInd(tb.querySelector('[data-t].on'));window.__cocoScrubEnd&&window.__cocoScrubEnd()}}};
+ tb.addEventListener('pointerup',sEnd);tb.addEventListener('pointercancel',sEnd);}
+// chuleta de gestos: botón pequeño "?" junto al saludo
+{const hb=document.querySelector('.brand');if(hb){
+ const C=k=>window.__cocoSvg?window.__cocoSvg(k):'🐒';
+ const R=[['sw','Desliza a los lados','Cambias de sección: Inicio, Movimientos, Plan y Casa, en ese orden. Si sueltas a medias, vuelve.'],
+  ['bar','Mantén y desliza por la barra','Coco te sigue y, al soltar, se abre esa sección. Para saltar de Inicio a Casa de una vez.'],
+  ['plus','Botón +','Apuntar un gasto o un ingreso. Siempre a la vista.'],
+  ['tap','Toca a Coco','Te habla y puedes preguntarle o escribirle un gasto, tipo “12 € de café, pagó la conjunta”.'],
+  ['tap3','Tres toques seguidos','Cosquillas 🙈. Con seis, se marea.'],
+  ['drag','Mantén y arrastra a Coco','Lo coges en brazos; al soltarlo cae a la barra.'],
+  ['zz','Si está dormido','Tócale para despertarlo.']];
+ document.addEventListener('click',e=>{if(!e.target.closest('.gHelp'))return;e.stopPropagation();const w=document.createElement('div');w.className='gList';w.innerHTML=R.map(([k,t,d])=>`<div class="gRow"><div class="gAn g-${k}">${k==='sw'?'<i class="pg a"></i><i class="pg b"></i><b class="fd"></b>':k==='bar'?'<i class="br"></i><b class="fd"></b>':k==='plus'?'<i class="pl">+</i><b class="fd"></b>':`<span class="gc">${C(k==='zz'?'tranqui':'tranqui')}</span><b class="fd"></b>`}</div><div><b>${t}</b><small>${d}</small></div></div>`).join('')+'<p class="hint" style="margin:14px 2px 0">Puedes quitar la barra de abajo en Casa › Aspecto y moverte solo con gestos.</p>';
+  const z=w.querySelector('.g-zz svg');if(z)z.classList.add('zz');window.__sh[0]('Gestos',w)})}}
 let first='inicio';try{first=sessionStorage.getItem('mhTab')||'inicio'}catch(e){}
 show(first);drawPie();
 document.querySelectorAll('.sv,.pp>div').forEach(e=>e.classList.add('press'));
