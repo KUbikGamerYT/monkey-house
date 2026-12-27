@@ -1074,8 +1074,8 @@ const goSet=$('goSet');if(goSet)goSet.addEventListener('click',e=>{e.stopImmedia
  // la barra como el Dock del Mac: al mantener el dedo los iconos cercanos crecen, cada uno da un toque de vibración y al soltar vas donde está el dedo
  let sb=null;const btns=()=>[...tb.querySelectorAll('[data-t]')];
  const hap=(()=>{const l=document.createElement('label');l.style.cssText='position:fixed;left:-99px;top:-99px;opacity:0;pointer-events:none';l.innerHTML='<input type="checkbox" switch>';document.body.appendChild(l);return()=>{try{if(navigator.vibrate)navigator.vibrate(8);else l.click()}catch(_){}}})();
- const mag=x=>{btns().forEach(b=>{const r=b.getBoundingClientRect(),c=r.left+r.width/2-(parseFloat(b.dataset.dx)||0),d=Math.abs(x-c),k=Math.max(0,1-d/95),e=k*k*(3-2*k);b.style.transform=`translateY(${(-20*e).toFixed(1)}px) scale(${(1+.55*e).toFixed(3)})`})};
- const unmag=()=>btns().forEach(b=>{b.style.transform=''});
+ const mag=x=>{btns().forEach(b=>{const r=b.getBoundingClientRect(),c=r.left+r.width/2-(parseFloat(b.dataset.dx)||0),d=Math.abs(x-c),k=Math.max(0,1-d/95),e=k*k*(3-2*k);b.style.transform=`translateY(${(-16*e).toFixed(1)}px) scale(${(1+.5*e).toFixed(3)})`;b.style.setProperty('--lift',(16*e/(1+.5*e)).toFixed(1)+'px');b.style.zIndex=e>.05?String(2+Math.round(e*10)):''})};
+ const unmag=()=>btns().forEach(b=>{b.style.transform='';b.style.zIndex='';b.style.removeProperty('--lift')});
  tb.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-t]');if(!b||blocked())return;sb={x:e.clientX,id:e.pointerId,on:0,k:b.dataset.t,t:setTimeout(()=>{if(sb&&!sb.on){sb.on=1;tb.classList.add('scrub');mag(sb.x);hov(sb.x,true)}},180)}});
  const hov=(x,force)=>{let best=null,bd=1e9;btns().forEach(b=>{const r=b.getBoundingClientRect(),d=Math.abs(x-(r.left+r.width/2));if(d<bd){bd=d;best=b}});
   if(best&&(best.dataset.t!==sb.k||force||!sb.hv)){if(sb.hv||force)hap();sb.k=best.dataset.t;sb.hv=1;btns().forEach(b=>b.classList.toggle('hov',b===best))}};

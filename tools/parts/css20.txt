@@ -6,7 +6,8 @@ html:not(.nobar) .tabbar button[data-t]::before{display:none}
 html:not(.nobar) .tabbar .plus{box-shadow:0 0 0 5px #17151f,0 10px 22px -6px rgba(255,190,60,.6)!important}
 html.lt:not(.nobar) .tabbar{background:#fff!important;border-color:rgba(0,0,0,.06)!important;box-shadow:0 14px 30px -12px rgba(30,30,80,.25)!important}
 html.lt:not(.nobar) .tabbar button[data-t].on{background:linear-gradient(145deg,#3d9bff,#0a6cff);color:#fff}html.lt:not(.nobar) .tabbar .plus{box-shadow:0 0 0 5px #fff,0 10px 22px -6px rgba(0,113,227,.45)!important}
-/* al mantener el dedo, la barra también crece (hacia arriba y un poco a lo ancho) */
-.tabbar{transition:padding .22s cubic-bezier(.3,.7,.3,1),grid-template-columns .22s cubic-bezier(.3,.7,.3,1),border-radius .22s,transform .3s,opacity .3s}
-html:not(.nobar) .tabbar.scrub{padding-top:30px!important;padding-bottom:12px!important;grid-template-columns:repeat(5,68px)!important;border-radius:34px!important}
-html:not(.nobar) .tabbar.scrub .plus{margin-top:-4px!important}
+/* al mantener el dedo, solo crece el trozo de barra bajo cada icono (un bulto que sube con él) */
+html:not(.nobar) .tabbar.scrub button[data-t]{background-color:#17151f;box-shadow:0 0 0 6px #17151f,0 var(--lift,0px) 0 6px #17151f;border-radius:18px;transition:transform .08s linear,color .15s}
+html.lt:not(.nobar) .tabbar.scrub button[data-t]{background-color:#fff;box-shadow:0 0 0 6px #fff,0 var(--lift,0px) 0 6px #fff}
+html:not(.nobar) .tabbar.scrub button[data-t]::after{bottom:calc(100% + 12px)}
+html:not(.nobar) .tabbar.scrub .plus{z-index:20}
