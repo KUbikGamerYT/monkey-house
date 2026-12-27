@@ -951,6 +951,7 @@ html.lt.lg .heroCard .say.cocoSay{background:rgba(255,255,255,.7)}
 /* motor de animación: el JS mueve las piezas del Coco pequeño */
 .coco.eng .rig,.coco.eng .legL,.coco.eng .legR,.coco.eng .armL,.coco.eng .armR,.coco.eng .head,.coco.eng .tail{animation:none!important;transition:none!important}
 .cocoMini .cmFace{transition:none!important}
+.cocoMini.top{z-index:47}
 /* tema claro (apple) */
 html.lt{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--ink:#1d1d1f;--mut:#6e6e73;--line:rgba(0,0,0,.08);--soft:rgba(0,0,0,.05);
 --money:#0071e3;--mint:#0071e3;--free:#1a9e6a;--sav:#6a5cff;--var:#e5603f;--fix:#a1a1a6;--cush:#d2d2d7;--res:#d2d2d7;--red:#e0352b;
@@ -1946,6 +1947,7 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
     T.aL=p<.5?100:55;T.aR=-T.aL;T.lL=p<.65?-20:-3;T.lR=-T.lL;T.tilt=(p-.4)*12;T.head=p<.5?-5:4;T.tail=p<.5?-18:16;
     if(p>=1){place(j.x1,j.y1,j.s1);e.mode='land';e.lt=now;const soft=j.tgt?.55:1;kick('sy',-.0075*soft);kick('sx',.005*soft);kick('by',.35*soft);kick('head',-.12*soft);kick('aL',-.25);kick('aR',.25)}}}
   else if(e.mode==='land'){if(now-e.lt>(e.j.tgt?300:210)){e.mode='idle';endMove();const d=e.j.done;e.j=null;d&&d()}}
+  if(state==='perch'){const g=perchT();place(g.x,g.y)}
   // muelles
   let rem=dt;while(rem>0){const h=Math.min(8,rem);rem-=h;for(const n in ch){const c=ch[n],tg=T[n];c.v+=(c.k*(tg-c.x)-c.c*c.v)*h;c.x+=c.v*h}}
   const P=parts();if(P&&P.rig){const f=n=>ch[n].x.toFixed(2);
@@ -1974,7 +1976,18 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
  const goUp=()=>{stopAll();av.style.visibility='hidden';const h=heroBox();jump(X??tabX(),baseY(),1,h.x,h.y,h.s,()=>{av.style.visibility='';show(false);state='off';sync()},60,heroBox)};
  // aparecer descolgándose desde arriba
  const dropIn=()=>{stopAll();paint();const x=tabX();show(true);jump(x,-H-40,1,x,baseY(),1,null,0)};
- const sync=()=>{if(sheetOpen()){mini.classList.add('hid');return}mini.classList.remove('hid');if(av&&onInicio()&&state!=='off')av.style.visibility='hidden';
+ // la hoja de Apuntar: Coco sale volando y se sube encima; al cerrarla vuelve a la barra o a su sitio
+ const apEl=document.getElementById('apCard'),apIs=()=>document.body.classList.contains('apOpen');let perch=0;
+ const perchT=()=>{const r=apEl.getBoundingClientRect();return{x:42,y:Math.max(8,r.top)-H+9,s:1}};
+ const heroInView=()=>{if(!onInicio()||!av||!avSvg())return false;const r=avSvg().getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight&&r.height>0};
+ const perchUp=()=>{perch=1;stopAll();mini.classList.add('top');let x0,y0,s0;
+  if(state==='off'){if(heroInView()){const h=heroBox();x0=h.x;y0=h.y;s0=h.s;av.style.visibility='hidden'}else{x0=tabX();y0=baseY();s0=1}show(true)}else{x0=X;y0=Y;s0=1}
+  const g=perchT();jump(x0,y0,s0,g.x,g.y,1,()=>{state='perch'},95,perchT)};
+ const perchDown=()=>{perch=0;stopAll();const fin=()=>{mini.classList.remove('top')};
+  if(heroInView()){jump(X,Y,1,0,0,1,()=>{av.style.visibility='';show(false);fin();state='off';sync()},60,heroBox)}
+  else{const tx=tabX();jump(X,Y,1,tx,baseY(),1,()=>{fin();state='idle';sync()},50,()=>({x:tabX(),y:baseY(),s:1}))}};
+ const sync=()=>{if(apIs()){mini.classList.remove('hid');if(!perch)perchUp();return}if(perch){mini.classList.remove('hid');perchDown();return}
+  if(sheetOpen()){mini.classList.add('hid');return}mini.classList.remove('hid');if(av&&onInicio()&&state!=='off')av.style.visibility='hidden';
   const want=!onInicio()||!seen;
   if(want&&state==='off'){if(onInicio()&&av&&avSvg())goDown();else dropIn();return}
   if(!want&&state!=='off'){if(onInicio()&&av)goUp();else{stopAll();show(false);state='off'}return}
@@ -1990,14 +2003,14 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
  let ly=scrollY,vel=0,lean=0,raf=0;const tick=()=>{lean+=(Math.max(-10,Math.min(10,vel*.45))-lean)*.16;vel*=.85;mini.style.setProperty('--lean',lean.toFixed(2)+'deg');if(Math.abs(vel)>.2||Math.abs(lean)>.15)raf=requestAnimationFrame(tick);else{raf=0;mini.style.setProperty('--lean','0deg')}};
  addEventListener('scroll',()=>{const y=scrollY;vel=vel*.6+(y-ly)*.4;ly=y;if(!raf&&!RM.matches&&state==='idle')raf=requestAnimationFrame(tick)},{passive:true});
  // gestos de vez en cuando
- setInterval(()=>{if(state!=='idle'||document.hidden||RM.matches)return;eng.g=['look','wave2','scratch','look'][Math.floor(Math.random()*4)];eng.gt=performance.now()},9000);
+ setInterval(()=>{if((state!=='idle'&&state!=='perch')||document.hidden||RM.matches)return;eng.g=['look','wave2','scratch','look'][Math.floor(Math.random()*4)];eng.gt=performance.now()},9000);
  mini.addEventListener('click',()=>{if(state!=='idle')return;stopAll();jump(X,baseY(),1,X,baseY(),1,()=>window.__cocoChat&&window.__cocoChat(),34)});
- window.__cocoCheer=()=>{if(state==='idle'&&mini.classList.contains('on')){eng.g='clap';eng.gt=performance.now();jump(X,baseY(),1,X,baseY(),1,null,26);return}const tgt=avSvg();if(!tgt)return;tgt.classList.add('clap');setTimeout(()=>tgt.classList.remove('clap'),1300);if(state==='idle')jump(X,baseY(),1,X,baseY(),1,null,26)};
+ window.__cocoCheer=()=>{if(state==='perch'){eng.g='clap';eng.gt=performance.now();return}if(state==='idle'&&mini.classList.contains('on')){eng.g='clap';eng.gt=performance.now();jump(X,baseY(),1,X,baseY(),1,null,26);return}const tgt=avSvg();if(!tgt)return;tgt.classList.add('clap');setTimeout(()=>tgt.classList.remove('clap'),1300);if(state==='idle')jump(X,baseY(),1,X,baseY(),1,null,26)};
  setTimeout(()=>{const h=avSvg();if(h&&!RM.matches){h.classList.add('wave2');setTimeout(()=>h.classList.remove('wave2'),1900)}},900);
  window.__cocoMini={eng,ch,walkTo,jump,goDown,goUp,dropIn,pose,place,state:()=>state,X:()=>X};
  const prev=window.__renderSum;window.__renderSum=()=>{prev&&prev();paint()};paint();setTimeout(sync,300);}
 // selector de tema
-{const c=document.createElement('section');c.className='card thmCard';c.innerHTML='<h2>Aspecto <small style=\"font-weight:500;font-size:12px;opacity:.55;margin-left:6px\">versión 27/12 14:27</small></h2><p class="hint" style="margin:4px 0 0">Oscuro, claro estilo Apple o lo que tenga puesto el iPhone.</p><div class="thm" role="group" aria-label="Aspecto"><button type="button" data-th="oscuro">Oscuro</button><button type="button" data-th="claro">Claro</button><button type="button" data-th="auto">Auto</button></div><div class="bgT"><b>Fondo</b><div class="bgs"><button type="button" data-bg="aurora"><i></i>Aurora</button><button type="button" data-bg="atardecer"><i></i>Atardecer</button><button type="button" data-bg="noche"><i></i>Noche</button></div></div><label class="glT"><span><b>Cristal líquido</b><small>Tarjetas y barra de cristal, estilo iOS 26</small></span><input type="checkbox" id="glC"><i></i></label>';
+{const c=document.createElement('section');c.className='card thmCard';c.innerHTML='<h2>Aspecto <small style=\"font-weight:500;font-size:12px;opacity:.55;margin-left:6px\">versión 27/12 14:35</small></h2><p class="hint" style="margin:4px 0 0">Oscuro, claro estilo Apple o lo que tenga puesto el iPhone.</p><div class="thm" role="group" aria-label="Aspecto"><button type="button" data-th="oscuro">Oscuro</button><button type="button" data-th="claro">Claro</button><button type="button" data-th="auto">Auto</button></div><div class="bgT"><b>Fondo</b><div class="bgs"><button type="button" data-bg="aurora"><i></i>Aurora</button><button type="button" data-bg="atardecer"><i></i>Atardecer</button><button type="button" data-bg="noche"><i></i>Noche</button></div></div><label class="glT"><span><b>Cristal líquido</b><small>Tarjetas y barra de cristal, estilo iOS 26</small></span><input type="checkbox" id="glC"><i></i></label>';
  V.casa.insertBefore(c,V.casa.querySelector('#settings'));
  {const gc=c.querySelector('#glC');gc.checked=document.documentElement.classList.contains('lg');gc.onchange=()=>{localStorage.setItem('mhGlass',gc.checked?'1':'0');const h=document.documentElement;h.classList.add('thx');window.__applyTheme();setTimeout(()=>h.classList.remove('thx'),450)}}
  {const mb=()=>{const b=localStorage.getItem('mhBg')||'aurora';c.querySelectorAll('[data-bg]').forEach(x=>x.classList.toggle('on',x.dataset.bg===b))};mb();c.querySelector('.bgs').addEventListener('click',e=>{const x=e.target.closest('[data-bg]');if(!x)return;localStorage.setItem('mhBg',x.dataset.bg);window.__applyTheme();mb()})}
