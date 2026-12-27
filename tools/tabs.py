@@ -712,16 +712,31 @@ ${brows}${eyes}<ellipse cx="60" cy="71" rx="5.5" ry="3.8" fill="${P}" ${st} stro
  window.__cocoChat=openChat;}
 // Coco nos acompaña
 {const mini=document.createElement('button');mini.type='button';mini.className='cocoMini';mini.setAttribute('aria-label','Hablar con Coco');document.body.appendChild(mini);
- let lk='',seen=true;const mood=()=>{const m=document.getElementById('monkey');return (m&&m.className.match(/m-(\w+)/)||[])[1]||'dudoso'};
+ const RM=matchMedia('(prefers-reduced-motion: reduce)');
+ let lk='',seen=true,shown=false,busy=null;const mood=()=>{const m=document.getElementById('monkey');return (m&&m.className.match(/m-(\w+)/)||[])[1]||'dudoso'};
  const paint=()=>{const k=mood();if(k!==lk){mini.innerHTML='<span class="cmIn">'+window.__cocoSvg(k)+'</span>';lk=k}};
- const vis=()=>{const v=document.querySelector('.view.on');const onI=v&&v.dataset.v==='inicio';const sheet=document.body.classList.contains('apOpen')||document.querySelector('.msheet.on');mini.classList.toggle('show',!sheet&&(!onI||!seen))};
- const av=document.querySelector('.cocoAv');if(av)new IntersectionObserver(es=>{seen=es[0].isIntersecting;vis()},{threshold:.15}).observe(av);
- // inclinarse con el scroll
- let ly=scrollY,vel=0,raf=0,idle;const tick=()=>{raf=0;mini.style.setProperty('--lean',Math.max(-14,Math.min(14,vel*.6)).toFixed(1)+'deg');vel*=.8;if(Math.abs(vel)>.3)raf=requestAnimationFrame(tick);else mini.style.setProperty('--lean','0deg')};
- addEventListener('scroll',()=>{const y=scrollY;vel=vel*.5+(y-ly)*.5;ly=y;mini.classList.add('scr');clearTimeout(idle);idle=setTimeout(()=>mini.classList.remove('scr'),220);if(!raf&&!matchMedia('(prefers-reduced-motion: reduce)').matches)raf=requestAnimationFrame(tick)},{passive:true});
+ const av=document.querySelector('.cocoAv'),avS=()=>av&&av.querySelector('svg');
+ const geo=()=>{const a=avS().getBoundingClientRect(),b=mini.getBoundingClientRect();const s=a.height/b.height;return{dx:(a.left+a.width/2)-(b.left+b.width/2),dy:a.bottom-b.bottom,s}};
+ const fly=(down)=>{if(busy)busy.cancel();const onI=(document.querySelector('.view.on')||{}).dataset?.v==='inicio';
+  if(!onI||!av||RM.matches){mini.classList.toggle('show',down);if(av)av.style.visibility='';return}
+  mini.classList.add('show','fly');const g=geo();const far=`translate(${g.dx}px,${g.dy}px) scale(${g.s})`,mid=`translate(${g.dx*.55}px,${g.dy*.45-36}px) scale(${(g.s+1)/2}) rotate(${down?-14:10}deg)`;
+  av.style.visibility='hidden';
+  const k=down?[{transform:far,offset:0},{transform:mid,offset:.45},{transform:'translateY(0) scale(1.08,.9)',offset:.82},{transform:'none',offset:1}]:[{transform:'none',offset:0},{transform:'translateY(-14px) scale(.95,1.08)',offset:.18},{transform:mid,offset:.55},{transform:far,offset:1}];
+  busy=mini.animate(k,{duration:down?620:560,easing:'cubic-bezier(.35,.7,.3,1)'});
+  busy.onfinish=()=>{busy=null;mini.classList.remove('fly');if(!down){mini.classList.remove('show');av.style.visibility='';av.classList.remove('jump');void av.offsetWidth;av.classList.add('jump');setTimeout(()=>av.classList.remove('jump'),650)}}};
+ const vis=()=>{const v=document.querySelector('.view.on');const onI=v&&v.dataset.v==='inicio';const sheet=document.body.classList.contains('apOpen')||document.querySelector('.msheet.on');
+  const want=!sheet&&(!onI||!seen);
+  if(sheet){mini.classList.toggle('hid',true);return}mini.classList.remove('hid');
+  if(want!==shown){shown=want;if(onI)fly(want);else{if(busy){busy.cancel();busy=null}mini.classList.toggle('show',want);if(av)av.style.visibility=''}}};
+ if(av)new IntersectionObserver(es=>{const r=es[0].intersectionRatio;seen=r>=.55;vis()},{threshold:[0,.3,.55,.8,1]}).observe(av);
+ // inclinarse con el scroll (suave, con inercia)
+ let ly=scrollY,vel=0,lean=0,raf=0,idle;const tick=()=>{lean+=(Math.max(-12,Math.min(12,vel*.5))-lean)*.18;vel*=.86;mini.style.setProperty('--lean',lean.toFixed(2)+'deg');if(Math.abs(vel)>.2||Math.abs(lean)>.15)raf=requestAnimationFrame(tick);else{raf=0;mini.style.setProperty('--lean','0deg')}};
+ addEventListener('scroll',()=>{const y=scrollY;vel=vel*.6+(y-ly)*.4;ly=y;mini.classList.add('scr');clearTimeout(idle);idle=setTimeout(()=>mini.classList.remove('scr'),260);if(!raf&&!RM.matches)raf=requestAnimationFrame(tick)},{passive:true});
  // saltar al cambiar de sección
  const ORD=['inicio','movs','plan','casa'];let lv=(document.querySelector('.view.on')||{}).dataset?.v;
- new MutationObserver(()=>{const v=(document.querySelector('.view.on')||{}).dataset?.v;if(v&&v!==lv){const dir=ORD.indexOf(v)>ORD.indexOf(lv)?1:-1;lv=v;mini.style.setProperty('--dir',dir);mini.classList.remove('hop');void mini.offsetWidth;mini.classList.add('hop');setTimeout(()=>mini.classList.remove('hop'),700)}vis()}).observe(document.querySelector('.views'),{subtree:true,attributes:true,attributeFilter:['class']});
+ new MutationObserver(()=>{const v=(document.querySelector('.view.on')||{}).dataset?.v;if(v&&v!==lv){const dir=ORD.indexOf(v)>ORD.indexOf(lv)?1:-1;const was=lv;lv=v;
+   if(was==='inicio'&&seen){shown=false}
+   vis();if(was!=='inicio'||!seen){mini.style.setProperty('--dir',dir);mini.classList.remove('hop');void mini.offsetWidth;mini.classList.add('hop');setTimeout(()=>mini.classList.remove('hop'),750)}}else vis()}).observe(document.querySelector('.views'),{subtree:true,attributes:true,attributeFilter:['class']});
  new MutationObserver(vis).observe(document.body,{attributes:true,attributeFilter:['class']});
  document.querySelectorAll('.msheet').forEach(s=>new MutationObserver(vis).observe(s,{attributes:true,attributeFilter:['class']}));
  mini.addEventListener('click',()=>{mini.classList.add('hop');setTimeout(()=>{mini.classList.remove('hop');window.__cocoChat&&window.__cocoChat()},450)});

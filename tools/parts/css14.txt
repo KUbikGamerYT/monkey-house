@@ -9,3 +9,11 @@
 @keyframes mhop{0%{transform:none}30%{transform:translate(calc(var(--dir,1)*-10px),-22px) rotate(calc(var(--dir,1)*-12deg)) scale(1.05)}60%{transform:translateY(2px) scale(1.06,.94)}100%{transform:none}}
 }
 .cocoMini{bottom:calc(84px + env(safe-area-inset-bottom,0px));right:22px}
+.cocoMini{transition:transform .55s cubic-bezier(.34,1.4,.5,1),opacity .3s}
+.cocoMini.fly{transition:none;opacity:1}
+.cocoMini.hid{opacity:0!important;pointer-events:none!important;transform:translateY(20px) scale(.6)!important}
+.cocoMini .cmIn{transition:transform .35s cubic-bezier(.3,.8,.3,1)}
+@media(prefers-reduced-motion:no-preference){
+@keyframes mhop{0%{transform:none}18%{transform:translateY(2px) scale(1.08,.9)}45%{transform:translate(calc(var(--dir,1)*-8px),-20px) rotate(calc(var(--dir,1)*-10deg)) scale(.96,1.06)}78%{transform:translateY(1px) scale(1.07,.93)}100%{transform:none}}
+.cocoMini.hop .cmIn{animation:mhop .72s cubic-bezier(.3,.7,.3,1)}
+}
