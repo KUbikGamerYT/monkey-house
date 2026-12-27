@@ -855,6 +855,17 @@ html.lt.lg .heroCard .say.cocoSay{background:rgba(255,255,255,.7)}
 .heroCard .say.cocoSay::before{display:none}
 .brand h1{font-size:16px!important}.brand::before{width:34px!important;height:34px!important}
 .top{gap:10px}.month{flex:none}.month b{font-size:13px!important}
+/* Coco mini que acompaña */
+.cocoMini{all:unset;cursor:pointer;position:fixed;right:14px;bottom:calc(98px + env(safe-area-inset-bottom,0px));z-index:41;width:58px;height:76px;transform:translateY(30px) scale(.4);opacity:0;pointer-events:none;transition:transform .5s var(--ease),opacity .3s;transform-origin:50% 100%;-webkit-tap-highlight-color:transparent}
+.cocoMini.show{transform:none;opacity:1;pointer-events:auto}
+.cocoMini .cmIn{display:block;width:100%;height:100%;transform:rotate(var(--lean,0deg));transform-origin:50% 100%;transition:transform .25s ease-out;filter:drop-shadow(0 8px 12px rgba(0,0,0,.45))}
+.cocoMini svg{width:58px;height:76px}
+.cocoMini.scr .coco .eyes{transform:scaleY(.6)}
+@media(prefers-reduced-motion:no-preference){
+.cocoMini.hop .cmIn{animation:mhop .65s var(--ease)}
+@keyframes mhop{0%{transform:none}30%{transform:translate(calc(var(--dir,1)*-10px),-22px) rotate(calc(var(--dir,1)*-12deg)) scale(1.05)}60%{transform:translateY(2px) scale(1.06,.94)}100%{transform:none}}
+}
+.cocoMini{bottom:calc(84px + env(safe-area-inset-bottom,0px));right:22px}
 /* tema claro (apple) */
 html.lt{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--ink:#1d1d1f;--mut:#6e6e73;--line:rgba(0,0,0,.08);--soft:rgba(0,0,0,.05);
 --money:#0071e3;--mint:#0071e3;--free:#1a9e6a;--sav:#6a5cff;--var:#e5603f;--fix:#a1a1a6;--cush:#d2d2d7;--res:#d2d2d7;--red:#e0352b;
@@ -1792,6 +1803,22 @@ ${brows}${eyes}<ellipse cx="60" cy="71" rx="5.5" ry="3.8" fill="${P}" ${st} stro
  setInterval(()=>{if(document.hidden||!V.inicio.classList.contains('on'))return;av.classList.add('wave');setTimeout(()=>av.classList.remove('wave'),1600)},14000);
  const prev=window.__renderSum;window.__renderSum=()=>{prev&&prev();refresh()};refresh();
  window.__cocoChat=openChat;}
+// Coco nos acompaña
+{const mini=document.createElement('button');mini.type='button';mini.className='cocoMini';mini.setAttribute('aria-label','Hablar con Coco');document.body.appendChild(mini);
+ let lk='',seen=true;const mood=()=>{const m=document.getElementById('monkey');return (m&&m.className.match(/m-(\w+)/)||[])[1]||'dudoso'};
+ const paint=()=>{const k=mood();if(k!==lk){mini.innerHTML='<span class="cmIn">'+window.__cocoSvg(k)+'</span>';lk=k}};
+ const vis=()=>{const v=document.querySelector('.view.on');const onI=v&&v.dataset.v==='inicio';const sheet=document.body.classList.contains('apOpen')||document.querySelector('.msheet.on');mini.classList.toggle('show',!sheet&&(!onI||!seen))};
+ const av=document.querySelector('.cocoAv');if(av)new IntersectionObserver(es=>{seen=es[0].isIntersecting;vis()},{threshold:.15}).observe(av);
+ // inclinarse con el scroll
+ let ly=scrollY,vel=0,raf=0,idle;const tick=()=>{raf=0;mini.style.setProperty('--lean',Math.max(-14,Math.min(14,vel*.6)).toFixed(1)+'deg');vel*=.8;if(Math.abs(vel)>.3)raf=requestAnimationFrame(tick);else mini.style.setProperty('--lean','0deg')};
+ addEventListener('scroll',()=>{const y=scrollY;vel=vel*.5+(y-ly)*.5;ly=y;mini.classList.add('scr');clearTimeout(idle);idle=setTimeout(()=>mini.classList.remove('scr'),220);if(!raf&&!matchMedia('(prefers-reduced-motion: reduce)').matches)raf=requestAnimationFrame(tick)},{passive:true});
+ // saltar al cambiar de sección
+ const ORD=['inicio','movs','plan','casa'];let lv=(document.querySelector('.view.on')||{}).dataset?.v;
+ new MutationObserver(()=>{const v=(document.querySelector('.view.on')||{}).dataset?.v;if(v&&v!==lv){const dir=ORD.indexOf(v)>ORD.indexOf(lv)?1:-1;lv=v;mini.style.setProperty('--dir',dir);mini.classList.remove('hop');void mini.offsetWidth;mini.classList.add('hop');setTimeout(()=>mini.classList.remove('hop'),700)}vis()}).observe(document.querySelector('.views'),{subtree:true,attributes:true,attributeFilter:['class']});
+ new MutationObserver(vis).observe(document.body,{attributes:true,attributeFilter:['class']});
+ document.querySelectorAll('.msheet').forEach(s=>new MutationObserver(vis).observe(s,{attributes:true,attributeFilter:['class']}));
+ mini.addEventListener('click',()=>{mini.classList.add('hop');setTimeout(()=>{mini.classList.remove('hop');window.__cocoChat&&window.__cocoChat()},450)});
+ const prev=window.__renderSum;window.__renderSum=()=>{prev&&prev();paint()};paint();vis();}
 // selector de tema
 {const c=document.createElement('section');c.className='card thmCard';c.innerHTML='<h2>Aspecto</h2><p class="hint" style="margin:4px 0 0">Oscuro, claro estilo Apple o lo que tenga puesto el iPhone.</p><div class="thm" role="group" aria-label="Aspecto"><button type="button" data-th="oscuro">Oscuro</button><button type="button" data-th="claro">Claro</button><button type="button" data-th="auto">Auto</button></div><div class="bgT"><b>Fondo</b><div class="bgs"><button type="button" data-bg="aurora"><i></i>Aurora</button><button type="button" data-bg="atardecer"><i></i>Atardecer</button><button type="button" data-bg="noche"><i></i>Noche</button></div></div><label class="glT"><span><b>Cristal líquido</b><small>Tarjetas y barra de cristal, estilo iOS 26</small></span><input type="checkbox" id="glC"><i></i></label>';
  V.casa.insertBefore(c,V.casa.querySelector('#settings'));

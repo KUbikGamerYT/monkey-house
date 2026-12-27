@@ -1,0 +1,11 @@
+/* Coco mini que acompaña */
+.cocoMini{all:unset;cursor:pointer;position:fixed;right:14px;bottom:calc(98px + env(safe-area-inset-bottom,0px));z-index:41;width:58px;height:76px;transform:translateY(30px) scale(.4);opacity:0;pointer-events:none;transition:transform .5s var(--ease),opacity .3s;transform-origin:50% 100%;-webkit-tap-highlight-color:transparent}
+.cocoMini.show{transform:none;opacity:1;pointer-events:auto}
+.cocoMini .cmIn{display:block;width:100%;height:100%;transform:rotate(var(--lean,0deg));transform-origin:50% 100%;transition:transform .25s ease-out;filter:drop-shadow(0 8px 12px rgba(0,0,0,.45))}
+.cocoMini svg{width:58px;height:76px}
+.cocoMini.scr .coco .eyes{transform:scaleY(.6)}
+@media(prefers-reduced-motion:no-preference){
+.cocoMini.hop .cmIn{animation:mhop .65s var(--ease)}
+@keyframes mhop{0%{transform:none}30%{transform:translate(calc(var(--dir,1)*-10px),-22px) rotate(calc(var(--dir,1)*-12deg)) scale(1.05)}60%{transform:translateY(2px) scale(1.06,.94)}100%{transform:none}}
+}
+.cocoMini{bottom:calc(84px + env(safe-area-inset-bottom,0px));right:22px}

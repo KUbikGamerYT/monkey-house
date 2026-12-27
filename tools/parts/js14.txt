@@ -1,0 +1,16 @@
+// Coco nos acompaña
+{const mini=document.createElement('button');mini.type='button';mini.className='cocoMini';mini.setAttribute('aria-label','Hablar con Coco');document.body.appendChild(mini);
+ let lk='',seen=true;const mood=()=>{const m=document.getElementById('monkey');return (m&&m.className.match(/m-(\w+)/)||[])[1]||'dudoso'};
+ const paint=()=>{const k=mood();if(k!==lk){mini.innerHTML='<span class="cmIn">'+window.__cocoSvg(k)+'</span>';lk=k}};
+ const vis=()=>{const v=document.querySelector('.view.on');const onI=v&&v.dataset.v==='inicio';const sheet=document.body.classList.contains('apOpen')||document.querySelector('.msheet.on');mini.classList.toggle('show',!sheet&&(!onI||!seen))};
+ const av=document.querySelector('.cocoAv');if(av)new IntersectionObserver(es=>{seen=es[0].isIntersecting;vis()},{threshold:.15}).observe(av);
+ // inclinarse con el scroll
+ let ly=scrollY,vel=0,raf=0,idle;const tick=()=>{raf=0;mini.style.setProperty('--lean',Math.max(-14,Math.min(14,vel*.6)).toFixed(1)+'deg');vel*=.8;if(Math.abs(vel)>.3)raf=requestAnimationFrame(tick);else mini.style.setProperty('--lean','0deg')};
+ addEventListener('scroll',()=>{const y=scrollY;vel=vel*.5+(y-ly)*.5;ly=y;mini.classList.add('scr');clearTimeout(idle);idle=setTimeout(()=>mini.classList.remove('scr'),220);if(!raf&&!matchMedia('(prefers-reduced-motion: reduce)').matches)raf=requestAnimationFrame(tick)},{passive:true});
+ // saltar al cambiar de sección
+ const ORD=['inicio','movs','plan','casa'];let lv=(document.querySelector('.view.on')||{}).dataset?.v;
+ new MutationObserver(()=>{const v=(document.querySelector('.view.on')||{}).dataset?.v;if(v&&v!==lv){const dir=ORD.indexOf(v)>ORD.indexOf(lv)?1:-1;lv=v;mini.style.setProperty('--dir',dir);mini.classList.remove('hop');void mini.offsetWidth;mini.classList.add('hop');setTimeout(()=>mini.classList.remove('hop'),700)}vis()}).observe(document.querySelector('.views'),{subtree:true,attributes:true,attributeFilter:['class']});
+ new MutationObserver(vis).observe(document.body,{attributes:true,attributeFilter:['class']});
+ document.querySelectorAll('.msheet').forEach(s=>new MutationObserver(vis).observe(s,{attributes:true,attributeFilter:['class']}));
+ mini.addEventListener('click',()=>{mini.classList.add('hop');setTimeout(()=>{mini.classList.remove('hop');window.__cocoChat&&window.__cocoChat()},450)});
+ const prev=window.__renderSum;window.__renderSum=()=>{prev&&prev();paint()};paint();vis();}

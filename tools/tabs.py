@@ -315,7 +315,7 @@ body.apOpen .tabbar{transform:translate(-50%,140%);opacity:0}
 .press{transition:transform .15s}.press:active{transform:scale(.97)}
 '''
 import sys;sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'');from light import light_css
-CSS=CSS+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css7.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css8.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css9.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css10.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css11.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css12.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css13.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css13b.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/lightbase.txt').read()+light_css(CSS)
+CSS=CSS+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css7.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css8.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css9.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css10.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css11.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css12.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css13.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css13b.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css14.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/lightbase.txt').read()+light_css(CSS)
 s=s.replace('</style>',CSS+'</style>'+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/themehead.txt').read(),1)
 JS=r'''<script>
 (()=>{const $=id=>document.getElementById(id);
@@ -710,6 +710,22 @@ ${brows}${eyes}<ellipse cx="60" cy="71" rx="5.5" ry="3.8" fill="${P}" ${st} stro
  setInterval(()=>{if(document.hidden||!V.inicio.classList.contains('on'))return;av.classList.add('wave');setTimeout(()=>av.classList.remove('wave'),1600)},14000);
  const prev=window.__renderSum;window.__renderSum=()=>{prev&&prev();refresh()};refresh();
  window.__cocoChat=openChat;}
+// Coco nos acompaña
+{const mini=document.createElement('button');mini.type='button';mini.className='cocoMini';mini.setAttribute('aria-label','Hablar con Coco');document.body.appendChild(mini);
+ let lk='',seen=true;const mood=()=>{const m=document.getElementById('monkey');return (m&&m.className.match(/m-(\w+)/)||[])[1]||'dudoso'};
+ const paint=()=>{const k=mood();if(k!==lk){mini.innerHTML='<span class="cmIn">'+window.__cocoSvg(k)+'</span>';lk=k}};
+ const vis=()=>{const v=document.querySelector('.view.on');const onI=v&&v.dataset.v==='inicio';const sheet=document.body.classList.contains('apOpen')||document.querySelector('.msheet.on');mini.classList.toggle('show',!sheet&&(!onI||!seen))};
+ const av=document.querySelector('.cocoAv');if(av)new IntersectionObserver(es=>{seen=es[0].isIntersecting;vis()},{threshold:.15}).observe(av);
+ // inclinarse con el scroll
+ let ly=scrollY,vel=0,raf=0,idle;const tick=()=>{raf=0;mini.style.setProperty('--lean',Math.max(-14,Math.min(14,vel*.6)).toFixed(1)+'deg');vel*=.8;if(Math.abs(vel)>.3)raf=requestAnimationFrame(tick);else mini.style.setProperty('--lean','0deg')};
+ addEventListener('scroll',()=>{const y=scrollY;vel=vel*.5+(y-ly)*.5;ly=y;mini.classList.add('scr');clearTimeout(idle);idle=setTimeout(()=>mini.classList.remove('scr'),220);if(!raf&&!matchMedia('(prefers-reduced-motion: reduce)').matches)raf=requestAnimationFrame(tick)},{passive:true});
+ // saltar al cambiar de sección
+ const ORD=['inicio','movs','plan','casa'];let lv=(document.querySelector('.view.on')||{}).dataset?.v;
+ new MutationObserver(()=>{const v=(document.querySelector('.view.on')||{}).dataset?.v;if(v&&v!==lv){const dir=ORD.indexOf(v)>ORD.indexOf(lv)?1:-1;lv=v;mini.style.setProperty('--dir',dir);mini.classList.remove('hop');void mini.offsetWidth;mini.classList.add('hop');setTimeout(()=>mini.classList.remove('hop'),700)}vis()}).observe(document.querySelector('.views'),{subtree:true,attributes:true,attributeFilter:['class']});
+ new MutationObserver(vis).observe(document.body,{attributes:true,attributeFilter:['class']});
+ document.querySelectorAll('.msheet').forEach(s=>new MutationObserver(vis).observe(s,{attributes:true,attributeFilter:['class']}));
+ mini.addEventListener('click',()=>{mini.classList.add('hop');setTimeout(()=>{mini.classList.remove('hop');window.__cocoChat&&window.__cocoChat()},450)});
+ const prev=window.__renderSum;window.__renderSum=()=>{prev&&prev();paint()};paint();vis();}
 // selector de tema
 {const c=document.createElement('section');c.className='card thmCard';c.innerHTML='<h2>Aspecto</h2><p class="hint" style="margin:4px 0 0">Oscuro, claro estilo Apple o lo que tenga puesto el iPhone.</p><div class="thm" role="group" aria-label="Aspecto"><button type="button" data-th="oscuro">Oscuro</button><button type="button" data-th="claro">Claro</button><button type="button" data-th="auto">Auto</button></div><div class="bgT"><b>Fondo</b><div class="bgs"><button type="button" data-bg="aurora"><i></i>Aurora</button><button type="button" data-bg="atardecer"><i></i>Atardecer</button><button type="button" data-bg="noche"><i></i>Noche</button></div></div><label class="glT"><span><b>Cristal líquido</b><small>Tarjetas y barra de cristal, estilo iOS 26</small></span><input type="checkbox" id="glC"><i></i></label>';
  V.casa.insertBefore(c,V.casa.querySelector('#settings'));
