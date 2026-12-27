@@ -79,3 +79,12 @@ html.lt .gHelp{background:rgba(0,0,0,.05)}
 .tabbar.scrub button.hov{color:var(--money)}
 .tabbar button[data-t]::after{content:attr(data-l);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%) scale(.8);opacity:0;pointer-events:none;white-space:nowrap;font:600 11px/1 -apple-system,system-ui,sans-serif;padding:6px 9px;border-radius:9px;background:rgba(20,18,30,.92);color:#fff;transition:opacity .12s,transform .12s}
 .tabbar.scrub button.hov::after{opacity:1;transform:translateX(-50%) scale(.72)}
+/* barra Dock de iconos */
+.tabbar{width:auto!important;grid-template-columns:repeat(5,60px)!important;padding:7px 12px!important;border-radius:30px!important}
+.tabbar .ind{display:none!important}
+.tabbar button[data-t]{font-size:0!important;gap:0!important;padding:11px 0 13px!important}
+.tabbar button[data-t] svg{width:28px;height:28px}
+.tabbar button[data-t].on svg{transform:none}
+html:not(.nobar) .tabbar button[data-t]::before{content:"";position:absolute;bottom:3px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--money);opacity:0;transform:scale(.4);transition:opacity .25s,transform .35s var(--ease)}
+html:not(.nobar) .tabbar button[data-t].on::before{opacity:1;transform:none}
+.tabbar .plus{width:54px!important;height:54px!important;margin-top:-20px!important}
