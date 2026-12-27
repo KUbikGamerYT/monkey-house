@@ -775,7 +775,7 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
  const poses=['walk','crouch','air','land','look','wave2','scratch'];const clearP=()=>poses.forEach(p=>pose(p,false));
  const later=(f,ms)=>{const t=setTimeout(f,ms);timers.push(t);return t};const stopAll=()=>{timers.forEach(clearTimeout);timers=[];if(busy){busy.cancel();busy=null}};
  const bar=()=>document.querySelector('.tabbar');
- const baseY=()=>{const b=bar().getBoundingClientRect();return b.top-H+6};
+ const surf=()=>window.__tbSurf&&X!=null?window.__tbSurf(X+W/2):{h:0,s:0};const baseY=()=>{const b=bar().getBoundingClientRect();return b.top-H+6-surf().h};
  const tabX=()=>{const v=(document.querySelector('.view.on')||{}).dataset?.v;const t=document.querySelector(`.tabbar [data-t="${v}"]`);const r=(t||bar()).getBoundingClientRect();return Math.round(r.left+r.width/2-W/2)};
  const place=(x,y,s=1)=>{X=x;Y=y;mini.style.transform=`translate(${x}px,${y}px) scale(${s})`};
  const faceDir=d=>face.classList.toggle('left',d<0);
@@ -883,6 +883,9 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
    place(x,y)}
   else if(e.mode==='land'){if(now-e.lt>(e.j.tgt?300:210)){e.mode='idle';endMove();const d=e.j.done;e.j=null;d&&d()}}
   if(state==='perch'){const g=perchT();place(g.x,g.y)}
+  // la curva de cristal de la barra le levanta: sube con ella, se inclina con la cuesta y se aplasta un poco si le empuja de golpe
+  {const sf=surf();if(state==='idle'&&e.mode==='idle'){const ny=baseY(),vy=(ny-Y)/dt;place(X,ny);if(vy<-.12){ch.sy.v-=.0012;ch.sx.v+=.0008;kick('aL',.15);kick('aR',-.15)}if(vy>.2){kick('tail',-.2)}}
+   if((state==='idle'||state==='walk')&&sf.h>.5){const sl=Math.max(-1.2,Math.min(1.2,sf.s))*(face.classList.contains('left')?-1:1);T.tilt+=-sl*14;T.aL+=sf.h*1.2;T.aR-=sf.h*1.2;T.tail-=sf.h*.8}}
   // muelles
   stepCh(ch,T,dt);applyCh(parts(),ch);lookAt(parts(),EL,sv(),face.classList.contains('left'),e.mode==='drag');
   raf2=requestAnimationFrame(frame)}
@@ -1086,7 +1089,7 @@ const goSet=$('goSet');if(goSet)goSet.addEventListener('click',e=>{e.stopImmedia
  const shTick=()=>{shRaf=0;amp+=(ampT-amp)*.22;fx+=(fxT-fx)*.3;draw();if(Math.abs(ampT-amp)>.003||Math.abs(fxT-fx)>.3)shRaf=requestAnimationFrame(shTick)};
  const shGo=()=>{if(!shRaf)shRaf=requestAnimationFrame(shTick)};
  const shAt=x=>{const r=tb.getBoundingClientRect();fxT=x-r.left;if(!amp)fx=fxT;ampT=1;shGo()};const shOff=()=>{ampT=0;shGo()};
- addEventListener('resize',draw);setTimeout(draw,50);setTimeout(draw,600);window.__tbShape=shAt;window.__tbShapeOff=shOff;
+ addEventListener('resize',draw);setTimeout(draw,50);setTimeout(draw,600);window.__tbShape=shAt;window.__tbShapeOff=shOff;window.__tbSurf=x=>{const w=tb.offsetWidth,h=tb.offsetHeight;if(!w||amp<.01)return{h:0,s:0};const r=tb.getBoundingClientRect(),R=Math.min(h/2,30),A=26*amp,sg=38;const f=lx=>{const tp=Math.min(1,(lx-R)/40,(w-R-lx)/40);return A*Math.max(0,tp)*Math.exp(-((lx-fx)**2)/(2*sg*sg))};const lx=x-r.left;return{h:f(lx),s:(f(lx+2)-f(lx-2))/4}};
 
  tb.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-t]');if(!b||blocked())return;sb={x:e.clientX,id:e.pointerId,on:0,k:b.dataset.t,t:setTimeout(()=>{if(sb&&!sb.on){sb.on=1;tb.classList.add('scrub');mag(sb.x);hov(sb.x,true)}},180)}});
  const hov=(x,force)=>{let best=null,bd=1e9;btns().forEach(b=>{const r=b.getBoundingClientRect(),d=Math.abs(x-(r.left+r.width/2));if(d<bd){bd=d;best=b}});
