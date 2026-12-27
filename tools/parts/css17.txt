@@ -4,3 +4,6 @@
 .cocoMini.top{z-index:47}
 /* la hoja de Apuntar sube con fuerza y frena en seco */
 body.apOpen .apCard{transition:transform .36s cubic-bezier(.5,0,.92,.62),bottom .15s}
+/* cara de sorpresa mientras lo lanzan */
+.coco .eyes{transform-box:fill-box;transform-origin:50% 50%;transition:transform .12s}
+.coco.wide .eyes{animation:none!important;transform:scale(1.3)}
