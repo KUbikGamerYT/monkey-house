@@ -574,7 +574,7 @@ const mhSure=(b,txt,fn)=>{if(b.classList.contains('sure')){fn();return}b.classLi
 // sin conexión
 {const oc=document.createElement('div');oc.className='offc';oc.textContent='Sin conexión · se sube al volver';document.body.appendChild(oc);
  const up=()=>{oc.hidden=navigator.onLine};up();addEventListener('online',up);addEventListener('offline',up);
- if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});}
+ if('serviceWorker' in navigator&&location.protocol==='https:'){const hadC=!!navigator.serviceWorker.controller,t0=Date.now();let rl=0;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadC&&!rl&&Date.now()-t0<15000){rl=1;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{})}}
 // gastos con amigos
 {const hub=document.querySelector('.hub');const at=document.createElement('button');at.type='button';at.className='ht wide amigosT';at.style.setProperty('--c','#ff7f66');
  at.innerHTML='<span class="hr rg"><span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3.5 19c.6-3.2 2.9-5 5.5-5s4.9 1.8 5.5 5M14.5 14.6c.8-.4 1.6-.6 2.5-.6 2.1 0 3.8 1.4 4.3 4"/></svg></span></span><div><h3>Con amigos</h3><b class="num" id="amV">Cenas y viajes</b><small id="amL">para saber quién debe a quién</small></div>';
@@ -829,5 +829,9 @@ document.querySelectorAll('.sv,.pp>div').forEach(e=>e.classList.add('press'));
 i=s.rfind('</body>')
 if i<0: s=s+JS
 else: s=s[:i]+JS+s[i:]
+import datetime as _dt
+_v=(_dt.datetime.utcnow()+_dt.timedelta(hours=1)).strftime('%d/%m %H:%M')
+s=s.replace("<h2>Aspecto</h2>","<h2>Aspecto <small style=\\\"font-weight:500;font-size:12px;opacity:.55;margin-left:6px\\\">versión "+_v+"</small></h2>",1)
+s=s.replace("</head>","<meta name=\"mh-version\" content=\""+_v+"\"></head>",1)
 open(dst,'w').write(s)
 print('ok',len(s))
