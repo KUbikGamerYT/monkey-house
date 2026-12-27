@@ -1074,8 +1074,20 @@ const goSet=$('goSet');if(goSet)goSet.addEventListener('click',e=>{e.stopImmedia
  // la barra como el Dock del Mac: al mantener el dedo los iconos cercanos crecen, cada uno da un toque de vibración y al soltar vas donde está el dedo
  let sb=null;const btns=()=>[...tb.querySelectorAll('[data-t]')];
  const hap=(()=>{const l=document.createElement('label');l.style.cssText='position:fixed;left:-99px;top:-99px;opacity:0;pointer-events:none';l.innerHTML='<input type="checkbox" switch>';document.body.appendChild(l);return()=>{try{if(navigator.vibrate)navigator.vibrate(8);else l.click()}catch(_){}}})();
- const mag=x=>{btns().forEach(b=>{const r=b.getBoundingClientRect(),c=r.left+r.width/2-(parseFloat(b.dataset.dx)||0),d=Math.abs(x-c),k=Math.max(0,1-d/95),e=k*k*(3-2*k);b.style.transform=`translateY(${(-16*e).toFixed(1)}px) scale(${(1+.5*e).toFixed(3)})`;b.style.setProperty('--lift',(16*e/(1+.5*e)).toFixed(1)+'px');b.style.zIndex=e>.05?String(2+Math.round(e*10)):''})};
- const unmag=()=>btns().forEach(b=>{b.style.transform='';b.style.zIndex='';b.style.removeProperty('--lift')});
+ const mag=x=>{window.__tbShape&&window.__tbShape(x);btns().forEach(b=>{const r=b.getBoundingClientRect(),c=r.left+r.width/2-(parseFloat(b.dataset.dx)||0),d=Math.abs(x-c),k=Math.max(0,1-d/95),e=k*k*(3-2*k);b.style.transform=`translateY(${(-16*e).toFixed(1)}px) scale(${(1+.5*e).toFixed(3)})`;b.style.setProperty('--lift',(16*e/(1+.5*e)).toFixed(1)+'px');b.style.zIndex=e>.05?String(2+Math.round(e*10)):''})};
+ const unmag=()=>{window.__tbShapeOff&&window.__tbShapeOff();btns().forEach(b=>{b.style.transform='';b.style.zIndex='';b.style.removeProperty('--lift')})};
+ // forma de la barra dibujada en SVG: al mantener el dedo sale una curva suave (como líquido) que sube con el icono
+ const shp=document.createElementNS('http://www.w3.org/2000/svg','svg');shp.setAttribute('class','tbShape');shp.setAttribute('aria-hidden','true');shp.innerHTML='<defs><linearGradient id="tbAuG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b3c8f" stop-opacity=".78"/><stop offset=".55" stop-color="#8a3f73" stop-opacity=".72"/><stop offset="1" stop-color="#c2504f" stop-opacity=".7"/></linearGradient><linearGradient id="tbAuL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9e1ff" stop-opacity=".9"/><stop offset="1" stop-color="#ffe3dc" stop-opacity=".9"/></linearGradient></defs><path/>';tb.prepend(shp);const gl=document.createElement('div');gl.className='tbGlass';tb.prepend(gl);
+ const OFF=44;let amp=0,ampT=0,fx=0,fxT=0,shRaf=0;
+ const draw=()=>{const w=tb.offsetWidth,h=tb.offsetHeight;if(!w)return;const R=Math.min(h/2,30),top=OFF,bot=OFF+h,A=26*amp,sg=38;shp.setAttribute('viewBox',`0 0 ${w} ${bot}`);shp.style.height=bot+'px';
+  let d=`M${R},${bot} A${R} ${R} 0 0 1 0,${bot-R} L0,${top+R} A${R} ${R} 0 0 1 ${R},${top}`;
+  for(let x=R;x<=w-R;x+=3){const tp=Math.min(1,(x-R)/40,(w-R-x)/40),y=top-A*Math.max(0,tp)*Math.exp(-((x-fx)**2)/(2*sg*sg));d+=` L${x.toFixed(1)},${y.toFixed(2)}`}
+  d+=` L${w-R},${top} A${R} ${R} 0 0 1 ${w},${top+R} L${w},${bot-R} A${R} ${R} 0 0 1 ${w-R},${bot} Z`;shp.querySelector('path').setAttribute('d',d);gl.style.height=bot+'px';gl.style.clipPath=`path('${d}')`;gl.style.webkitClipPath=`path('${d}')`};
+ const shTick=()=>{shRaf=0;amp+=(ampT-amp)*.22;fx+=(fxT-fx)*.3;draw();if(Math.abs(ampT-amp)>.003||Math.abs(fxT-fx)>.3)shRaf=requestAnimationFrame(shTick)};
+ const shGo=()=>{if(!shRaf)shRaf=requestAnimationFrame(shTick)};
+ const shAt=x=>{const r=tb.getBoundingClientRect();fxT=x-r.left;if(!amp)fx=fxT;ampT=1;shGo()};const shOff=()=>{ampT=0;shGo()};
+ addEventListener('resize',draw);setTimeout(draw,50);setTimeout(draw,600);window.__tbShape=shAt;window.__tbShapeOff=shOff;
+
  tb.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-t]');if(!b||blocked())return;sb={x:e.clientX,id:e.pointerId,on:0,k:b.dataset.t,t:setTimeout(()=>{if(sb&&!sb.on){sb.on=1;tb.classList.add('scrub');mag(sb.x);hov(sb.x,true)}},180)}});
  const hov=(x,force)=>{let best=null,bd=1e9;btns().forEach(b=>{const r=b.getBoundingClientRect(),d=Math.abs(x-(r.left+r.width/2));if(d<bd){bd=d;best=b}});
   if(best&&(best.dataset.t!==sb.k||force||!sb.hv)){if(sb.hv||force)hap();sb.k=best.dataset.t;sb.hv=1;btns().forEach(b=>b.classList.toggle('hov',b===best))}};

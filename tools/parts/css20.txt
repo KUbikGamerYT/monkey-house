@@ -6,8 +6,23 @@ html:not(.nobar) .tabbar button[data-t]::before{display:none}
 html:not(.nobar) .tabbar .plus{box-shadow:0 0 0 5px #17151f,0 10px 22px -6px rgba(255,190,60,.6)!important}
 html.lt:not(.nobar) .tabbar{background:#fff!important;border-color:rgba(0,0,0,.06)!important;box-shadow:0 14px 30px -12px rgba(30,30,80,.25)!important}
 html.lt:not(.nobar) .tabbar button[data-t].on{background:linear-gradient(145deg,#3d9bff,#0a6cff);color:#fff}html.lt:not(.nobar) .tabbar .plus{box-shadow:0 0 0 5px #fff,0 10px 22px -6px rgba(0,113,227,.45)!important}
-/* al mantener el dedo, solo crece el trozo de barra bajo cada icono (un bulto que sube con él) */
-html:not(.nobar) .tabbar.scrub button[data-t]{background-color:#17151f;box-shadow:0 0 0 6px #17151f,0 var(--lift,0px) 0 6px #17151f;border-radius:18px;transition:transform .08s linear,color .15s}
-html.lt:not(.nobar) .tabbar.scrub button[data-t]{background-color:#fff;box-shadow:0 0 0 6px #fff,0 var(--lift,0px) 0 6px #fff}
-html:not(.nobar) .tabbar.scrub button[data-t]::after{bottom:calc(100% + 12px)}
+/* forma líquida de la barra (SVG) */
+.tabbar .tbShape{position:absolute;left:0;bottom:0;width:100%;overflow:visible;pointer-events:none;z-index:0;display:none}
+html:not(.nobar) .tabbar .tbShape{display:block;filter:drop-shadow(0 14px 18px rgba(0,0,0,.55))}
+html:not(.nobar) .tabbar .tbShape path{fill:#17151f;stroke:rgba(255,255,255,.08);stroke-width:1}
+html.lt:not(.nobar) .tabbar .tbShape{filter:drop-shadow(0 12px 18px rgba(30,30,80,.2))}
+html.lt:not(.nobar) .tabbar .tbShape path{fill:#fff;stroke:rgba(0,0,0,.06)}
+html:not(.nobar) .tabbar{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
 html:not(.nobar) .tabbar.scrub .plus{z-index:20}
+html:not(.nobar) .tabbar.scrub button[data-t]::after{bottom:calc(100% + 14px)}
+.tabbar .tbGlass{position:absolute;left:0;bottom:0;width:100%;pointer-events:none;z-index:0;display:none}
+html.tbG:not(.nobar) .tabbar .tbGlass{display:block;-webkit-backdrop-filter:blur(24px) saturate(200%);backdrop-filter:blur(24px) saturate(200%);background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05))}
+html.tbG:not(.nobar) .tabbar .tbShape path{fill:rgba(255,255,255,.02);stroke:rgba(255,255,255,.35)}
+html.tbG:not(.nobar) .tabbar .tbShape{filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
+html.lt.tbG:not(.nobar) .tabbar .tbGlass{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.45))}
+html.lt.tbG:not(.nobar) .tabbar .tbShape path{stroke:rgba(255,255,255,.95)}
+html.tbAu:not(.nobar) .tabbar .tbGlass{display:block;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+html.tbAu:not(.nobar) .tabbar .tbShape path{fill:url(#tbAuG);stroke:rgba(255,200,170,.35)}
+html.lt.tbAu:not(.nobar) .tabbar .tbShape path{fill:url(#tbAuL);stroke:rgba(255,255,255,.9)}
+html.tbG:not(.nobar) .tabbar .plus,html.tbAu:not(.nobar) .tabbar .plus{box-shadow:0 10px 22px -6px rgba(255,190,60,.6)!important}
+html.lt.tbG:not(.nobar) .tabbar .plus,html.lt.tbAu:not(.nobar) .tabbar .plus{box-shadow:0 10px 22px -6px rgba(0,113,227,.45)!important}
