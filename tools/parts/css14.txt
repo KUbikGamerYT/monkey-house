@@ -1,19 +1,9 @@
-/* Coco mini que acompaña */
-.cocoMini{all:unset;cursor:pointer;position:fixed;right:14px;bottom:calc(98px + env(safe-area-inset-bottom,0px));z-index:41;width:58px;height:76px;transform:translateY(30px) scale(.4);opacity:0;pointer-events:none;transition:transform .5s var(--ease),opacity .3s;transform-origin:50% 100%;-webkit-tap-highlight-color:transparent}
-.cocoMini.show{transform:none;opacity:1;pointer-events:auto}
-.cocoMini .cmIn{display:block;width:100%;height:100%;transform:rotate(var(--lean,0deg));transform-origin:50% 100%;transition:transform .25s ease-out;filter:drop-shadow(0 8px 12px rgba(0,0,0,.45))}
-.cocoMini svg{width:58px;height:76px}
-.cocoMini.scr .coco .eyes{transform:scaleY(.6)}
-@media(prefers-reduced-motion:no-preference){
-.cocoMini.hop .cmIn{animation:mhop .65s var(--ease)}
-@keyframes mhop{0%{transform:none}30%{transform:translate(calc(var(--dir,1)*-10px),-22px) rotate(calc(var(--dir,1)*-12deg)) scale(1.05)}60%{transform:translateY(2px) scale(1.06,.94)}100%{transform:none}}
-}
-.cocoMini{bottom:calc(84px + env(safe-area-inset-bottom,0px));right:22px}
-.cocoMini{transition:transform .55s cubic-bezier(.34,1.4,.5,1),opacity .3s}
-.cocoMini.fly{transition:none;opacity:1}
-.cocoMini.hid{opacity:0!important;pointer-events:none!important;transform:translateY(20px) scale(.6)!important}
-.cocoMini .cmIn{transition:transform .35s cubic-bezier(.3,.8,.3,1)}
-@media(prefers-reduced-motion:no-preference){
-@keyframes mhop{0%{transform:none}18%{transform:translateY(2px) scale(1.08,.9)}45%{transform:translate(calc(var(--dir,1)*-8px),-20px) rotate(calc(var(--dir,1)*-10deg)) scale(.96,1.06)}78%{transform:translateY(1px) scale(1.07,.93)}100%{transform:none}}
-.cocoMini.hop .cmIn{animation:mhop .72s cubic-bezier(.3,.7,.3,1)}
-}
+/* Coco mini: personaje que anda por la barra */
+.cocoMini{all:unset;cursor:pointer;position:fixed;left:0;top:0;z-index:43;width:58px;height:76px;opacity:0;pointer-events:none;transform-origin:0 0;-webkit-tap-highlight-color:transparent;transition:opacity .2s}
+.cocoMini.on{opacity:1;pointer-events:auto}
+.cocoMini.hid{opacity:0!important;pointer-events:none!important}
+.cocoMini .cmPop,.cocoMini .cmIn,.cocoMini .cmFace{display:block;width:100%;height:100%}
+.cocoMini .cmIn{transform:rotate(var(--lean,0deg));transform-origin:50% 100%}
+.cocoMini .cmFace{transition:transform .1s linear;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+.cocoMini .cmFace.left{transform:scaleX(-1)}
+.cocoMini svg{width:58px;height:76px;display:block}

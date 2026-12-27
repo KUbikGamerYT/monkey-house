@@ -1,0 +1,66 @@
+/* Coco articulado */
+.coco .rig,.coco .rig g{transform-box:fill-box}
+.coco .rig{transform-origin:50% 100%}
+.coco .legL,.coco .legR{transform-origin:50% 4%}
+.coco .armL{transform-origin:80% 12%}.coco .armR{transform-origin:20% 12%}
+.coco .head{transform-origin:50% 96%}
+.coco .tail{transform-origin:4% 95%}
+.coco .knot{transform-origin:20% 0%}
+.coco .body{animation:none!important}
+@media(prefers-reduced-motion:no-preference){
+/* reposo: respira, cola, parpadeo, cabeza */
+.coco .rig{animation:cbreath 3.2s ease-in-out infinite}
+@keyframes cbreath{50%{transform:scale(1.012,.985)}}
+.coco .head{animation:chead 6s ease-in-out infinite}
+@keyframes chead{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}55%{transform:rotate(2.5deg)}}
+.coco .tail{animation:ctail 2.6s ease-in-out infinite}
+@keyframes ctail{0%,100%{transform:rotate(0)}50%{transform:rotate(12deg)}}
+.coco .armL{animation:carmL 3.2s ease-in-out infinite}.coco .armR{animation:carmR 3.2s ease-in-out infinite}
+@keyframes carmL{50%{transform:rotate(-5deg)}}@keyframes carmR{50%{transform:rotate(5deg)}}
+.coco .knot{animation:cknot 3.2s ease-in-out infinite}@keyframes cknot{50%{transform:rotate(8deg)}}
+/* fiesta: baila y saluda */
+.coco.m-fiesta .rig{animation:cdance 1s ease-in-out infinite}
+@keyframes cdance{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-4px) rotate(-4deg)}50%{transform:translateY(0) scale(1.03,.96)}75%{transform:translateY(-4px) rotate(4deg)}}
+.coco.m-fiesta .legL{animation:cstepL 1s ease-in-out infinite}.coco.m-fiesta .legR{animation:cstepR 1s ease-in-out infinite}
+@keyframes cstepL{25%{transform:rotate(14deg)}75%{transform:rotate(-4deg)}}@keyframes cstepR{25%{transform:rotate(4deg)}75%{transform:rotate(-14deg)}}
+.coco.m-fiesta .armR{animation:cwave .9s ease-in-out infinite}
+.coco.m-fiesta .armL{animation:cpump 1s ease-in-out infinite}@keyframes cpump{25%,75%{transform:rotate(25deg)}50%{transform:rotate(60deg)}}
+@keyframes cwave{0%,100%{transform:rotate(-140deg)}50%{transform:rotate(-105deg)}}
+/* preocupado: cabeza gacha, se rasca */
+.coco.m-preocupado .head{animation:csad 4.5s ease-in-out infinite}@keyframes csad{0%,100%{transform:rotate(-4deg) translateY(2px)}50%{transform:rotate(3deg) translateY(3px)}}
+.coco.m-preocupado .armR{animation:cscratch 4.5s ease-in-out infinite}
+@keyframes cscratch{0%,30%,100%{transform:rotate(0)}40%,70%{transform:rotate(-138deg)}45%,55%,65%{transform:rotate(-128deg)}50%,60%{transform:rotate(-146deg)}}
+/* alerta / rojo: tiembla, manos a la cara */
+.coco.m-alerta .rig,.coco.m-rojo .rig{animation:cshake 2.4s ease-in-out infinite}
+@keyframes cshake{0%,70%,100%{transform:translateX(0)}74%,82%,90%{transform:translateX(-1.6px)}78%,86%,94%{transform:translateX(1.6px)}}
+.coco.m-alerta .armL,.coco.m-rojo .armL{animation:none;transform:rotate(128deg)}.coco.m-alerta .armR,.coco.m-rojo .armR{animation:none;transform:rotate(-128deg)}
+/* dudoso: mano en la barbilla, cabeza ladeada */
+.coco.m-dudoso .armR{animation:none;transform:rotate(-118deg)}.coco.m-dudoso .head{animation:cthink 3s ease-in-out infinite}@keyframes cthink{50%{transform:rotate(7deg)}}
+/* ANDAR */
+.coco.walk .rig{animation:wbob .46s linear infinite}
+@keyframes wbob{0%,50%,100%{transform:translateY(0)}25%,75%{transform:translateY(-3.5px)}}
+.coco.walk .legL{animation:wlegL .46s linear infinite}.coco.walk .legR{animation:wlegR .46s linear infinite}
+@keyframes wlegL{0%,100%{transform:rotate(26deg)}50%{transform:rotate(-26deg)}}@keyframes wlegR{0%,100%{transform:rotate(-26deg)}50%{transform:rotate(26deg)}}
+.coco.walk .armL{animation:warmL .46s linear infinite}.coco.walk .armR{animation:warmR .46s linear infinite}
+@keyframes warmL{0%,100%{transform:rotate(-28deg)}50%{transform:rotate(22deg)}}@keyframes warmR{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(28deg)}}
+.coco.walk .head{animation:whead .46s linear infinite}@keyframes whead{0%,50%,100%{transform:rotate(-2deg)}25%,75%{transform:rotate(2deg) translateY(1px)}}
+.coco.walk .tail{animation:wtail .46s ease-in-out infinite}@keyframes wtail{50%{transform:rotate(18deg)}}
+/* AGACHARSE, SALTAR, ATERRIZAR */
+.coco.crouch .rig{animation:none;transform:translateY(6px) scale(1.08,.88);transition:transform .14s ease-out}
+.coco.crouch .armL{animation:none;transform:rotate(-35deg)}.coco.crouch .armR{animation:none;transform:rotate(35deg)}
+.coco.crouch .legL{animation:none;transform:rotate(-14deg)}.coco.crouch .legR{animation:none;transform:rotate(14deg)}
+.coco.air .rig{animation:none;transform:scale(.95,1.06)}
+.coco.air .armL{animation:none;transform:rotate(128deg);transition:transform .16s ease-out}.coco.air .armR{animation:none;transform:rotate(-128deg);transition:transform .16s ease-out}
+.coco.air .legL{animation:none;transform:rotate(-30deg) translateY(-3px);transition:transform .16s}.coco.air .legR{animation:none;transform:rotate(30deg) translateY(-3px);transition:transform .16s}
+.coco.air .tail{animation:none;transform:rotate(-25deg)}
+.coco.air .head{animation:none;transform:rotate(-4deg)}
+.coco.land .rig{animation:none;transform:translateY(5px) scale(1.12,.86)}
+.coco.land .armL{animation:none;transform:rotate(55deg)}.coco.land .armR{animation:none;transform:rotate(-55deg)}
+.coco.land .legL{animation:none;transform:rotate(-18deg)}.coco.land .legR{animation:none;transform:rotate(18deg)}
+.coco.crouch .rig g,.coco.land .rig g,.coco.land .rig{transition:transform .14s ease-out}
+/* gestos en reposo */
+.coco.look .head{animation:clook 1.8s ease-in-out}@keyframes clook{0%,100%{transform:rotate(0)}25%,40%{transform:rotate(-12deg)}60%,75%{transform:rotate(12deg)}}
+.coco.wave2 .armR{animation:cwave .45s ease-in-out 4}
+.coco.scratch .armR{animation:cscratch2 1.8s ease-in-out}@keyframes cscratch2{0%,100%{transform:rotate(0)}20%,80%{transform:rotate(-138deg)}30%,50%,70%{transform:rotate(-128deg)}40%,60%{transform:rotate(-146deg)}}
+.coco.scratch .head{animation:clook2 1.8s ease-in-out}@keyframes clook2{20%,80%{transform:rotate(6deg)}}
+}
