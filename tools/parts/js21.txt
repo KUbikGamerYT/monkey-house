@@ -88,3 +88,24 @@ wrap.querySelectorAll('.sSeg').forEach(g=>{const sel=$(g.dataset.for);const bs=g
 [...set.children].forEach(ch=>{if(ch!==old)old.append(ch)});
 const sv=$('saveSet'),lo=$('logout');if(sv){sv.classList.add('wide');const r=sv.closest('.row');if(r)r.classList.add('sSave')}
 })();
+// Movimientos más vivos: color de la categoría en cada icono y una barrita por día con lo gastado
+(()=>{const ul=document.getElementById('movs');if(!ul)return;const FIX={'#8d9a6a':'#8a8fb8','#25a3a0':'#4f8fd8'};
+const num=t=>{t=(t||'').replace(/\s|€/g,'').replace(/−/g,'-').replace(/\./g,'').replace(',','.');const v=parseFloat(t);return isNaN(v)?0:v};
+const deco=()=>{const days=[...ul.querySelectorAll('li.day')];const mx=Math.max(1,...days.map(d=>Math.abs(num(d.querySelector('b')?.textContent))));
+ days.forEach(d=>{const v=Math.abs(num(d.querySelector('b')?.textContent));let bar=d.querySelector('.dbar');if(!bar){bar=document.createElement('i');bar.className='dbar';d.append(bar)}bar.style.setProperty('--w',(v/mx*100).toFixed(1)+'%')});
+ ul.querySelectorAll('li.mv').forEach(li=>{if(li.dataset.cc)return;const ic=li.querySelector('.ic');const m=(ic?.getAttribute('style')||'').match(/#[0-9a-f]{6}/i);if(!m)return;const c=FIX[m[0].toLowerCase()]||m[0];li.dataset.cc=c;li.style.setProperty('--cc',c)})};
+const mo=new MutationObserver(()=>{mo.disconnect();deco();mo.observe(ul,{childList:true,subtree:true})});deco();mo.observe(ul,{childList:true,subtree:true});})();
+// SOLO VISTA PREVIA: pantalla de carga con Coco y pantallas vacías con Coco
+(()=>{const PV=location.pathname.includes('/preview/')||localStorage.getItem('mhPrev')==='1';if(!PV)return;
+const coco=(m)=>{const s=window.__cocoSvg?window.__cocoSvg(m||'tranquilo'):'🐒';const d=document.createElement('div');d.innerHTML=s;d.querySelectorAll('.hat,.zzz').forEach(e=>e.remove());return d.innerHTML};
+// carga
+const sp=document.createElement('div');sp.className='mhSplash';sp.innerHTML=`<div class="spIn"><div class="spC">${coco('fiesta')}</div><div class="spB"><i>🍌</i><i>🍌</i><i>🍌</i></div><p>Contando plátanos…</p></div>`;document.body.append(sp);
+const t0=Date.now();const ready=()=>{const m=window.__mh;const lg=document.getElementById('login');return (m&&(m.demo||(m.cfg&&(m.cfg.salaries||[]).some(x=>x>0))))||(lg&&!lg.hidden)};
+const hide=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),600)};
+const iv=setInterval(()=>{if((ready()&&Date.now()-t0>900)||Date.now()-t0>7000){clearInterval(iv);hide()}},150);
+// vacías
+const empty=(el,title,sub,btn,act)=>{if(!el||el.dataset.em)return;el.dataset.em=1;el.innerHTML=`<div class="emBox"><div class="emC">${coco('tranquilo')}</div><b>${title}</b><small>${sub}</small>${btn?`<button type="button" class="emBtn">${btn}</button>`:''}</div>`;const b=el.querySelector('.emBtn');if(b)b.onclick=act};
+const scan=()=>{const mv=document.querySelector('#movs .empty');if(mv)empty(mv,'Nada apuntado este mes','Cuando apuntéis el primer gasto, aparecerá aquí.','＋ Apuntar el primero',()=>{(document.querySelector('.tabbar .plus')||document.getElementById('fab'))?.click()});
+ const w=[...document.querySelectorAll('#wishes li p.hint')].find(p=>/Aún no hay deseos/.test(p.textContent));if(w)empty(w.parentElement,'Aún no hay deseos','Apuntad algo que os haga ilusión y os digo cuándo podéis.','＋ Añadir un deseo',()=>document.getElementById('wName')?.focus())};
+new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan();
+})();

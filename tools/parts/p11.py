@@ -16,3 +16,4 @@ rep(":'Marcar como hecho'}</button>",":'Marcar hecho'}</button>")
 # Gastos fijos sencillos: lista limpia y hoja para añadir/editar
 rep("function renderFixed(){","//FX2\n"+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/fx2.js').read()+"\nfunction renderFixed(){return renderFixed2();}function renderFixedOld(){")
 rep("Los de la casa se reparten; los personales (un préstamo, el móvil) los paga cada uno. Si uno se acaba (un préstamo, por ejemplo), pon su último mes; si se paga siempre, deja esa casilla vacía. Los que varían (luz, agua) usan la media de los últimos recibos reales.","Toca uno para cambiarlo. Los de la casa se reparten; los personales los paga cada uno. Los que varían (luz, agua) cuentan con la media de los recibos.")
+rep("$('sTitle').textContent=`Ahorro variable mes a mes · total ${eur0(totalSaved())}`;","$('sTitle').textContent='Ahorro mes a mes';")

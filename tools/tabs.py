@@ -241,7 +241,7 @@ input,select{background:rgba(255,255,255,.06)!important;border:1px solid var(--l
 .tl .r2{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:13px;color:var(--mut)}.tl .r2 span{flex:1;min-width:0;line-height:1.4}
 .tl .r2 button{all:unset;cursor:pointer;color:var(--mut);padding:0 4px}
 .sring{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:20px!important}
-.sring .rg{--pp:0;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#2ec58f calc(var(--pp)*1%),rgba(46,197,143,.2) 0);transition:--pp 1.2s var(--ease)}
+.sring .rg{--pp:0;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#ffb35c calc(var(--pp)*1%),rgba(255,179,92,.2) 0);transition:--pp 1.2s var(--ease)}
 .sring .rg>div{width:108px;height:108px;border-radius:50%;background:#14131a;display:grid;place-content:center;text-align:center;line-height:1.1}
 .sring .rg b{font-size:22px}.sring .rg small{font-size:11px;color:var(--mut)}
 .sring .k{font-size:13px;color:var(--mut)}.sring .t{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:2px 0 10px}
@@ -395,7 +395,7 @@ V.plan.appendChild(document.querySelector('.afford'));V.plan.appendChild(cardOf(
  seg.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)showP(b.dataset.p)});
  // hub (portada de Plan)
  const HI={mes:'<path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/>',prev:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',ahorro:'<path d="M5 11a7 6 0 0 1 12.5-3.5H20v4l-2 1.2V16h-3v2h-3v-2H9v2H6v-3.3A6 6 0 0 1 5 11z"/><circle cx="15.5" cy="10.5" r=".6"/>',deseos:'<rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M3.5 13h17M12 9v11M12 9S10.5 4 8 4.6 7.4 9 12 9zm0 0s1.5-5 4-4.4.6 4.4-4 4.4z"/>',meta:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>'};
- const HT=[['mes','Mes','#ff7f66'],['prev','Previsiones','#5b9dff'],['ahorro','Ahorro','#2ec58f'],['deseos','Deseos','#8f7dff'],['meta','Meta de ahorro','#ffc94d']];
+ const HT=[['mes','Mes','#ff7f66'],['prev','Previsiones','#5b9dff'],['ahorro','Ahorro','#ffb35c'],['deseos','Deseos','#8f7dff'],['meta','Meta de ahorro','#ffc94d']];
  const hub=document.createElement('div');hub.className='hub';
  hub.innerHTML=HT.map(([k,n,c])=>`<button class="ht${k==='meta'?' wide':''}" type="button" data-h="${k}" style="--c:${c}">${k==='meta'?'':`<h3>${n}</h3>`}<span class="hr rg"><span><svg viewBox="0 0 24 24">${HI[k]}</svg></span></span>${k==='meta'?`<div><h3>${n}</h3><b class="num" data-v></b><small data-l></small></div>`:`<b class="num" data-v></b><small data-l></small>`}</button>`).join('');
  const segRow=document.createElement('div');segRow.className='segRow';const bk=document.createElement('button');bk.type='button';bk.className='pbk';bk.setAttribute('aria-label','Volver');bk.textContent='‹';
