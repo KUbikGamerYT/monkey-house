@@ -1,0 +1,21 @@
+
+// ===== aspecto limpio (de momento solo en la vista previa) =====
+(()=>{if(!/\/preview\//.test(location.pathname)&&location.protocol!=='file:')return;document.documentElement.classList.add('cln');
+const ul=document.getElementById('wishes');if(ul)ul.addEventListener('click',e=>{if(e.target.closest('button'))return;const li=e.target.closest('li');if(!li||li.dataset.em!=null)return;ul.querySelectorAll('li.wOpen').forEach(x=>{if(x!==li)x.classList.remove('wOpen')});li.classList.toggle('wOpen')});
+// deseos: solo nombre, precio y lo que cuesta en ahorro
+const short=()=>{if(!ul)return;ul.querySelectorAll('.wPr small').forEach(s=>{if(s.dataset.sh)return;const b=s.querySelector('b');if(b&&/de ahorro/.test(b.textContent)){s.innerHTML=`<b>${b.textContent}</b>`;s.dataset.sh=1}else if(/no llega/.test(s.textContent)){s.textContent=s.textContent.replace(/Este mes no llega: faltan ([^·]*).*/,'Faltan $1').trim();s.dataset.sh=1}})};
+setInterval(short,700);})();
+// personalidad: cifra del ahorro que cuenta, plátano que cae en la meta, Coco se alegra si vais bien
+(()=>{if(!document.documentElement.classList.contains('cln'))return;const mb=document.getElementById('metaBox');if(!mb)return;
+const parse=t=>+(t||'').replace(/[^\d,-]/g,'').replace(',','.')||0;const fmt=v=>Math.round(v).toLocaleString('es-ES',{useGrouping:'always'})+' €';
+let last=null;
+const play=(force)=>{const b=mb.querySelector('.mvBig>b');if(!b)return;const v=parse(b.dataset.v||b.textContent);if(!b.dataset.v)b.dataset.v=b.textContent;if(!force&&last===v)return;const from=last==null?0:last;const up=last!=null&&v>last;last=v;
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){b.textContent=b.dataset.v;return}
+ const t0=performance.now(),D=900;const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);b.textContent=fmt(from+(v-from)*e);if(k<1)requestAnimationFrame(step);else{b.textContent=b.dataset.v;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');if(up||force)ban()}};requestAnimationFrame(step)};
+const ban=()=>{const bar=mb.querySelector('.mbar');if(!bar||mb.querySelector('.cBan'))return;const i=bar.querySelector('i');const w=i?i.getBoundingClientRect().width:0;const r=bar.getBoundingClientRect(),c=mb.getBoundingClientRect();
+ const s=document.createElement('span');s.className='cBan';s.textContent='🍌';s.style.left=Math.max(6,Math.min(c.width-34,r.left-c.left+w-16))+'px';s.style.top=(r.top-c.top-30)+'px';mb.appendChild(s);setTimeout(()=>s.remove(),1400)};
+new MutationObserver(()=>{const b=mb.querySelector('.mvBig>b');if(b&&!b.dataset.v)setTimeout(()=>play(false),30)}).observe(mb,{childList:true});
+const onIni=()=>{last=null;setTimeout(()=>play(true),350);const ok=mb.querySelector('.mchip.ok');const d=new Date().toDateString();if(ok&&localStorage.getItem('mhJoyDay')!==d){localStorage.setItem('mhJoyDay',d);setTimeout(()=>{try{window.__cocoCheer&&window.__cocoCheer({kind:'meta'})}catch(e){}},1300)}};
+const ini=document.querySelector('.view[data-v="inicio"]');let was=false;
+const chk=()=>{const on=ini&&ini.classList.contains('on');if(on&&!was)onIni();was=on};new MutationObserver(chk).observe(ini,{attributes:true,attributeFilter:['class']});setTimeout(chk,600);
+const det=document.querySelector('.iniMore');if(det)det.addEventListener('toggle',()=>{if(det.open)det.querySelectorAll('.imIn>*').forEach((e,i)=>e.style.setProperty('--k',i))});})();

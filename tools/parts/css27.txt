@@ -1,0 +1,58 @@
+/* ===== limpio y suave (html.cln) ===== */
+html.cln{--cEase:cubic-bezier(.22,.8,.24,1)}
+html.cln .card{border:0!important;box-shadow:none!important;background:rgba(255,255,255,.055)!important;border-radius:26px!important}
+html.cln.lt .card{background:#fff!important;box-shadow:0 1px 2px rgba(0,0,0,.04)!important}
+html.cln .metaCard:has(.mvBig){background:linear-gradient(160deg,rgba(255,211,77,.13),rgba(255,255,255,.04) 70%)!important}
+html.cln .billNag,html.cln .limNag{background:rgba(255,255,255,.055)!important}
+html.cln .glow{opacity:.45!important;filter:saturate(.8)}
+/* Coco habla sin recuadro */
+html.cln .cocoSay{background:none!important;border:0!important;padding:4px 2px 0!important;color:var(--mut)!important;font-size:14.5px!important;line-height:1.45}
+html.cln .cocoSay::before,html.cln .cocoSay::after{display:none!important}
+/* un solo color en las barras */
+html.cln .mbar i,html.cln .wBar i,html.cln .lmB i{background:#ffd34d!important}
+html.cln .lmB.over i{background:#ff7f66!important}
+html.cln .mbar,html.cln .wBar,html.cln .lmB{background:rgba(255,255,255,.07)!important;height:6px!important}
+/* violeta solo en el botón principal; el resto gris suave */
+html.cln #wishes li .buy,html.cln .bnB .bnGo,html.cln .retCard .add,html.cln .ccTop #settle,html.cln .lcF button,html.cln .cmF button,html.cln .tgOk{background:rgba(255,255,255,.09)!important;color:var(--ink)!important}
+html.cln .mchip{background:none!important;padding:0!important}
+html.cln .iniMore>summary{border:0!important;background:rgba(255,255,255,.04)!important}
+/* deseos: lista limpia */
+html.cln #wishes{gap:0!important}
+html.cln #wishes li{background:none!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.07)!important;border-radius:0!important;padding:14px 2px!important;grid-template-columns:1fr auto!important;cursor:pointer}
+html.cln #wishes li:last-child{border-bottom:0!important}
+html.cln #wishes li .wpic2,html.cln #wishes li .wBar{display:none!important}
+html.cln #wishes li .wt .t{font-size:15.5px;font-weight:600}
+html.cln #wishes li .wPr{margin-top:2px}
+html.cln #wishes li .wPr small{font-size:13px}
+html.cln #wishes li .buy,html.cln #wishes li .del{display:none!important}
+html.cln #wishes li.wOpen .buy,html.cln #wishes li.wOpen .del{display:inline-flex!important;animation:cIn .3s var(--cEase) both}
+html.cln #wishes li.wOpen{grid-template-columns:1fr auto auto!important}
+html.cln .wTot{margin:2px 0 6px}
+@keyframes cIn{from{opacity:0;transform:translateX(6px)}}
+/* menos peso visual: sin olas animadas (pesan mucho en el iPhone) */
+html.cln .wbox>.wv{display:none!important;animation:none!important;will-change:auto!important}
+/* movimiento con un mismo ritmo */
+html.cln .card,html.cln button,html.cln .msheet>.in,html.cln .view{transition-timing-function:var(--cEase)!important}
+html.cln.lt .cocoSay{color:#555!important}html.cln.lt #wishes li{border-color:rgba(0,0,0,.07)!important}
+html.cln.lt #wishes li .buy,html.cln.lt .bnB .bnGo{background:rgba(0,0,0,.06)!important}
+/* personalidad: entradas con muelle, botones que se hunden, barras que rebotan */
+@keyframes cPop{0%{opacity:0;transform:translateY(22px) scale(.965)}60%{opacity:1;transform:translateY(-3px) scale(1.005)}100%{opacity:1;transform:none}}
+html.cln .view.on>*,html.cln .view.on.in-r>*,html.cln .view.on.in-l>*,html.cln .view.on.in-u>*{animation:cPop .62s var(--cEase) both!important;animation-delay:calc(var(--i,0)*55ms)!important}
+html.cln .iniMore[open] .imIn>*{animation:cPop .5s var(--cEase) both;animation-delay:calc(var(--k,0)*60ms)}
+html.cln button,html.cln .ht,html.cln .fav,html.cln .tg,html.cln .calD,html.cln .iniMore>summary{transition:transform .38s cubic-bezier(.3,1.7,.5,1),background-color .2s,color .2s!important}
+html.cln button:active,html.cln .ht:active,html.cln .fav:active,html.cln .tg:active,html.cln .calD:active,html.cln .iniMore>summary:active{transform:scale(.94)!important;transition-duration:.08s!important}
+@keyframes cBar{0%{transform:scaleX(0)}70%{transform:scaleX(1.035)}85%{transform:scaleX(.99)}100%{transform:scaleX(1)}}
+html.cln .mbar i,html.cln .lmB i,html.cln .evB i{transform-origin:left;animation:cBar 1.1s var(--cEase) .3s both!important}
+html.cln .mvBig>b{display:inline-block;transform-origin:left bottom}
+html.cln .mvBig>b.pop{animation:cNum .5s cubic-bezier(.3,1.7,.5,1)}
+@keyframes cNum{0%{transform:scale(.92)}60%{transform:scale(1.06)}100%{transform:none}}
+html.cln .metaCard{position:relative;overflow:visible!important}
+.cBan{position:absolute;font-size:26px;pointer-events:none;z-index:3;animation:cBan 1.3s cubic-bezier(.3,.6,.4,1) both}
+@keyframes cBan{0%{opacity:0;transform:translateY(-70px) rotate(-30deg)}25%{opacity:1}55%{transform:translateY(0) rotate(12deg) scale(1.05,.9)}68%{transform:translateY(-14px) rotate(-6deg)}80%{transform:translateY(0) rotate(3deg) scale(1.04,.94)}92%{opacity:1;transform:none}100%{opacity:0;transform:translateY(4px) scale(.6)}}
+html.cln .toast{transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .25s!important}
+html.cln #wishes li{transition:background-color .2s}
+html.cln #wishes li.wOpen{background:rgba(255,255,255,.035)!important}
+@media(prefers-reduced-motion:reduce){html.cln .view.on>*,html.cln .mbar i,.cBan{animation:none!important}}
+html.cln #wishes li .wt{grid-column:1!important;grid-row:1!important;text-align:left!important;justify-self:start!important}
+html.cln #wishes li.wOpen .buy{grid-column:2!important;grid-row:1!important}html.cln #wishes li.wOpen .del{grid-column:3!important;grid-row:1!important}
+html.cln .cocoSay{padding-left:0!important;margin-left:0!important}
