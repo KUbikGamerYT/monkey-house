@@ -95,8 +95,8 @@ const deco=()=>{const days=[...ul.querySelectorAll('li.day')];const mx=Math.max(
  days.forEach(d=>{const v=Math.abs(num(d.querySelector('b')?.textContent));let bar=d.querySelector('.dbar');if(!bar){bar=document.createElement('i');bar.className='dbar';d.append(bar)}bar.style.setProperty('--w',(v/mx*100).toFixed(1)+'%')});
  ul.querySelectorAll('li.mv').forEach(li=>{if(li.dataset.cc)return;const ic=li.querySelector('.ic');const m=(ic?.getAttribute('style')||'').match(/#[0-9a-f]{6}/i);if(!m)return;const c=FIX[m[0].toLowerCase()]||m[0];li.dataset.cc=c;li.style.setProperty('--cc',c)})};
 const mo=new MutationObserver(()=>{mo.disconnect();deco();mo.observe(ul,{childList:true,subtree:true})});deco();mo.observe(ul,{childList:true,subtree:true});})();
-// SOLO VISTA PREVIA: pantalla de carga con Coco y pantallas vacías con Coco
-(()=>{const PV=location.pathname.includes('/preview/')||localStorage.getItem('mhPrev')==='1';if(!PV)return;
+// pantalla de carga con Coco y pantallas vacías con Coco
+(()=>{
 const coco=(m)=>{const s=window.__cocoSvg?window.__cocoSvg(m||'tranquilo'):'🐒';const d=document.createElement('div');d.innerHTML=s;d.querySelectorAll('.hat,.zzz').forEach(e=>e.remove());return d.innerHTML};
 // carga
 const sp=document.createElement('div');sp.className='mhSplash';sp.innerHTML=`<div class="spIn"><div class="spC">${coco('fiesta')}</div><div class="spB"><i>🍌</i><i>🍌</i><i>🍌</i></div><p>Contando plátanos…</p></div>`;document.body.append(sp);
