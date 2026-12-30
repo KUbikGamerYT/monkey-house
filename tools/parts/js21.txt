@@ -1,34 +1,48 @@
-// Cuentas claras con otra estética: deuda arriba, transferencias en tarjetas, barra por persona y detalle plegable
-(()=>{const $=id=>document.getElementById(id);const owe=$('owe'),per=$('per'),ap=$('aport');if(!owe||!per)return;
+// Cuentas claras: deuda arriba y una tarjeta por persona (sueldo → conjunta → ahorro y lo que pasa al mes siguiente)
+(()=>{const $=id=>document.getElementById(id);const owe=$('owe'),per=$('per'),ap=$('aport'),pp=$('pp');if(!owe||!per)return;
 const card=owe.closest('.card');card.classList.add('ccNew');
-const hint=$('splitHint'),bal=$('bal'),st=$('settle'),sr=st&&st.closest('.row');
+const hint=$('splitHint'),st=$('settle'),sr=st&&st.closest('.row');
 const top=document.createElement('div');top.className='ccTop';owe.before(top);top.append(owe);if(sr)top.append(sr);
 const h2=card.querySelector('h2');if(h2)h2.after(top);
+const box=document.createElement('div');box.className='pcWrap';top.after(box);
 const how=document.createElement('details');how.className='ccHow';how.innerHTML='<summary>¿Cómo se reparte?</summary>';hint.before(how);how.append(hint);
 const num=t=>{t=(t||'').replace(/\s|€/g,'').replace(/−/g,'-').replace(/\./g,'').replace(',','.');const v=parseFloat(t);return isNaN(v)?0:v};
-const COL=['#f472b6','#a78bfa','#60a5fa','#fb923c','#f87171'];
-let busy=false;
-const deco=()=>{if(busy)return;busy=true;try{
+const E=v=>{const m=window.__mh;return m&&m.eur0?m.eur0(v):Math.round(v)+' €'};
+const ini=n=>`<span class="ccAv">${(n||'?').trim().charAt(0).toUpperCase()}</span>`;
+let last='';
+const build=()=>{
  const t=owe.textContent||'';const m=t.match(/^(.+?) le debe (.+?) a (.+)$/);
- top.classList.toggle('even',!m);
- top.querySelector('.ccWho')?.remove();
+ top.classList.toggle('even',!m);top.querySelector('.ccWho')?.remove();
  const w=document.createElement('div');w.className='ccWho';
- const ini=n=>`<span class="ccAv">${(n||'?').trim().charAt(0).toUpperCase()}</span>`;
  w.innerHTML=m?`${ini(m[1])}<span class="ccArr"><i></i><b>${m[2]}</b></span>${ini(m[3])}`:'<span class="ccOk">✓</span>';
  top.prepend(w);owe.dataset.t=m?`${m[1]} le debe a ${m[3]}`:t;
- [...per.children].forEach(d=>{if(d.querySelector('.pbar'))return;const ps=[...d.querySelectorAll(':scope>p')];if(!ps.length)return;
-  const q=ps.find(p=>p.classList.contains('q')),items=ps.filter(p=>!p.classList.contains('q'));
-  const sueldo=num(items[0]?.lastElementChild?.textContent),quedaV=num(q?.lastElementChild?.textContent);
-  const h=d.querySelector('h3');if(h&&q){const s=document.createElement('div');s.className='pHead';h.before(s);s.append(h);const k=document.createElement('div');k.className='pQ';k.innerHTML=`<b class="num">${q.lastElementChild.textContent}</b><small>le quedan</small>`;s.append(k)}
-  if(sueldo>0){const bar=document.createElement('div');bar.className='pbar';const leg=document.createElement('div');leg.className='pleg';
-   items.slice(1).forEach((p,i)=>{const v=Math.abs(num(p.lastElementChild.textContent));if(!v)return;const L=p.firstElementChild.textContent,c=/^Sus fijos/.test(L)?COL[0]:/^Fijos/.test(L)?COL[1]:/^Súper/.test(L)?COL[2]:/previs/i.test(L)?COL[3]:COL[4];p.style.setProperty('--dot',c);p.classList.add('dot');bar.insertAdjacentHTML('beforeend',`<i style="flex:${v};background:${c}"></i>`)});
-   if(quedaV>0)bar.insertAdjacentHTML('beforeend',`<i style="flex:${quedaV};background:var(--money)"></i>`);
-   d.querySelector('.pHead').after(bar)}
-  const det=document.createElement('details');det.className='pDet';det.innerHTML='<summary>Ver el detalle</summary>';(d.querySelector('.pbar')||d.querySelector('.pHead')).after(det);ps.forEach(p=>det.append(p));
- });
-}finally{busy=false}};
-const mo=new MutationObserver(()=>{mo.disconnect();deco();obs()});const obs=()=>{mo.observe(per,{childList:true});mo.observe(owe,{childList:true,characterData:true,subtree:true})};
-deco();obs();
+ const ppOn=pp&&!pp.hidden&&pp.children.length;
+ const P=[...per.children].map((d,i)=>{const ps=[...d.querySelectorAll('p')];const q=ps.find(p=>p.classList.contains('q'));
+  const r=ap&&ap.querySelectorAll('.r')[i],chk=r&&r.querySelector('.chk');
+  const ppd=ppOn&&pp.children[i],ah=ppd?num(ppd.querySelector('b')?.textContent):null,sm=ppd?ppd.querySelector('small')?.textContent||'':'',mes=(sm.match(/para\s+(\S+)/)||[])[1]||'el mes que viene';const exv=ppd?num((sm.match(/\+\s*([\d.,]+)\s*€/)||[])[1]):null;
+  const sueldo=num(ps[0]?.lastElementChild?.textContent),queda=num(q?.lastElementChild?.textContent),conj=r?num(r.querySelector('.num')?.textContent):0;
+  return{name:d.querySelector('h3')?.textContent||'',sueldo,queda,conj,own:Math.max(0,sueldo-conj-Math.max(0,queda)),ah,ex:exv,mes,done:chk?chk.getAttribute('aria-pressed')==='true':null,rows:ps.map(p=>p.outerHTML).join('')}});
+ const key=JSON.stringify(P);if(key===last)return;const first=!last;last=key;
+ const tot=P.reduce((a,x)=>a+(x.ah||0),0);
+ box.innerHTML=P.map((x,i)=>{const ah=x.ah!=null?x.ah:null,ex=ah!=null?(x.ex||0):0;const S=Math.max(1,x.conj+(x.own>1?x.own:0)+(ah!=null?ah+ex:Math.max(0,x.queda))),pc=v=>Math.max(0,v)/S*100;
+  return `<div class="pc2" style="--i:${i}">
+  <div class="pcH">${ini(x.name)}<div><b>${x.name}</b><small>Sueldo <span class="n2" data-cu="${x.sueldo}">${E(x.sueldo)}</span></small></div></div>
+  ${x.sueldo>0?`<div class="pcBar"><i class="c" style="--w:${pc(x.conj)}%"></i>${x.own>1?`<i class="o" style="--w:${pc(x.own)}%"></i>`:''}${ah!=null?`<i class="s" style="--w:${pc(ah)}%"></i><i class="e" style="--w:${pc(ex)}%"></i>`:`<i class="s" style="--w:${pc(x.queda)}%"></i>`}</div>`:''}
+  <div class="pcR c"><span class="ic">🏦</span><span class="tx">A la conjunta<small>${x.done==null?'':x.done?'Ya transferido este mes':'Pendiente de transferir'}</small></span><b class="n2" data-cu="${x.conj}">${E(x.conj)}</b></div>
+  ${x.done!=null?`<button class="pcDone" type="button" data-ap="${i}" aria-pressed="${x.done}">${x.done?'✓ Hecha':'Marcar como hecha'}</button>`:''}
+  ${x.own>1?`<div class="pcR o"><span class="ic">💳</span><span class="tx">Sus gastos propios<small>sus fijos y previsiones</small></span><b class="n2" data-cu="${x.own}">${E(x.own)}</b></div>`:''}
+  ${ah!=null?`<div class="pcR s"><span class="ic">🍌</span><span class="tx">Al ahorro</span><b class="n2" data-cu="${ah}">${E(ah)}</b></div>
+  <div class="pcR e"><span class="ic">📅</span><span class="tx">Pasa a ${x.mes}</span><b class="n2" data-cu="${ex}">${E(ex)}</b></div>`:`<div class="pcR s"><span class="ic">🍌</span><span class="tx">Le queda</span><b class="n2" data-cu="${x.queda}">${E(x.queda)}</b></div>`}
+  <details class="pDet"><summary>Ver el detalle</summary>${x.rows}</details></div>`}).join('')+(tot>0?`<div class="pcTot"><span>🐒 Ahorráis entre los dos</span><b class="n2" data-cu="${tot}">${E(tot)}</b></div>`:'');
+ play(first)};
+// animaciones: las tarjetas entran escalonadas, las barras crecen y los números cuentan
+let seen=false;const play=first=>{if(!seen){box.classList.remove('play');return}box.classList.remove('play');void box.offsetWidth;box.classList.add('play');
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ box.querySelectorAll('[data-cu]').forEach(el=>{const to=+el.dataset.cu,fin=el.textContent;if(!(to>0))return;const t0=performance.now(),D=900;const f=n=>{const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3);el.textContent=k<1?E(to*e):fin;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})};
+new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!seen){seen=true;play()}else if(!v&&seen&&es[0].boundingClientRect.top>innerHeight){seen=false;box.classList.remove('play')}},{threshold:.15}).observe(box);
+const mo=new MutationObserver(()=>{mo.disconnect();build();obs()});
+const obs=()=>{[per,owe,ap,pp].forEach(x=>x&&mo.observe(x,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-pressed','hidden']}))};
+build();obs();
 })();
 // Coco se asoma en momentos especiales: meta del mes cumplida (al cerrarse el mes) y cumpleaños
 (()=>{const onIni=()=>((document.querySelector('.view.on')||{}).dataset||{}).v==='inicio';const LS=localStorage;
