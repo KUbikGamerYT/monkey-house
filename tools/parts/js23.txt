@@ -1,0 +1,154 @@
+
+// ===== utilidades comunes =====
+const _M=()=>window.__mh;const _N=()=>{const m=_M();return [...((m&&m.cfg.names)||[]).map(n=>n||'?'),'Conjunta']};
+const _me=()=>{const v=localStorage.getItem('mhMe');return v==null?null:+v};
+const _ini=i=>((_N()[i]||'?').trim()[0]||'?').toUpperCase();
+const _el=(h,c)=>{const d=document.createElement('div');if(c)d.className=c;d.innerHTML=h;return d};
+const _peek=g=>{try{window.__cocoPeek&&window.__cocoPeek(g)}catch(e){}};
+const _hubTile=(cls,col,svg,t,v,l)=>{const hub=document.querySelector('.hub');if(!hub)return null;const b=document.createElement('button');b.type='button';b.className='ht '+cls;b.style.setProperty('--c',col);
+ b.innerHTML=`<span class="hr rg"><span><svg viewBox="0 0 24 24">${svg}</svg></span></span><div><h3>${t}</h3><b class="n2 hv">${v}</b><small class="hl">${l}</small></div>`;hub.appendChild(b);return b};
+
+// ===== Lista de la compra compartida =====
+(()=>{let items=[],sub=false,open=false,demoSeed=false;
+const tile=_hubTile('wide listaT','#ffb35c','<path d="M4 5h2l2.2 10.2a1.5 1.5 0 0 0 1.5 1.2h7.6a1.5 1.5 0 0 0 1.4-1.1L20.5 8H7"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/>','Lista de la compra','Vacía','apuntad lo que falta en casa');
+const save=async()=>{const m=_M();if(!m)return;if(m.demo){draw();return}await m.put('casa','lista',{items,t:Date.now()})};
+const upTile=()=>{if(!tile)return;const p=items.filter(i=>!i.done).length,d=items.length-p;tile.querySelector('.hv').textContent=items.length?(p?p+' por comprar':'Todo en el carro'):'Vacía';tile.querySelector('.hl').textContent=d?d+' ya en el carro':'apuntad lo que falta en casa'};
+const wrap=_el('','lcW');
+const draw=()=>{upTile();if(!open)return;const m=_M();const p=items.filter(i=>!i.done),d=items.filter(i=>i.done);
+ const row=i=>`<li class="lcI${i.done?' ok':''}" data-li="${i.id}"><button type="button" class="lcC" aria-label="Marcar"></button><span>${m.esc(i.n)}</span>${i.by!=null&&i.by<2?`<em>${_ini(i.by)}</em>`:''}<button type="button" class="lcX" aria-label="Quitar">×</button></li>`;
+ wrap.innerHTML=`<form class="lcF"><input id="lcIn" maxlength="40" placeholder="Añadir… (leche, pan, plátanos)" autocomplete="off"><button type="submit">Añadir</button></form>
+ ${items.length?'':'<div class="lcE">🍌<b>La lista está vacía</b><small>Lo que apuntéis aquí lo ve el otro al momento, también en el súper.</small></div>'}
+ <ul class="lcL">${p.map(row).join('')}</ul>${d.length?`<div class="lcH">En el carro · ${d.length}</div><ul class="lcL">${d.map(row).join('')}</ul>
+ <button type="button" class="go wide lcDone">✓ Ya está comprado: apuntar el gasto</button><small class="lcS">Quita lo marcado de la lista y abre el + con la compra ya puesta. Solo falta el importe.</small>`:''}`};
+wrap.addEventListener('submit',async e=>{e.preventDefault();const inp=wrap.querySelector('#lcIn');const v=inp.value.trim();if(!v)return;
+ const ns=v.split(/,\s*/).filter(Boolean).slice(0,10);for(const n of ns)items.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),n:n.slice(0,40),by:_me(),done:false});
+ await save();draw();const i2=wrap.querySelector('#lcIn');if(i2)i2.focus()});
+wrap.addEventListener('click',async e=>{const li=e.target.closest('[data-li]');
+ if(e.target.closest('.lcDone')){const d=items.filter(i=>i.done);items=items.filter(i=>!i.done);await save();window.__sh[1]();open=false;
+  const desc=d.map(i=>i.n).join(', ');setTimeout(()=>window.__prefill({desc:desc.length>60?desc.slice(0,57)+'…':desc,cat:'super'}),350);return}
+ if(!li)return;const it=items.find(i=>i.id===li.dataset.li);if(!it)return;
+ if(e.target.closest('.lcX')){items=items.filter(i=>i!==it);await save();draw();return}
+ it.done=!it.done;if(navigator.vibrate)navigator.vibrate(8);await save();draw()});
+if(tile)tile.onclick=()=>{open=true;draw();window.__sh[0]('Lista de la compra',wrap)};
+new MutationObserver(()=>{const s=document.querySelector('.msheet');if(open&&s&&!s.classList.contains('on'))open=false}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+const hook=()=>{const m=_M();if(!m)return;if(m.demo){if(!demoSeed){demoSeed=true;items=[{id:'a',n:'Leche',by:0},{id:'b',n:'Plátanos',by:1},{id:'c',n:'Pan',by:0,done:true},{id:'d',n:'Papel de cocina',by:1}];draw()}return}
+ if(sub||!m.db)return;sub=true;m.db.doc('casa/lista').onSnapshot(s=>{items=(s.exists&&s.data().items)||[];draw()},()=>{})};
+setInterval(hook,1500);hook();window.__lista=()=>items;})();
+
+// ===== Leer el ticket con la cámara (la foto no se guarda) =====
+(()=>{const $=id=>document.getElementById(id);const form=$('form');if(!form)return;const amt=$('amt');if(!amt)return;
+const btn=document.createElement('label');btn.className='scanB';btn.innerHTML='<span class="scI">📷</span><span class="scT">Leer el ticket</span><input type="file" accept="image/*" hidden>';
+form.querySelector('#cats').before(btn);const inp=btn.querySelector('input'),txt=btn.querySelector('.scT');
+const OCR=Object.assign({lib:'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'},window.__ocrCfg||{});
+const load=()=>window.Tesseract?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src=OCR.lib;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+const SHOPS=[[/mercadona/i,'Mercadona','super'],[/carrefour/i,'Carrefour','super'],[/\blidl\b/i,'Lidl','super'],[/\baldi\b/i,'Aldi','super'],[/alcampo/i,'Alcampo','super'],[/eroski/i,'Eroski','super'],[/consum/i,'Consum','super'],[/ahorramas/i,'Ahorramás','super'],[/hipercor|corte ingl/i,'El Corte Inglés','super'],[/\bdia\b/i,'Dia','super'],[/covir/i,'Covirán','super'],[/\bspar\b/i,'Spar','super'],[/supermercado|hipermercado/i,'Súper','super'],
+ [/repsol/i,'Repsol','transporte'],[/cepsa|moeve/i,'Cepsa','transporte'],[/\bgalp\b/i,'Galp','transporte'],[/\bshell\b/i,'Shell','transporte'],[/\bbp\b/i,'BP','transporte'],[/gasolin|carburante|diesel|gasoleo/i,'Gasolina','transporte'],
+ [/restaurante|bar |cafeter|pizzer|burger|kebab|tapas|mcdonald|telepizza|foster/i,null,'comer'],[/farmacia/i,'Farmacia','otros'],[/ikea/i,'Ikea','casa'],[/leroy/i,'Leroy Merlin','casa']];
+const nums=l=>[...l.matchAll(/(\d{1,3}(?:[.\s]\d{3})*|\d+)\s?[,.]\s?(\d{2})(?!\d)/g)].map(x=>+(x[1].replace(/[.\s]/g,'')+'.'+x[2])).filter(v=>v>0&&v<5000);
+const parse=t=>{const L=t.split(/\n/).map(s=>s.trim()).filter(Boolean);let tot=null;
+ const pick=re=>{for(const l of L){if(re.test(l)&&!/sub\s*total|base|i\.?v\.?a|cambio|entregado|devol|ahorro|descuento/i.test(l)){const n=nums(l);if(n.length)return n[n.length-1]}}return null};
+ tot=pick(/\btotal\b/i)??pick(/importe|a pagar|tarjeta|visa|mastercard|eur\b|€/i);
+ if(tot==null){const all=L.flatMap(nums);if(all.length)tot=Math.max(...all)}
+ let shop=null,cat=null;const T=L.slice(0,8).join(' ')+' '+t;for(const [re,n,c] of SHOPS){if(re.test(T)){shop=n;cat=c;break}}
+ if(!shop){const f=L.slice(0,4).find(l=>/[a-záéíóúñ]{3,}/i.test(l)&&!/\d{5}|c\/|calle|avda|nif|cif|tel/i.test(l));if(f)shop=f.replace(/[^\wáéíóúñü '&.-]/gi,'').trim().toLowerCase().replace(/(^|\s)\S/g,s=>s.toUpperCase()).slice(0,24)}
+ return {tot,shop,cat}};
+window.__parseTicket=parse;
+let busy=false;
+inp.onchange=async()=>{let f=inp.files&&inp.files[0];if(!f||busy)return;busy=true;btn.classList.add('busy');txt.textContent='Leyendo el ticket…';const m=_M();let w=null;
+ try{await load();w=await Tesseract.createWorker('spa',1,Object.assign({logger:x=>{if(x.status==='recognizing text')txt.textContent='Leyendo… '+Math.round(x.progress*100)+' %'}},OCR.opts||{}));
+  const r=await w.recognize(f);const p=parse(r.data.text||'');
+  if(p.tot){amt.value=p.tot.toFixed(2);amt.dispatchEvent(new Event('input',{bubbles:true}))}
+  const d=$('desc');if(p.shop&&d&&!d.value.trim())d.value=p.shop;
+  if(p.cat){const cb=document.querySelector(`#cats [data-c="${p.cat}"]`);if(cb)cb.click()}
+  m&&m.toast(p.tot?'🧾 Total: '+m.eur(p.tot)+' · revisa y dale a Apuntar':'No he encontrado el total. Ponlo a mano, porfa')}
+ catch(e){m&&m.toast('No he podido leer el ticket. Prueba con más luz')}
+ finally{try{w&&await w.terminate()}catch(e){}f=null;inp.value='';busy=false;btn.classList.remove('busy');txt.textContent='Leer el ticket'}};})();
+
+// ===== Etiquetas de eventos =====
+(()=>{const $=id=>document.getElementById(id);const more=$('more');if(!more)return;window.__mhTag='';
+const box=document.createElement('div');box.className='tagRow';more.appendChild(box);
+const recent=()=>{const m=_M();if(!m)return[];const seen=new Map();[...m.movs].sort((a,b)=>(b.t||0)-(a.t||0)).forEach(x=>{if(x.tag&&!seen.has(x.tag))seen.set(x.tag,1)});return[...seen.keys()].slice(0,6)};
+const sum=()=>{const s=$('moreSum');if(!s)return;let t=s.querySelector('.tgS');if(!t){t=document.createElement('span');t.className='tgS';s.after(t)}t.textContent=window.__mhTag?'🏷️ '+window.__mhTag:''};
+const draw=()=>{const m=_M();if(!m)return;const R=recent(),cur=window.__mhTag;if(cur&&!R.includes(cur))R.unshift(cur);
+ box.innerHTML=`<span class="tgL">🏷️ Etiqueta <small>(viaje, Navidad…)</small></span><div class="tgC">${R.map(t=>`<button type="button" class="tg${t===cur?' on':''}" data-tg="${m.esc(t)}">${m.esc(t)}</button>`).join('')}<input class="tgIn" maxlength="24" placeholder="${R.length?'Otra…':'Ej. Viaje a Lisboa'}"></div>`;sum()};
+box.addEventListener('click',e=>{const b=e.target.closest('[data-tg]');if(!b)return;window.__mhTag=window.__mhTag===b.dataset.tg?'':b.dataset.tg;draw()});
+box.addEventListener('change',e=>{if(!e.target.classList.contains('tgIn'))return;const v=e.target.value.trim().slice(0,24);window.__mhTag=v;draw()});
+let was=false;new MutationObserver(()=>{const o=document.body.classList.contains('apOpen');if(o&&!was)draw();if(!o&&was){window.__mhTag='';sum()}was=o}).observe(document.body,{attributes:true,attributeFilter:['class']});
+setTimeout(draw,1500);
+// Plan: eventos
+const tile=_hubTile('wide evT','#8f7dff','<path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-6.2 6.2a1.4 1.4 0 0 1-2 0z"/><circle cx="8" cy="8" r="1.5"/>','Eventos','Sin etiquetas','cuánto costó cada plan');
+const groups=()=>{const m=_M();const G={};for(const x of m.movs){if(!x.tag||x.kind!=='gasto')continue;const g=G[x.tag]||(G[x.tag]={n:x.tag,tot:0,c:0,a:x.date,b:x.date,who:[0,0,0],xs:[]});g.tot+=x.amount;g.c++;if(x.date<g.a)g.a=x.date;if(x.date>g.b)g.b=x.date;g.who[x.who]=(g.who[x.who]||0)+x.amount;g.xs.push(x)}return Object.values(G).sort((a,b)=>b.b.localeCompare(a.b))};
+const fd=d=>new Date(d+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'});
+const upTile=()=>{if(!tile||!_M())return;const G=groups();tile.querySelector('.hv').textContent=G.length?G.length+(G.length===1?' evento':' eventos'):'Sin etiquetas';tile.querySelector('.hl').textContent=G.length?G[0].n+': '+_M().eur0(G[0].tot):'cuánto costó cada plan'};
+setInterval(upTile,2000);setTimeout(upTile,1200);
+const list=()=>{const m=_M(),G=groups(),N=_N();const w=_el('','evW');
+ w.innerHTML=G.length?G.map((g,i)=>`<button type="button" class="evC" data-ev="${i}"><div class="evH"><b>🏷️ ${m.esc(g.n)}</b><span class="n2">${m.eur(g.tot)}</span></div><small>${g.c} ${g.c===1?'gasto':'gastos'} · ${g.a===g.b?fd(g.a):fd(g.a)+' – '+fd(g.b)}</small>
+  <div class="evB">${[0,1,2].filter(k=>g.who[k]).map(k=>`<i style="--w:${g.who[k]/g.tot*100}%;--k:${['#ff7f66','#8f7dff','#ffd34d'][k]}"></i>`).join('')}</div><small class="evP">${[0,1,2].filter(k=>g.who[k]).map(k=>`${m.esc(N[k])} ${m.eur0(g.who[k])}`).join(' · ')}</small></button>`).join('')
+ :`<div class="lcE">🏷️<b>Aún no hay eventos</b><small>Al apuntar un gasto, abre "Más opciones" y ponle una etiqueta, como "Viaje a Lisboa" o "Navidad". Aquí veréis cuánto os costó todo junto.</small></div>`;
+ w.onclick=e=>{const b=e.target.closest('[data-ev]');if(!b)return;const g=G[+b.dataset.ev];const d=_el(`<button type="button" class="evBack">‹ Eventos</button><div class="evBig"><small>Total</small><b class="n2">${m.eur(g.tot)}</b></div><ul class="evL">${g.xs.sort((a,b)=>b.date.localeCompare(a.date)).map(x=>{const c=m.CAT[x.cat]||m.CAT.otros;return`<li><span class="ic" style="background:color-mix(in srgb,${c.c} 18%,transparent)">${c.e}</span><div><b>${m.esc(x.note||c.n)}</b><small>${fd(x.date)} · ${m.esc(N[x.who]||'')}</small></div><span class="n2">−${m.eur(x.amount)}</span></li>`}).join('')}</ul>`,'evW');
+  d.querySelector('.evBack').onclick=()=>window.__sh[0]('Eventos',list());window.__sh[0]('🏷️ '+g.n,d)};return w};
+if(tile)tile.onclick=()=>window.__sh[0]('Eventos',list());})();
+
+// ===== Reacciones y comentarios + etiqueta en el detalle =====
+(()=>{let lastId=null;const EM=['👍','❤️','😂','😱','🍌'];
+document.addEventListener('click',e=>{const li=e.target.closest('.list li.mv[data-id]');if(li)lastId=li.dataset.id},true);
+const saveMov=async x=>{const m=_M();if(m.demo){deco();return true}const {id,...rest}=x;return await m.put('movs',id,rest)};
+const build=(w,x)=>{const m=_M(),N=_N();const me=_me();const box=_el('','rxW');w.appendChild(box);
+ const draw=()=>{const rx=x.rx||{},cm=x.cm||[];
+  if(me==null&&_me()==null){box.innerHTML=`<div class="rxWho"><b>¿Quién eres en este móvil?</b><small>Para firmar tus reacciones y comentarios. Solo se pregunta una vez.</small><div>${[0,1].map(i=>`<button type="button" data-me="${i}">${m.esc(N[i])}</button>`).join('')}</div></div>`;return}
+  const I=_me();
+  box.innerHTML=`<div class="rxR">${EM.map(e=>{const who=Object.keys(rx).filter(k=>rx[k]===e);return`<button type="button" class="rxB${rx[I]===e?' on':''}" data-rx="${e}">${e}${who.length?`<em>${who.map(k=>_ini(+k)).join('')}</em>`:''}</button>`}).join('')}</div>
+  ${x.tag?`<div class="rxTag">🏷️ ${m.esc(x.tag)} <button type="button" data-untag="1">Quitar</button></div>`:`<button type="button" class="rxAddTag" data-addtag="1">🏷️ Ponerle una etiqueta</button>`}
+  <ul class="cmL">${cm.map(c=>`<li class="${c.w===I?'mine':''}"><em>${_ini(c.w)}</em><p>${m.esc(c.x)}</p></li>`).join('')}</ul>
+  <form class="cmF"><input maxlength="140" placeholder="Escribe un comentario…" autocomplete="off"><button type="submit" aria-label="Enviar">➤</button></form>`};
+ box.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.me!=null){localStorage.setItem('mhMe',b.dataset.me);draw();return}
+  if(b.dataset.rx){const I=_me();const rx={...(x.rx||{})};if(rx[I]===b.dataset.rx)delete rx[I];else rx[I]=b.dataset.rx;x.rx=rx;b.classList.add('pop');await saveMov(x);draw();return}
+  if(b.dataset.untag){delete x.tag;await saveMov(x);draw();return}
+  if(b.dataset.addtag){const g=[...new Set(m.movs.filter(y=>y.tag).map(y=>y.tag))].slice(0,5);b.outerHTML=`<form class="tagF">${g.map(t=>`<button type="button" class="tg" data-settag="${m.esc(t)}">${m.esc(t)}</button>`).join('')}<input maxlength="24" placeholder="Nueva etiqueta"><button type="submit" class="tgOk">OK</button></form>`;return}
+  if(b.dataset.settag){x.tag=b.dataset.settag;await saveMov(x);draw();return}});
+ box.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;const v=f.querySelector('input').value.trim();if(!v)return;
+  if(f.classList.contains('tagF')){x.tag=v.slice(0,24)}else{const cm=[...(x.cm||[])];cm.push({w:_me(),x:v.slice(0,140),t:Date.now()});if(cm.length>30)cm.shift();x.cm=cm}
+  await saveMov(x);draw();const i=box.querySelector('.cmF input');if(i&&!f.classList.contains('tagF'))i.focus()});
+ draw()};
+new MutationObserver(ms=>{for(const mu of ms)for(const n of mu.addedNodes){if(n.nodeType===1&&n.classList&&n.classList.contains('mvd')&&!n.dataset.rx){n.dataset.rx=1;const m=_M();const x=m&&m.movs.find(y=>y.id===lastId);if(x)build(n,x)}}}).observe(document.body,{childList:true,subtree:true});
+// en la lista
+const deco=()=>{const m=_M();if(!m)return;document.querySelectorAll('.list li.mv[data-id]').forEach(li=>{const x=m.movs.find(y=>y.id===li.dataset.id);if(!x)return;
+ const sig=(x.tag||'')+'|'+JSON.stringify(x.rx||{})+'|'+((x.cm||[]).length);if(li.dataset.sg===sig)return;li.dataset.sg=sig;li.querySelectorAll('.mvX').forEach(n=>n.remove());
+ const r=Object.values(x.rx||{}),c=(x.cm||[]).length;if(!x.tag&&!r.length&&!c)return;
+ const t=li.querySelector('small')||li.querySelector('div')||li;const s=document.createElement('span');s.className='mvX';s.innerHTML=(x.tag?`<i class="tP">🏷️ ${m.esc(x.tag)}</i>`:'')+(r.length?`<i class="rP">${r.join('')}</i>`:'')+(c?`<i class="cP">💬 ${c}</i>`:'');t.appendChild(s)})};
+window.__decoMovs=deco;new MutationObserver(deco).observe(document.getElementById('movs')||document.body,{childList:true});setInterval(deco,2000);})();
+
+// ===== Calendario del mes en Movimientos =====
+(()=>{const movs=document.getElementById('movs');if(!movs)return;const card=movs.closest('.card');const head=card&&card.querySelector('.head');if(!head)return;
+const tb=document.createElement('button');tb.type='button';tb.className='calTg';tb.innerHTML='📅 Calendario';head.appendChild(tb);
+const cal=document.createElement('div');cal.className='calBox';cal.hidden=true;head.after(cal);let on=localStorage.getItem('mhCal')==='1';
+const fd=d=>new Date(d+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+const draw=()=>{const m=_M();if(!m)return;cal.hidden=!on;tb.classList.toggle('on',on);if(!on)return;const k=m.key;const [y,mo]=k.split('-').map(Number);const days=new Date(y,mo,0).getDate();const off=(new Date(y,mo-1,1).getDay()+6)%7;
+ const per={};m.movs.filter(x=>x.kind==='gasto'&&x.date.startsWith(k)).forEach(x=>{const d=+x.date.slice(8);(per[d]=per[d]||{s:0,e:[]}).s+=x.amount;const c=m.CAT[x.cat]||m.CAT.otros;if(per[d].e.length<3&&!per[d].e.includes(c.c))per[d].e.push(c.c)});
+ const mx=Math.max(1,...Object.values(per).map(p=>p.s));const td=new Date();const isNow=k===m.NOW();
+ const fx=(m.cfg.fixed||[]).filter(f=>!(f.hasta&&f.hasta<k));const pv=(m.cfg.__pv||[]);
+ const sig=k+JSON.stringify(per)+fx.length;if(cal.dataset.sg===sig)return;cal.dataset.sg=sig;
+ let h='<div class="calG">'+['L','M','X','J','V','S','D'].map(d=>`<span class="calW">${d}</span>`).join('')+'<span></span>'.repeat(off);
+ for(let d=1;d<=days;d++){const p=per[d];const a=p?.15+.55*(p.s/mx):0;h+=`<button type="button" class="calD${p?' has':''}${isNow&&d===td.getDate()?' today':''}${isNow&&d>td.getDate()?' fut':''}" data-d="${d}" style="--a:${a}"><b>${d}</b>${p?`<small>${Math.round(p.s)}</small><span class="calDots">${p.e.map(c=>`<i style="background:${c}"></i>`).join('')}</span>`:''}</button>`}
+ h+='</div>';const tot=Object.values(per).reduce((a,p)=>a+p.s,0),nd=Object.keys(per).length;
+ h+=`<div class="calF"><span>${nd?`${nd} ${nd===1?'día':'días'} con gastos · ${m.eur0(tot)}`:'Aún no hay gastos este mes'}</span></div>`;
+ if(fx.length)h+=`<div class="calFx"><small>Fijos de este mes (sin día concreto)</small><div>${fx.map(f=>`<i>${m.esc(f.name)} <b>${m.eur0(f.amount)}</b></i>`).join('')}</div></div>`;
+ cal.innerHTML=h};
+tb.onclick=()=>{on=!on;localStorage.setItem('mhCal',on?'1':'0');cal.dataset.sg='';draw()};
+cal.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const m=_M(),N=_N();const ds=m.key+'-'+String(b.dataset.d).padStart(2,'0');const xs=m.movs.filter(x=>x.date===ds).sort((a,b)=>(b.t||0)-(a.t||0));
+ const w=_el(xs.length?`<ul class="evL">${xs.map(x=>{const c=x.kind==='gasto'?(m.CAT[x.cat]||m.CAT.otros):{e:x.kind==='ingreso'?'💰':'🤝',c:'#8f7dff',n:x.kind==='ingreso'?'Ingreso':'Movimiento'};return`<li><span class="ic" style="background:color-mix(in srgb,${c.c} 18%,transparent)">${c.e}</span><div><b>${m.esc(x.note||c.n)}</b><small>${m.esc(N[x.who]||'')}${x.tag?' · 🏷️ '+m.esc(x.tag):''}</small></div><span class="n2">${x.kind==='ingreso'?'+':'−'}${m.eur(x.amount)}</span></li>`}).join('')}</ul>`:'<div class="lcE">🙈<b>Nada apuntado este día</b><small>Un día sin gastos, ¡Coco aplaude!</small></div>','evW');
+ window.__sh[0](fd(ds),w)});
+setInterval(draw,1500);setTimeout(draw,800);})();
+
+// ===== Aviso de Coco al acercarse al límite de una categoría =====
+(()=>{const ini=document.querySelector('.view[data-v="inicio"]');const card=document.createElement('div');card.className='card limNag';card.hidden=true;
+const anchor=document.getElementById('metaBox');if(anchor)anchor.before(card);else if(ini)ini.append(card);let first=true;
+const calc=()=>{const m=_M();if(!m||!m.cfg)return[];const R=m.cfg.reparto||{},k=m.NOW();const out=[];for(const c of Object.keys(R)){const lim=+R[c];if(!(lim>0))continue;const s=m.movs.filter(x=>x.kind==='gasto'&&x.cat===c&&x.date.startsWith(k)).reduce((a,x)=>a+x.amount,0);const p=s/lim;if(p>=.8)out.push({c,s,lim,p})}return out.sort((a,b)=>b.p-a.p)};
+const run=()=>{const m=_M();if(!m)return;const L=calc(),k=m.NOW();
+ let pk=0;for(const l of L){const lv=l.p>=1?100:80,key='mhLim-'+k+'-'+l.c,old=+localStorage.getItem(key)||0;if(lv>old){localStorage.setItem(key,lv);if(!first){const c=m.CAT[l.c]||m.CAT.otros;if(!pk++)_peek('scratch');m.toast(lv===100?`🙈 Os habéis pasado en ${c.n}: ${m.eur0(l.s)} de ${m.eur0(l.lim)}`:`🐒 Ojo: lleváis el ${Math.round(l.p*100)} % de ${c.n} (${m.eur0(l.s)} de ${m.eur0(l.lim)})`)}}}
+ first=false;const hid=localStorage.getItem('mhLimHide-'+k)==='1';if(!L.length||hid||m.key!==k){card.hidden=true;return}
+ const sig=JSON.stringify(L.map(l=>[l.c,Math.round(l.s)]));if(card.dataset.sg===sig&&!card.hidden)return;card.dataset.sg=sig;
+ card.innerHTML=`<div class="lmH"><b>🐒 Coco vigila el mes</b><button type="button" class="lmX" aria-label="Ocultar">×</button></div>${L.slice(0,3).map(l=>{const c=m.CAT[l.c]||m.CAT.otros;const p=Math.min(1,l.p);return`<div class="lmR"><span class="lmE">${c.e}</span><div><div class="lmT"><span>${c.n}</span><b class="n2">${m.eur0(l.s)} <small>de ${m.eur0(l.lim)}</small></b></div><div class="lmB${l.p>=1?' over':''}"><i style="--w:${p*100}%"></i></div><small class="lmS">${l.p>=1?'Os habéis pasado '+m.eur0(l.s-l.lim):'Os quedan '+m.eur0(l.lim-l.s)+' para lo que pensabais'}</small></div></div>`}).join('')}<small class="lmF">Según lo que pusisteis en Plan › Repartir el mes. Es solo una guía.</small>`;card.hidden=false};
+card.addEventListener('click',e=>{if(e.target.closest('.lmX')){const m=_M();localStorage.setItem('mhLimHide-'+m.NOW(),'1');card.hidden=true}});
+setInterval(run,1500);setTimeout(run,1000);window.__limCalc=calc;})();
