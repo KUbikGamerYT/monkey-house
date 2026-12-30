@@ -1,0 +1,29 @@
+
+// ===== El ahorro, protagonista en Inicio =====
+(()=>{const ini=document.querySelector('.view[data-v="inicio"]');const mb=document.getElementById('metaBox');if(!ini||!mb)return;
+// meta: lo grande es lo que vais a ahorrar
+const meta=()=>{if(mb.querySelector('.mvBig'))return;const g=mb.querySelector('.metaTop .g'),k=mb.querySelector('.metaTop .k'),fb=mb.querySelector('.mfoot b'),ch=mb.querySelector('.mchip');if(!g||!fb)return;
+ const mo=(k&&k.textContent.replace(/^Meta de ahorro de\s*/i,''))||'';const pc=(mb.querySelector('.mfoot span:last-child')||{}).textContent||'';
+ const d=document.createElement('div');d.className='mvBig';d.innerHTML=`<small>🍌 ${mo?'Vais a ahorrar en '+mo:'Vais a ahorrar este mes'}</small><b class="n2">${fb.textContent}</b><div class="mvSub"><span>Meta ${g.textContent}${pc?' · '+pc:''}</span>${ch?ch.outerHTML:''}</div>`;mb.prepend(d)};
+new MutationObserver(meta).observe(mb,{childList:true});meta();
+// orden y "más del mes"
+const det=document.createElement('details');det.className='iniMore';det.open=localStorage.getItem('mhIniMore')==='1';
+det.innerHTML='<summary><span><b>Más del mes</b><small>Gastos, retos, hucha y cuentas claras</small></span><i>›</i></summary><div class="imIn"></div>';
+det.addEventListener('toggle',()=>localStorage.setItem('mhIniMore',det.open?'1':'0'));
+const order=()=>{const q=s=>ini.querySelector(s);const hero=q('.heroCard');if(!hero)return;
+ hero.before(mb);const after=[q('.sumCard'),q('.billNag'),q('.limNag')].filter(Boolean);let ref=hero;for(const e of after){ref.after(e);ref=e}
+ ref.after(det);const box=det.querySelector('.imIn');[q('.pieCard'),q('.retCard'),q('#saveRow'),q('#pp'),q('.ccNew')].filter(Boolean).forEach(e=>{if(e.parentNode!==box)box.appendChild(e)})};
+setTimeout(order,0);setTimeout(order,1500);})();
+
+// ===== Deseos: lo que os cuesta en ahorro =====
+(()=>{const ul=document.getElementById('wishes');if(!ul)return;
+const fix=()=>{const m=window.__mh;if(!m)return;let s;try{s=m.month(m.key)}catch(e){return}const libre=Math.max(0,s.avail||0);
+ ul.querySelectorAll('li').forEach(li=>{const wt=li.querySelector('.wt');const sm=li.querySelector('.wPr small');if(!wt||!sm||sm.dataset.ah)return;sm.dataset.ah=1;
+  const it=(m.deseos||[]).find(x=>x.id===wt.dataset.wfill);const price=it?+it.price||0:0;if(!(price>0))return;
+  const ch=li.querySelector('.s .chip');if(ch)ch.remove();const s2=li.querySelector('.s');if(s2)s2.innerHTML=s2.innerHTML.replace(/\s*·\s*$/,'');
+  if(price<=libre)sm.innerHTML=`Si lo compráis este mes: <b>−${m.eur0(price/2)} de ahorro</b>`;
+  else sm.innerHTML=sm.innerHTML.replace(/^Faltan/,'Este mes no llega: faltan')});
+ const W=(m.deseos||[]).filter(x=>!x.done&&!x.bought&&+x.price>0);const tot=W.reduce((a,x)=>a+(+x.price),0);let h=ul.parentNode.querySelector('.wTot');
+ if(W.length>1){if(!h){h=document.createElement('div');h.className='wTot';ul.before(h)}h.innerHTML=`Todo junto: <b>${m.eur0(tot)}</b> · ${tot<=libre?`os quitaría <b>${m.eur0(tot/2)}</b> de ahorro este mes`:`más de lo que os queda libre (${m.eur0(libre)})`}`}else if(h)h.remove()};
+const mo=new MutationObserver(()=>setTimeout(fix,50));mo.observe(ul,{childList:true,subtree:true});setTimeout(fix,1600);setInterval(fix,3000);
+const p=ul.parentNode.querySelector('.hint');if(p&&/mono os dice/.test(p.textContent))p.textContent='Lo que os gustaría comprar, y lo que os costaría en ahorro.';})();
