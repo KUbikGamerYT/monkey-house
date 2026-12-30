@@ -64,3 +64,27 @@ const deco=()=>{sr.classList.add('hucha');if(!sr.querySelector('.hhd')){}
  if(!sr.querySelector('.hhd')){const h=document.createElement('div');h.className='hhd';h.innerHTML='<b>Vuestra hucha</b>';sr.prepend(h)}};
 const mo=new MutationObserver(()=>{mo.disconnect();deco();mo.observe(sr,{childList:true})});deco();mo.observe(sr,{childList:true});
 })();
+// Ajustes de la casa con otra cara: vosotros (tarjetas por persona), cómo repartís (botones) y ahorro (filas con icono)
+(()=>{const $=id=>document.getElementById(id);const set=document.querySelector('#settings .set');if(!set||!$('n0'))return;
+const old=document.createElement('div');old.hidden=true;old.className='setOld';
+const take=id=>{const el=$(id);return el};
+const per=i=>`<div class="sP sP${i}"><div class="sPh"><span class="ccAv" id="sAv${i}">?</span><div class="sPn"></div></div>
+ <div class="sPr"><span>💶 Sueldo neto<small style="display:block;font-size:12.5px;color:var(--mut)">al mes</small></span><div class="sIn sS"></div></div>
+ <div class="sPr"><span>🎂 Cumpleaños</span><div class="sIn sB"></div></div></div>`;
+const seg=(id,t,sub)=>`<div class="sSeg" data-for="${id}"><div class="sSt"><b>${t}</b><small>${sub}</small></div><div class="seg"><button type="button" data-v="igual">A medias</button><button type="button" data-v="prop">Según sueldo</button></div></div>`;
+const row=(ic,t,sub,cls)=>`<div class="sRow ${cls}"><i>${ic}</i><span>${t}<small>${sub}</small></span><div class="sIn sNum"></div></div>`;
+const wrap=document.createElement('div');wrap.className='setNew';
+wrap.innerHTML=`<h3 class="sH">Vosotros</h3><div class="sPs">${per(0)}${per(1)}</div>
+<h3 class="sH">Cómo repartís</h3><div class="sGrp">${seg('splitF','Fijos de la casa','alquiler, luz, agua, fibra')}${seg('split','Súper y gastos comunes','lo que apuntáis para los dos')}</div>
+<h3 class="sH">Ahorro</h3><div class="sGrp">${row('🎯','Meta de ahorro','al mes, entre los dos','r-meta')}${row('🔒','Colchón','para emergencias, intocable','r-cush')}${row('🛒','Súper al mes','lo que calculáis al empezar','r-sup')}</div>`;
+set.before(wrap);set.append(old);set.classList.add('setHidden');
+[0,1].forEach(i=>{const P=wrap.querySelector('.sP'+i);const n=take('n'+i);n.placeholder='Nombre';n.classList.add('sName');P.querySelector('.sPn').append(n);
+ const s=take('s'+i);s.placeholder='0';s.inputMode='decimal';P.querySelector('.sS').append(s,Object.assign(document.createElement('em'),{textContent:'€'}));
+ const c=take('cu'+i);if(c)P.querySelector('.sB').append(c);
+ const av=$('sAv'+i);const up=()=>{av.textContent=(n.value||'?').trim().charAt(0).toUpperCase()||'?'};n.addEventListener('input',up);up();setInterval(up,1500)});
+[['r-meta','metaA'],['r-cush','cush'],['r-sup','supE']].forEach(([c,id])=>{const el=take(id);if(!el)return;el.inputMode='decimal';el.placeholder='0';wrap.querySelector('.'+c+' .sNum').append(el,Object.assign(document.createElement('em'),{textContent:'€'}))});
+wrap.querySelectorAll('.sSeg').forEach(g=>{const sel=$(g.dataset.for);const bs=g.querySelectorAll('button');const sync=()=>bs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===sel.value)));
+ bs.forEach(b=>b.onclick=()=>{sel.value=b.dataset.v;sel.dispatchEvent(new Event('change',{bubbles:true}));sync()});sync();setInterval(sync,1500)});
+[...set.children].forEach(ch=>{if(ch!==old)old.append(ch)});
+const sv=$('saveSet'),lo=$('logout');if(sv){sv.classList.add('wide');const r=sv.closest('.row');if(r)r.classList.add('sSave')}
+})();

@@ -74,3 +74,48 @@ html.lt .saveRow.hucha .h-col b{color:#5b3fd0!important}
 html.lt .pc2 .pDet[open]{background:rgba(0,0,0,.04)}
 html.lt .pc2 .pDet p{border-top-color:rgba(0,0,0,.07)}
 html.lt .pc2 .pDet p.q{border-top-color:rgba(0,0,0,.18)!important}
+/* Ajustes de la casa, cara nueva */
+.set.setHidden{display:none!important}
+.setNew{display:grid;gap:10px;margin-top:6px}
+.setNew .sH{font-size:13px!important;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:14px 4px 0!important}
+.setNew .sH:first-child{margin-top:4px!important}
+.sPs{display:grid;gap:12px}
+.sP{padding:16px;border-radius:22px;background:rgba(255,255,255,.05);display:grid;gap:4px}
+.sPh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sP .ccAv{width:46px;height:46px;font-size:19px;flex:none;transition:transform .3s}
+.sP1 .ccAv{background:linear-gradient(145deg,#d8c8ff,#9a7cf0);color:#1a1030}
+.sPn{flex:1;min-width:0}
+.setNew input.sName{all:unset;box-sizing:border-box;width:100%;font:700 21px/1.2 ui-rounded,-apple-system,system-ui,sans-serif;color:var(--ink);padding:6px 0;border-bottom:1.5px solid transparent;transition:border-color .2s}
+.setNew input.sName:focus{border-bottom-color:var(--money)}
+.sPr,.sRow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-top:1px solid rgba(255,255,255,.06)}
+.sPr>span{font-size:15px;color:var(--ink)}
+.sIn{display:flex;align-items:center;gap:4px;flex:none}
+.sIn input{all:unset;box-sizing:border-box;text-align:right;font:600 17px/1 ui-rounded,-apple-system,system-ui,sans-serif;color:var(--ink);width:6.5em;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.07);transition:box-shadow .2s}
+.sIn input:focus{box-shadow:0 0 0 2px var(--money)}
+.sIn em{font-style:normal;color:var(--mut);font-weight:600}
+.sIn input[type=date]{width:auto;min-width:8.5em;font-size:15px;-webkit-appearance:none;appearance:none}
+.sGrp{border-radius:22px;background:rgba(255,255,255,.05);padding:4px 16px}
+.sGrp>*:first-child{border-top:0!important}
+.sSeg{display:grid;gap:10px;padding:14px 0;border-top:1px solid rgba(255,255,255,.06)}
+.sSt b{display:block;font-size:15px;color:var(--ink);font-weight:600}
+.sSt small,.sRow small{display:block;font-size:12.5px;color:var(--mut);font-weight:400;margin-top:1px}
+.sSeg .seg{display:flex;width:100%}
+.sSeg .seg button{flex:1 1 0}
+.sRow i{font-style:normal;width:34px;height:34px;flex:none;border-radius:11px;display:grid;place-items:center;font-size:17px;background:rgba(255,255,255,.07)}
+.sRow>span{flex:1;min-width:0;font-size:15px;color:var(--ink)}
+.sRow{padding:8px 0}
+.sSave{display:grid!important;gap:6px;margin-top:22px!important}
+.sSave #logout{all:unset;cursor:pointer;text-align:center;padding:10px;color:var(--mut);font-size:14px}
+html.lt .sP,html.lt .sGrp{background:#f4f2f7}
+html.lt .sPr,html.lt .sRow,html.lt .sSeg{border-top-color:rgba(0,0,0,.07)}
+html.lt .sIn input,html.lt .sRow i{background:rgba(0,0,0,.05)}
+.setNew input.sName{background:transparent!important;border:0!important;border-bottom:1.5px solid transparent!important;box-shadow:none!important;border-radius:0!important;min-height:0!important;padding:6px 0!important;font:700 21px/1.2 ui-rounded,-apple-system,system-ui,sans-serif!important}
+.setNew input.sName:focus{border-bottom-color:var(--money)!important}
+.sIn input{width:5.4em!important;min-height:0!important;padding:9px 10px!important;border:0!important;border-radius:12px!important;background:rgba(255,255,255,.07)!important;box-shadow:none!important;font:600 17px/1 ui-rounded,-apple-system,system-ui,sans-serif!important;text-align:right!important}
+.sIn input:focus{box-shadow:0 0 0 2px var(--money)!important}
+.sIn input[type=date]{width:auto!important;min-width:0!important;max-width:9.5em!important;font-size:15px!important;text-align:center!important}
+html.lt .sIn input{background:rgba(0,0,0,.05)!important}
+.sPr>span,.sRow>span{line-height:1.25}
+#settings .setNew~h3.st{font-size:13px!important;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:24px 4px 4px!important}
+#settings .setNew~h3.st+.hint{font-size:13px;margin:0 4px 10px}
+html.lt .fx2.add .fxIc{background:var(--money)!important;color:#fff}
