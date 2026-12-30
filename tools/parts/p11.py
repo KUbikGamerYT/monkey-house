@@ -10,3 +10,9 @@ rep("""<input type="month" data-fxh="${i}" value="${esc(f.hasta||'')}" aria-labe
 rep("Si un fijo se acaba, pon su último mes.","Si uno se acaba (un préstamo, por ejemplo), pon su último mes; si se paga siempre, deja esa casilla vacía.")
 rep("function renderFixed(){","document.addEventListener('click',e=>{const c=e.target.closest('.fxClr');if(c){e.stopPropagation();e.preventDefault();delete draftFixed[+c.dataset.fxc].hasta;renderFixed();return}const b=e.target.closest('.fxDel');if(b&&!b.classList.contains('arm')){e.stopPropagation();e.preventDefault();b.classList.add('arm');b.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{if(b.isConnected){b.classList.remove('arm');b.textContent='Borrar gasto'}},3500)}},true);\nfunction renderFixed(){")
 rep("if(e.target.value)draftFixed[+h].hasta=e.target.value;else delete draftFixed[+h].hasta}});","if(e.target.value)draftFixed[+h].hasta=e.target.value;else delete draftFixed[+h].hasta;renderFixed()}});")
+rep('placeholder="Compra en el Dia"','placeholder="¿En qué? (opcional)"')
+rep('<span>${esc(n)} · <span class="num">${eur0(parts[i])}</span></span>','<span>${esc(n)} <span class="num">${eur0(parts[i])}</span></span>')
+rep(":'Marcar como hecho'}</button>",":'Marcar hecho'}</button>")
+# Gastos fijos sencillos: lista limpia y hoja para añadir/editar
+rep("function renderFixed(){","//FX2\n"+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/fx2.js').read()+"\nfunction renderFixed(){return renderFixed2();}function renderFixedOld(){")
+rep("Los de la casa se reparten; los personales (un préstamo, el móvil) los paga cada uno. Si uno se acaba (un préstamo, por ejemplo), pon su último mes; si se paga siempre, deja esa casilla vacía. Los que varían (luz, agua) usan la media de los últimos recibos reales.","Toca uno para cambiarlo. Los de la casa se reparten; los personales los paga cada uno. Los que varían (luz, agua) cuentan con la media de los recibos.")

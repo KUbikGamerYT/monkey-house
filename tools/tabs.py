@@ -317,7 +317,7 @@ body.apOpen .tabbar{transform:translate(-50%,140%);opacity:0}
 .press{transition:transform .15s}.press:active{transform:scale(.97)}
 '''
 import sys;sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'');from light import light_css
-CSS=CSS+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css7.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css8.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css9.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css10.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css11.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css12.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css13.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css13b.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css14.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css15.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css16.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css17.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css18.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css19.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css20.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/lightbase.txt').read()+light_css(CSS)
+CSS=CSS+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css7.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css8.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css9.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css10.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css11.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css12.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css13.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css13b.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css14.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css15.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css16.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css17.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css18.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css19.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css20.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css21.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/css22.txt').read()+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/lightbase.txt').read()+light_css(CSS)
 s=s.replace('</style>',CSS+'</style>'+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/themehead.txt').read(),1)
 JS=r'''<script>
 (()=>{const $=id=>document.getElementById(id);
@@ -926,9 +926,9 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
  const perchDown=()=>{perch=0;stopAll();const fin=()=>{mini.classList.remove('top')};
   if(heroInView()){jump(X,Y,1,0,0,1,()=>{av.style.visibility='';show(false);fin();state='off';sync()},60,heroBox)}
   else{const tx=tabX();jump(X,Y,1,tx,baseY(),1,()=>{fin();state='idle';sync()},50,()=>({x:tabX(),y:baseY(),s:1}))}};
- const sync=()=>{if(apIs()){mini.classList.remove('hid');if(!perch)perchUp();return}if(perch){mini.classList.remove('hid');perchDown();return}
+ const sync=()=>{if(peekOn)return;if(perch){mini.classList.remove('hid');perchDown();return}
   if(sheetOpen()){mini.classList.add('hid');return}mini.classList.remove('hid');if(av&&onInicio()&&state!=='off')av.style.visibility='hidden';
-  const want=!onInicio()||!seen;
+  const want=peekOn;
   if(want&&state==='off'){if(onInicio()&&av&&avSvg())goDown();else dropIn();return}
   if(!want&&state!=='off'){if(onInicio()&&av)goUp();else{stopAll();show(false);state='off'}return}
   if(want&&(state==='idle'||state==='walk'))walkTo(tabX())};
@@ -936,7 +936,7 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
  let lv=(document.querySelector('.view.on')||{}).dataset?.v;
  new MutationObserver(()=>{const v=(document.querySelector('.view.on')||{}).dataset?.v;if(v!==lv){const from=lv;lv=v;tabT=performance.now();if(window.__cocoZ)window.__cocoMini.setZ(false);const heroWasThere=SOFT&&from==='inicio'&&state==='off'&&heroPos&&heroPos.y>-40;if(av&&v!=='inicio')av.style.visibility='';if(state==='jump'){stopAll();place(tabX(),baseY());clearP();state='idle';if(!onInicio())av.style.visibility=''}
    if(onInicio()&&state!=='off'){seen=false;if(av)av.style.visibility='hidden';setTimeout(()=>{const r=av.getBoundingClientRect();seen=r.top>=0&&r.bottom<=innerHeight;if(SOFT&&seen&&!apIs()&&!sheetOpen()&&(state==='idle'||state==='walk'))softUp(()=>{av.style.visibility='';show(false);state='off';sync()});else sync()},80)}
-   else if(!onInicio()&&heroWasThere&&!apIs()&&!sheetOpen())softDown(()=>sync());else sync()}}).observe(document.querySelector('.views'),{subtree:true,attributes:true,attributeFilter:['class']});
+   else sync()}}).observe(document.querySelector('.views'),{subtree:true,attributes:true,attributeFilter:['class']});
  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
  document.querySelectorAll('.msheet').forEach(s=>new MutationObserver(sync).observe(s,{attributes:true,attributeFilter:['class']}));
  addEventListener('resize',()=>{if(state==='idle')place(tabX(),baseY())});
@@ -989,7 +989,13 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
  addEventListener('pointerup',dEnd);addEventListener('pointercancel',dEnd);
  // reaccionar a lo que apuntáis (cuando ya ha aterrizado)
  const settled=(fn,n=0)=>{if((state==='idle'||state==='off')&&eng.mode==='idle'||n>40)fn();else setTimeout(()=>settled(fn,n+1),100)};
- window.__cocoCheer=x=>{const g=!x?'clap':x.kind!=='gasto'?'joy':x.amount>=100?'shock':x.amount<15?'nod':'clap';settled(()=>{const mi=state==='idle'&&mini.classList.contains('on'),G=mi?eng:hG;if(zz)setZ(false);if(g==='shock')cls('wide',900);if(g==='joy')cls('happy',1200);if(g==='clap'&&!mi){gesture(hG,'hop');setTimeout(()=>gesture(hG,'clap'),900)}else gesture(G,g);go();hgo()})};
+ let peekOn=false,peekBusy=false,peekTm=0;
+ const peek=g=>{if(peekOn||sheetOpen())return;peekOn=peekBusy=true;stopAll();paint();const x=Math.round(innerWidth-W-22);show(true);if(onInicio()&&av)av.style.visibility='';
+  jump(x,innerHeight+24,1,x,baseY(),1,()=>{state='idle';peekBusy=false;if(g==='joy')cls('happy',1200);if(g==='shock')cls('wide',900);gesture(eng,g==='clap'?'clap':g);go();
+   clearTimeout(peekTm);const bye=()=>{if(state!=='idle'){peekTm=setTimeout(bye,800);return}peekBusy=true;stopAll();jump(X,Y,1,X,innerHeight+40,1,()=>{show(false);state='off';peekOn=peekBusy=false;sync()},26)};peekTm=setTimeout(bye,2800)},34)};
+ window.__cocoPeek=peek;
+ {const _cf=window.__confetti;if(_cf)window.__confetti=()=>{_cf();window.__cocoCheer({kind:'meta'})}}
+ window.__cocoCheer=x=>{const g=!x?'clap':x.kind!=='gasto'?'joy':x.amount>=100?'shock':x.amount<15?'nod':'clap';settled(()=>{if(!heroInView()){if(zz)setZ(false);peek(g);return}const mi=false,G=hG;if(zz)setZ(false);if(g==='shock')cls('wide',900);if(g==='joy')cls('happy',1200);if(g==='clap'&&!mi){gesture(hG,'hop');setTimeout(()=>gesture(hG,'clap'),900)}else gesture(G,g);go();hgo()})};
  setTimeout(()=>{if(!RM.matches){gesture(hG,'wave2');hgo()}},900);
  // se duerme si nadie le toca un rato (antes si es de noche); se despierta cuando le tocáis (bostezo y estirón)
  let zz=false,lastAct=performance.now();const night=()=>{const h=new Date().getHours();return h>=23||h<7};
@@ -1119,6 +1125,7 @@ document.querySelectorAll('.sv,.pp>div').forEach(e=>e.classList.add('press'));
 i=s.rfind('</body>')
 if i<0: s=s+JS
 else: s=s[:i]+JS+s[i:]
+_j21='<script>'+open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/parts/js21.txt').read()+'</script>';_i=s.rfind('</body>');s=s+_j21 if _i<0 else s[:_i]+_j21+s[_i:]
 import datetime as _dt
 _v=(_dt.datetime.utcnow()+_dt.timedelta(hours=1)).strftime('%d/%m %H:%M')
 s=s.replace("<h2>Aspecto</h2>","<h2>Aspecto <small style=\\\"font-weight:500;font-size:12px;opacity:.55;margin-left:6px\\\">versión "+_v+"</small></h2>",1)

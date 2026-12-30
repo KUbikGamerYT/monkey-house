@@ -1,0 +1,32 @@
+// Cuentas claras con otra estética: deuda arriba, transferencias en tarjetas, barra por persona y detalle plegable
+(()=>{const $=id=>document.getElementById(id);const owe=$('owe'),per=$('per'),ap=$('aport');if(!owe||!per)return;
+const card=owe.closest('.card');card.classList.add('ccNew');
+const hint=$('splitHint'),bal=$('bal'),st=$('settle'),sr=st&&st.closest('.row');
+const top=document.createElement('div');top.className='ccTop';owe.before(top);top.append(owe);if(sr)top.append(sr);
+const h2=card.querySelector('h2');if(h2)h2.after(top);
+const how=document.createElement('details');how.className='ccHow';how.innerHTML='<summary>¿Cómo se reparte?</summary>';hint.before(how);how.append(hint);
+const num=t=>{t=(t||'').replace(/\s|€/g,'').replace(/−/g,'-').replace(/\./g,'').replace(',','.');const v=parseFloat(t);return isNaN(v)?0:v};
+const COL=['#f472b6','#a78bfa','#60a5fa','#fb923c','#f87171'];
+let busy=false;
+const deco=()=>{if(busy)return;busy=true;try{
+ const t=owe.textContent||'';const m=t.match(/^(.+?) le debe (.+?) a (.+)$/);
+ top.classList.toggle('even',!m);
+ top.querySelector('.ccWho')?.remove();
+ const w=document.createElement('div');w.className='ccWho';
+ const ini=n=>`<span class="ccAv">${(n||'?').trim().charAt(0).toUpperCase()}</span>`;
+ w.innerHTML=m?`${ini(m[1])}<span class="ccArr"><i></i><b>${m[2]}</b></span>${ini(m[3])}`:'<span class="ccOk">✓</span>';
+ top.prepend(w);owe.dataset.t=m?`${m[1]} le debe a ${m[3]}`:t;
+ [...per.children].forEach(d=>{if(d.querySelector('.pbar'))return;const ps=[...d.querySelectorAll(':scope>p')];if(!ps.length)return;
+  const q=ps.find(p=>p.classList.contains('q')),items=ps.filter(p=>!p.classList.contains('q'));
+  const sueldo=num(items[0]?.lastElementChild?.textContent),quedaV=num(q?.lastElementChild?.textContent);
+  const h=d.querySelector('h3');if(h&&q){const s=document.createElement('div');s.className='pHead';h.before(s);s.append(h);const k=document.createElement('div');k.className='pQ';k.innerHTML=`<b class="num">${q.lastElementChild.textContent}</b><small>le quedan</small>`;s.append(k)}
+  if(sueldo>0){const bar=document.createElement('div');bar.className='pbar';const leg=document.createElement('div');leg.className='pleg';
+   items.slice(1).forEach((p,i)=>{const v=Math.abs(num(p.lastElementChild.textContent));if(!v)return;const L=p.firstElementChild.textContent,c=/^Sus fijos/.test(L)?COL[0]:/^Fijos/.test(L)?COL[1]:/^Súper/.test(L)?COL[2]:/previs/i.test(L)?COL[3]:COL[4];p.style.setProperty('--dot',c);p.classList.add('dot');bar.insertAdjacentHTML('beforeend',`<i style="flex:${v};background:${c}"></i>`)});
+   if(quedaV>0)bar.insertAdjacentHTML('beforeend',`<i style="flex:${quedaV};background:var(--money)"></i>`);
+   d.querySelector('.pHead').after(bar)}
+  const det=document.createElement('details');det.className='pDet';det.innerHTML='<summary>Ver el detalle</summary>';(d.querySelector('.pbar')||d.querySelector('.pHead')).after(det);ps.forEach(p=>det.append(p));
+ });
+}finally{busy=false}};
+const mo=new MutationObserver(()=>{mo.disconnect();deco();obs()});const obs=()=>{mo.observe(per,{childList:true});mo.observe(owe,{childList:true,characterData:true,subtree:true})};
+deco();obs();
+})();
