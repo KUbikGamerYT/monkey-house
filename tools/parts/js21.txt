@@ -30,3 +30,11 @@ const deco=()=>{if(busy)return;busy=true;try{
 const mo=new MutationObserver(()=>{mo.disconnect();deco();obs()});const obs=()=>{mo.observe(per,{childList:true});mo.observe(owe,{childList:true,characterData:true,subtree:true})};
 deco();obs();
 })();
+// Coco se asoma en momentos especiales: meta del mes cumplida (al cerrarse el mes) y cumpleaños
+(()=>{const onIni=()=>((document.querySelector('.view.on')||{}).dataset||{}).v==='inicio';const LS=localStorage;
+let t0=0,mDone=false;const tick=()=>{const m=window.__mh;if(!m||!m.cfg||m.demo||!window.__cocoCheer||!(m.cfg.salaries||[]).some(x=>x>0))return;if(!t0){t0=Date.now();return}if(Date.now()-t0<3500)return;
+ try{const now=m.NOW(),k=m.addM(now,-1),meta=+(m.cfg.metaAhorro??400)||0,key='mhMetaPeek-'+k;
+  if(!mDone&&meta>0&&k>=m.START()&&!LS.getItem(key)){mDone=true;const c=m.closeM(k);if(c&&c.ahorro>=meta){LS.setItem(key,'1');const ml=new Date(k+'-15').toLocaleDateString('es-ES',{month:'long'});m.toast&&m.toast('🎉 ¡Meta cumplida en '+ml+': '+m.eur0(c.ahorro)+' ahorrados!');window.__confetti?window.__confetti():window.__cocoCheer({kind:'meta'});return}}mDone=true}catch(e){mDone=true}
+ try{const lk=window.__cocoLook&&window.__cocoLook();const d=new Date(),dk='mhBdayPeek-'+d.toISOString().slice(0,10);
+  if(lk&&lk.bday&&!LS.getItem(dk)&&!onIni()&&!document.querySelector('.msheet.on')&&!document.body.classList.contains('apOpen')){LS.setItem(dk,'1');m.toast&&m.toast('🎂 ¡Feliz cumpleaños, '+lk.bday+'!');window.__cocoCheer({kind:'bday'})}}catch(e){}};
+setInterval(tick,1500)})();
