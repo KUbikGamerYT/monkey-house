@@ -1,5 +1,5 @@
 // confeti
-window.__confetti=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('div');c.className='cfx';const cols=['#ffc94d','#ff7f66','#8f7dff','#7ee0b5','#5b9dff','#ff6fa8'];
+window.__confetti=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('div');c.className='cfx';const cols=['#ffc94d','#ff7f66','#8f7dff','#ffd34d','#5b9dff','#ff6fa8'];
  for(let i=0;i<70;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];p.style.setProperty('--x',(Math.random()*160-80)+'px');p.style.setProperty('--r',(Math.random()*900-450)+'deg');p.style.setProperty('--d',(1.6+Math.random()*1.4)+'s');p.style.animationDelay=Math.random()*.35+'s';if(i%3===0){p.style.width='8px';p.style.height='8px';p.style.borderRadius='50%'}c.appendChild(p)}
  document.body.appendChild(c);setTimeout(()=>c.remove(),3600)};
 // inicio con el dinero primero + saludo

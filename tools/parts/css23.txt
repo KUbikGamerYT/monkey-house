@@ -40,3 +40,23 @@ html.lt .pcDone[aria-pressed=true]{background:rgba(0,113,227,.1)}
 html.lt .pcTot{background:linear-gradient(120deg,rgba(0,113,227,.1),rgba(255,179,92,.12))}
 .pcWrap .n2{font-variant-numeric:tabular-nums}
 .pcTot b{white-space:nowrap}
+/* hucha */
+.saveRow.hucha{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;padding:18px!important}
+.saveRow.hucha .hhd{grid-column:1/-1;font-size:19px;color:var(--ink);margin:0 2px -2px}
+.saveRow.hucha .sv{display:grid!important;grid-template-columns:1fr!important;align-content:start;gap:4px!important;padding:16px!important;border-radius:20px!important;background:rgba(255,255,255,.05)!important;border:0!important;position:relative;overflow:hidden}
+.saveRow.hucha .sv~.sv{border-top:0!important}
+.saveRow.hucha .sv .hic{font-style:normal;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:rgba(255,255,255,.07);margin-bottom:6px}
+.saveRow.hucha .sv span{font-size:13.5px!important;color:var(--mut)!important;grid-column:1!important}
+.saveRow.hucha .sv b{grid-column:1!important;grid-row:auto!important;text-align:left!important;font:700 26px/1.1 ui-rounded,-apple-system,system-ui,sans-serif!important;color:var(--ink)!important}
+.saveRow.hucha .sv small{grid-column:1!important;font-size:12px;color:var(--mut);line-height:1.3}
+.saveRow.hucha .h-aho{grid-column:1/-1;background:linear-gradient(135deg,rgba(255,211,77,.20),rgba(255,179,92,.08))!important}
+.saveRow.hucha .h-aho b{color:var(--money)!important;font-size:34px!important}
+.saveRow.hucha .h-aho .hic{background:rgba(255,211,77,.22)}
+.saveRow.hucha .h-col b{color:#c9b8ff!important}
+html.lt .saveRow.hucha .sv{background:#f4f2f7!important}
+html.lt .saveRow.hucha .h-aho{background:linear-gradient(135deg,rgba(0,113,227,.12),rgba(255,179,92,.10))!important}
+html.lt .saveRow.hucha .sv .hic{background:rgba(0,0,0,.05)}
+html.lt .saveRow.hucha .h-col b{color:#5b3fd0!important}
+.saveRow.hucha .sv[hidden]{display:none!important}
+.saveRow.hucha .sv small,.saveRow.hucha .sv span{margin:0!important;padding:0!important}
+.saveRow.hucha .sv.h-col:last-child{grid-column:1/-1}

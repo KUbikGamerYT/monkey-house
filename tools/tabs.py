@@ -41,7 +41,7 @@ exec(open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))
 CSS=r'''
 /* tabs noche */
 :root{color-scheme:dark;--bg:#0e0d14;--card:rgba(255,255,255,.055);--ink:#f4f1ea;--mut:#a29fb0;--line:rgba(255,255,255,.09);--soft:rgba(255,255,255,.07);
---money:#ffc94d;--mint:#ffc94d;--free:#7ee0b5;--sav:#8f7dff;--var:#ff7f66;--fix:#6e6a80;--cush:#3c3950;--res:#3c3950;--red:#ff6b5e;
+--money:#ffc94d;--mint:#ffc94d;--free:#ffd34d;--sav:#8f7dff;--var:#ff7f66;--fix:#6e6a80;--cush:#3c3950;--res:#3c3950;--red:#ff6b5e;
 --heroBg:transparent;--heroInk:#f4f1ea;--heroMut:#a29fb0;--photoBg:#1b1924;--deep:#0e0d14;--ease:cubic-bezier(.2,.8,.2,1)}
 html{background:#0e0d14}
 body{background:#0e0d14;color:var(--ink);padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))!important;min-height:100vh}
@@ -180,9 +180,9 @@ input,select{background:rgba(255,255,255,.06)!important;border:1px solid var(--l
 .metaTop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .metaTop .k{font-size:13px;color:var(--mut)}.metaTop .g{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
 .mchip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;font-size:13px;font-weight:650;white-space:nowrap}
-.mchip.ok{background:rgba(126,224,181,.14);color:var(--free)}.mchip.no{background:rgba(255,127,102,.14);color:var(--var)}
+.mchip.ok{background:rgba(255,211,77,.14);color:var(--free)}.mchip.no{background:rgba(255,127,102,.14);color:var(--var)}
 .mbar{position:relative;height:12px;border-radius:99px;background:rgba(255,255,255,.08);margin:16px 0 8px;overflow:hidden}
-.mbar i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,#8f7dff,#7ee0b5);transition:width 1s var(--ease)}
+.mbar i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,#8f7dff,#ffd34d);transition:width 1s var(--ease)}
 .mbar.no i{background:linear-gradient(90deg,#ff7f66,#ffc94d)}
 .mfoot{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}.mfoot b{color:var(--ink);font-weight:650}
 /* plan hub */
@@ -417,8 +417,8 @@ V.plan.appendChild(document.querySelector('.afford'));V.plan.appendChild(cardOf(
  const addMonthKey=(k,n)=>{const [y,m]=k.split('-').map(Number);const d=new Date(y,m-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
  const openRep=()=>{const d=window.__plan,h=window.__hub,m=window.__meta||[0];const [av,nk]=avg3();const base=h.inc-d.fix-h.prev-(m[0]||0);
   const w=document.createElement('div');w.className='rp';
-  w.innerHTML=`<div class="row2"><span>Entra</span><b class="num" style="color:var(--free)">${f0(h.inc)}</b></div><div class="row2"><span>Gastos fijos</span><b class="num" style="color:var(--var)">−${f0(d.fix)}</b></div>${h.prev?`<div class="row2"><span>Previsiones</span><b class="num" style="color:#8fb8ff">−${f0(h.prev)}</b></div>`:''}<div class="row2"><span>Meta de ahorro</span><b class="num" style="color:#b5a9ff">−${f0(m[0]||0)}</b></div><div class="tot wbox" id="rpTot" style="--wc:#7ee0b5"><i class="wv"></i><i class="wv b"></i><small>Para repartir</small><b class="num">${f0(base)}</b><small id="rpSt"></small></div><button class="ghost" type="button" id="rpAvg" style="width:100%;padding:13px">Usar la media de ${nk||3} meses</button>`+d.cats.map(c=>`<label class="ci wbox" style="--wc:${c.c}"><i class="wv"></i><i class="wv b"></i><span><b>${c.e} ${esc(c.n)}</b><small>Media ${f0(av[c.id]||0)}</small></span><input type="number" inputmode="decimal" min="0" step="5" data-rc="${c.id}" value="${d.reparto[c.id]??''}" placeholder="0"></label>`).join('')+`<button class="go" type="button" id="rpSave">Guardar</button>`;
-  const upd=()=>{const t=[...w.querySelectorAll('[data-rc]')].reduce((a,i)=>a+(+i.value||0),0),r=base-t;const ins=[...w.querySelectorAll('[data-rc]')],mx=Math.max(1,...ins.map(i=>+i.value||0));ins.forEach(i=>i.closest('.ci').style.setProperty('--lv',(+i.value||0)/mx*85));const tb=w.querySelector('#rpTot');tb.style.setProperty('--lv',base>0?Math.max(0,Math.min(100,r/base*100)):0);tb.style.setProperty('--wc',r<-0.5?'#ff6b5e':'#7ee0b5');w.querySelector('#rpSt').textContent=Math.abs(r)<1?'Todo repartido':r>0?`Quedan ${f0(r)} sin repartir`:`Os pasáis ${f0(-r)}`};
+  w.innerHTML=`<div class="row2"><span>Entra</span><b class="num" style="color:var(--free)">${f0(h.inc)}</b></div><div class="row2"><span>Gastos fijos</span><b class="num" style="color:var(--var)">−${f0(d.fix)}</b></div>${h.prev?`<div class="row2"><span>Previsiones</span><b class="num" style="color:#8fb8ff">−${f0(h.prev)}</b></div>`:''}<div class="row2"><span>Meta de ahorro</span><b class="num" style="color:#b5a9ff">−${f0(m[0]||0)}</b></div><div class="tot wbox" id="rpTot" style="--wc:#ffd34d"><i class="wv"></i><i class="wv b"></i><small>Para repartir</small><b class="num">${f0(base)}</b><small id="rpSt"></small></div><button class="ghost" type="button" id="rpAvg" style="width:100%;padding:13px">Usar la media de ${nk||3} meses</button>`+d.cats.map(c=>`<label class="ci wbox" style="--wc:${c.c}"><i class="wv"></i><i class="wv b"></i><span><b>${c.e} ${esc(c.n)}</b><small>Media ${f0(av[c.id]||0)}</small></span><input type="number" inputmode="decimal" min="0" step="5" data-rc="${c.id}" value="${d.reparto[c.id]??''}" placeholder="0"></label>`).join('')+`<button class="go" type="button" id="rpSave">Guardar</button>`;
+  const upd=()=>{const t=[...w.querySelectorAll('[data-rc]')].reduce((a,i)=>a+(+i.value||0),0),r=base-t;const ins=[...w.querySelectorAll('[data-rc]')],mx=Math.max(1,...ins.map(i=>+i.value||0));ins.forEach(i=>i.closest('.ci').style.setProperty('--lv',(+i.value||0)/mx*85));const tb=w.querySelector('#rpTot');tb.style.setProperty('--lv',base>0?Math.max(0,Math.min(100,r/base*100)):0);tb.style.setProperty('--wc',r<-0.5?'#ff6b5e':'#ffd34d');w.querySelector('#rpSt').textContent=Math.abs(r)<1?'Todo repartido':r>0?`Quedan ${f0(r)} sin repartir`:`Os pasáis ${f0(-r)}`};
   w.addEventListener('input',upd);w.querySelector('#rpAvg').onclick=()=>{w.querySelectorAll('[data-rc]').forEach(i=>{const v=Math.round((av[i.dataset.rc]||0)/5)*5;i.value=v||''});upd()};
   w.querySelector('#rpSave').onclick=async()=>{const rp={};w.querySelectorAll('[data-rc]').forEach(i=>{const v=+i.value||0;if(v>0)rp[i.dataset.rc]=v});const ok=await window.__saveCfg({reparto:rp});if(ok!==false)shClose()};
   upd();shOpen('Repartir el mes',w)};
@@ -616,7 +616,7 @@ const mhSure=(b,txt,fn)=>{if(b.classList.contains('sure')){fn();return}b.classLi
  at.addEventListener('click',e=>{e.stopPropagation();load();window.__sh[0]('Con amigos',listView())});
  const prev=window.__renderSum;window.__renderSum=()=>{prev&&prev();load()};load();}
 // confeti
-window.__confetti=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('div');c.className='cfx';const cols=['#ffc94d','#ff7f66','#8f7dff','#7ee0b5','#5b9dff','#ff6fa8'];
+window.__confetti=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('div');c.className='cfx';const cols=['#ffc94d','#ff7f66','#8f7dff','#ffd34d','#5b9dff','#ff6fa8'];
  for(let i=0;i<70;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];p.style.setProperty('--x',(Math.random()*160-80)+'px');p.style.setProperty('--r',(Math.random()*900-450)+'deg');p.style.setProperty('--d',(1.6+Math.random()*1.4)+'s');p.style.animationDelay=Math.random()*.35+'s';if(i%3===0){p.style.width='8px';p.style.height='8px';p.style.borderRadius='50%'}c.appendChild(p)}
  document.body.appendChild(c);setTimeout(()=>c.remove(),3600)};
 // inicio con el dinero primero + saludo

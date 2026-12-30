@@ -52,3 +52,15 @@ let t0=0,mDone=false;const tick=()=>{const m=window.__mh;if(!m||!m.cfg||m.demo||
  try{const lk=window.__cocoLook&&window.__cocoLook();const d=new Date(),dk='mhBdayPeek-'+d.toISOString().slice(0,10);
   if(lk&&lk.bday&&!LS.getItem(dk)&&!onIni()&&!document.querySelector('.msheet.on')&&!document.body.classList.contains('apOpen')){LS.setItem(dk,'1');m.toast&&m.toast('🎂 ¡Feliz cumpleaños, '+lk.bday+'!');window.__cocoCheer({kind:'bday'})}}catch(e){}};
 setInterval(tick,1500)})();
+// Ahorro: la hucha en baldosas con icono, en vez de filas sueltas
+(()=>{const sr=document.getElementById('saveRow');if(!sr)return;
+const MAP=[[/^Ahorro variable total|^Ahorro variable/,'aho','🍌','Ahorrado hasta ahora'],[/^Colch/,'col','🔒','Colchón'],[/^A previsiones/,'prv','🗓️','Previsiones'],[/^Ahorro variable de|^Ahorro de/,'mes','🐷',null]];
+const deco=()=>{sr.classList.add('hucha');if(!sr.querySelector('.hhd')){}
+ sr.querySelectorAll('.sv').forEach(sv=>{if(sv.dataset.d)return;const sp=sv.querySelector('span');if(!sp)return;const t=sp.textContent.trim();const m=MAP.find(x=>x[0].test(t));if(!m)return;sv.dataset.d=1;sv.classList.add('h-'+m[1]);
+  const ic=document.createElement('i');ic.className='hic';ic.textContent=m[2];sv.prepend(ic);if(m[3])sp.textContent=m[3];
+  const sm=sv.querySelector('small');if(m[1]==='col'){if(sm)sm.textContent='para emergencias, no se toca'}
+  if(m[1]==='aho'){const v=sv.querySelector('b')?.textContent||'';let s=sm;if(!s){s=document.createElement('small');sv.append(s)}s.textContent=/^0\s?€/.test(v.trim())?'empieza a sumar en enero':'la mitad de lo que os sobra cada mes'}
+  if(m[1]==='prv'&&sm)sm.textContent='este mes, a otra cuenta'});
+ if(!sr.querySelector('.hhd')){const h=document.createElement('div');h.className='hhd';h.innerHTML='<b>Vuestra hucha</b>';sr.prepend(h)}};
+const mo=new MutationObserver(()=>{mo.disconnect();deco();mo.observe(sr,{childList:true})});deco();mo.observe(sr,{childList:true});
+})();
