@@ -60,3 +60,17 @@ html.lt .saveRow.hucha .h-col b{color:#5b3fd0!important}
 .saveRow.hucha .sv[hidden]{display:none!important}
 .saveRow.hucha .sv small,.saveRow.hucha .sv span{margin:0!important;padding:0!important}
 .saveRow.hucha .sv.h-col:last-child{grid-column:1/-1}
+/* detalle por persona, tipo ticket */
+.pc2 .pDet[open]{background:rgba(0,0,0,.18);border-radius:16px;padding:12px 14px 6px;margin-top:2px}
+.pc2 .pDet[open] summary{padding-bottom:6px}
+.pc2 .pDet p{display:flex!important;justify-content:space-between;align-items:baseline;gap:12px;margin:0!important;padding:9px 0!important;font-size:14px!important;color:var(--mut)!important;border-top:1px solid rgba(255,255,255,.06)}
+.pc2 .pDet p span:last-child{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);white-space:nowrap}
+.pc2 .pDet p.q{border-top:1px dashed rgba(255,255,255,.18)!important;margin-top:2px!important;padding-top:11px!important;font-size:15px!important;font-weight:700;color:var(--ink)!important}
+.pc2 .pDet p.q span:last-child{color:var(--money);font-size:16px}
+.pc2 .pDet p:not(.q) span:last-child:not(:first-child){color:var(--ink)}
+.pc2 .pDet[open]>p{animation:pdIn .35s both}
+.pc2 .pDet[open]>p:nth-of-type(2){animation-delay:.04s}.pc2 .pDet[open]>p:nth-of-type(3){animation-delay:.08s}.pc2 .pDet[open]>p:nth-of-type(4){animation-delay:.12s}.pc2 .pDet[open]>p:nth-of-type(5){animation-delay:.16s}.pc2 .pDet[open]>p:nth-of-type(6){animation-delay:.2s}
+@keyframes pdIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+html.lt .pc2 .pDet[open]{background:rgba(0,0,0,.04)}
+html.lt .pc2 .pDet p{border-top-color:rgba(0,0,0,.07)}
+html.lt .pc2 .pDet p.q{border-top-color:rgba(0,0,0,.18)!important}

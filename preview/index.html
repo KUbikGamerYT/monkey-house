@@ -1288,6 +1288,20 @@ html.lt .saveRow.hucha .h-col b{color:#5b3fd0!important}
 .saveRow.hucha .sv[hidden]{display:none!important}
 .saveRow.hucha .sv small,.saveRow.hucha .sv span{margin:0!important;padding:0!important}
 .saveRow.hucha .sv.h-col:last-child{grid-column:1/-1}
+/* detalle por persona, tipo ticket */
+.pc2 .pDet[open]{background:rgba(0,0,0,.18);border-radius:16px;padding:12px 14px 6px;margin-top:2px}
+.pc2 .pDet[open] summary{padding-bottom:6px}
+.pc2 .pDet p{display:flex!important;justify-content:space-between;align-items:baseline;gap:12px;margin:0!important;padding:9px 0!important;font-size:14px!important;color:var(--mut)!important;border-top:1px solid rgba(255,255,255,.06)}
+.pc2 .pDet p span:last-child{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);white-space:nowrap}
+.pc2 .pDet p.q{border-top:1px dashed rgba(255,255,255,.18)!important;margin-top:2px!important;padding-top:11px!important;font-size:15px!important;font-weight:700;color:var(--ink)!important}
+.pc2 .pDet p.q span:last-child{color:var(--money);font-size:16px}
+.pc2 .pDet p:not(.q) span:last-child:not(:first-child){color:var(--ink)}
+.pc2 .pDet[open]>p{animation:pdIn .35s both}
+.pc2 .pDet[open]>p:nth-of-type(2){animation-delay:.04s}.pc2 .pDet[open]>p:nth-of-type(3){animation-delay:.08s}.pc2 .pDet[open]>p:nth-of-type(4){animation-delay:.12s}.pc2 .pDet[open]>p:nth-of-type(5){animation-delay:.16s}.pc2 .pDet[open]>p:nth-of-type(6){animation-delay:.2s}
+@keyframes pdIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+html.lt .pc2 .pDet[open]{background:rgba(0,0,0,.04)}
+html.lt .pc2 .pDet p{border-top-color:rgba(0,0,0,.07)}
+html.lt .pc2 .pDet p.q{border-top-color:rgba(0,0,0,.18)!important}
 /* tema claro (apple) */
 html.lt{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--ink:#1d1d1f;--mut:#6e6e73;--line:rgba(0,0,0,.08);--soft:rgba(0,0,0,.05);
 --money:#0071e3;--mint:#0071e3;--free:#c98a00;--sav:#6a5cff;--var:#e5603f;--fix:#a1a1a6;--cush:#d2d2d7;--res:#d2d2d7;--red:#e0352b;
@@ -2561,7 +2575,7 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
  window.__cocoMini={dbg:()=>({perch,seen,X,Y,busy:!!busy,ap:apIs(),sh:sheetOpen(),hid:mini.className,zz,tabX:tabX()}),eng,ch,hch,hG,setZ,wake,walkTo,jump,goDown,goUp,dropIn,pose,place,state:()=>state,X:()=>X};
  const prev=window.__renderSum;window.__renderSum=()=>{prev&&prev();paint()};paint();setTimeout(sync,300);}
 // selector de tema
-{const c=document.createElement('section');c.className='card thmCard';c.innerHTML='<h2>Aspecto <small style=\"font-weight:500;font-size:12px;opacity:.55;margin-left:6px\">versión 30/12 14:35</small></h2><p class="hint" style="margin:4px 0 0">Oscuro, claro estilo Apple o lo que tenga puesto el iPhone.</p><div class="thm" role="group" aria-label="Aspecto"><button type="button" data-th="oscuro">Oscuro</button><button type="button" data-th="claro">Claro</button><button type="button" data-th="auto">Auto</button></div><div class="bgT"><b>Fondo</b><div class="bgs"><button type="button" data-bg="aurora"><i></i>Aurora</button><button type="button" data-bg="atardecer"><i></i>Atardecer</button><button type="button" data-bg="noche"><i></i>Noche</button></div></div><label class="glT"><span><b>Animaciones con rebote</b><small>Botones, tarjetas y ventanas con un rebote suave (prueba)</small></span><input type="checkbox" id="dzC"><i></i></label><label class="glT"><span><b>Barra de abajo</b><small>Quítala para cambiar de sección deslizando a los lados o por los puntos de abajo (prueba)</small></span><input type="checkbox" id="nbC"><i></i></label><label class="glT"><span><b>Cristal líquido</b><small>Tarjetas y barra de cristal, estilo iOS 26</small></span><input type="checkbox" id="glC"><i></i></label>';
+{const c=document.createElement('section');c.className='card thmCard';c.innerHTML='<h2>Aspecto <small style=\"font-weight:500;font-size:12px;opacity:.55;margin-left:6px\">versión 30/12 14:38</small></h2><p class="hint" style="margin:4px 0 0">Oscuro, claro estilo Apple o lo que tenga puesto el iPhone.</p><div class="thm" role="group" aria-label="Aspecto"><button type="button" data-th="oscuro">Oscuro</button><button type="button" data-th="claro">Claro</button><button type="button" data-th="auto">Auto</button></div><div class="bgT"><b>Fondo</b><div class="bgs"><button type="button" data-bg="aurora"><i></i>Aurora</button><button type="button" data-bg="atardecer"><i></i>Atardecer</button><button type="button" data-bg="noche"><i></i>Noche</button></div></div><label class="glT"><span><b>Animaciones con rebote</b><small>Botones, tarjetas y ventanas con un rebote suave (prueba)</small></span><input type="checkbox" id="dzC"><i></i></label><label class="glT"><span><b>Barra de abajo</b><small>Quítala para cambiar de sección deslizando a los lados o por los puntos de abajo (prueba)</small></span><input type="checkbox" id="nbC"><i></i></label><label class="glT"><span><b>Cristal líquido</b><small>Tarjetas y barra de cristal, estilo iOS 26</small></span><input type="checkbox" id="glC"><i></i></label>';
  V.casa.insertBefore(c,V.casa.querySelector('#settings'));
  {const nc=c.querySelector('#nbC');nc.checked=!document.documentElement.classList.contains('nobar');nc.onchange=()=>{localStorage.setItem('mhNoBar',nc.checked?'0':'1');document.documentElement.classList.toggle('nobar',!nc.checked);setTimeout(()=>{dispatchEvent(new Event('resize'))},60)}}
  {const dc=c.querySelector('#dzC');dc.checked=document.documentElement.classList.contains('dz');dc.onchange=()=>{localStorage.setItem('mhDz',dc.checked?'1':'0');document.documentElement.classList.toggle('dz',dc.checked)}}
