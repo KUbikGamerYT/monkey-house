@@ -1302,6 +1302,51 @@ html.lt .saveRow.hucha .h-col b{color:#5b3fd0!important}
 html.lt .pc2 .pDet[open]{background:rgba(0,0,0,.04)}
 html.lt .pc2 .pDet p{border-top-color:rgba(0,0,0,.07)}
 html.lt .pc2 .pDet p.q{border-top-color:rgba(0,0,0,.18)!important}
+/* Ajustes de la casa, cara nueva */
+.set.setHidden{display:none!important}
+.setNew{display:grid;gap:10px;margin-top:6px}
+.setNew .sH{font-size:13px!important;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:14px 4px 0!important}
+.setNew .sH:first-child{margin-top:4px!important}
+.sPs{display:grid;gap:12px}
+.sP{padding:16px;border-radius:22px;background:rgba(255,255,255,.05);display:grid;gap:4px}
+.sPh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sP .ccAv{width:46px;height:46px;font-size:19px;flex:none;transition:transform .3s}
+.sP1 .ccAv{background:linear-gradient(145deg,#d8c8ff,#9a7cf0);color:#1a1030}
+.sPn{flex:1;min-width:0}
+.setNew input.sName{all:unset;box-sizing:border-box;width:100%;font:700 21px/1.2 ui-rounded,-apple-system,system-ui,sans-serif;color:var(--ink);padding:6px 0;border-bottom:1.5px solid transparent;transition:border-color .2s}
+.setNew input.sName:focus{border-bottom-color:var(--money)}
+.sPr,.sRow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-top:1px solid rgba(255,255,255,.06)}
+.sPr>span{font-size:15px;color:var(--ink)}
+.sIn{display:flex;align-items:center;gap:4px;flex:none}
+.sIn input{all:unset;box-sizing:border-box;text-align:right;font:600 17px/1 ui-rounded,-apple-system,system-ui,sans-serif;color:var(--ink);width:6.5em;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.07);transition:box-shadow .2s}
+.sIn input:focus{box-shadow:0 0 0 2px var(--money)}
+.sIn em{font-style:normal;color:var(--mut);font-weight:600}
+.sIn input[type=date]{width:auto;min-width:8.5em;font-size:15px;-webkit-appearance:none;appearance:none}
+.sGrp{border-radius:22px;background:rgba(255,255,255,.05);padding:4px 16px}
+.sGrp>*:first-child{border-top:0!important}
+.sSeg{display:grid;gap:10px;padding:14px 0;border-top:1px solid rgba(255,255,255,.06)}
+.sSt b{display:block;font-size:15px;color:var(--ink);font-weight:600}
+.sSt small,.sRow small{display:block;font-size:12.5px;color:var(--mut);font-weight:400;margin-top:1px}
+.sSeg .seg{display:flex;width:100%}
+.sSeg .seg button{flex:1 1 0}
+.sRow i{font-style:normal;width:34px;height:34px;flex:none;border-radius:11px;display:grid;place-items:center;font-size:17px;background:rgba(255,255,255,.07)}
+.sRow>span{flex:1;min-width:0;font-size:15px;color:var(--ink)}
+.sRow{padding:8px 0}
+.sSave{display:grid!important;gap:6px;margin-top:22px!important}
+.sSave #logout{all:unset;cursor:pointer;text-align:center;padding:10px;color:var(--mut);font-size:14px}
+html.lt .sP,html.lt .sGrp{background:#f4f2f7}
+html.lt .sPr,html.lt .sRow,html.lt .sSeg{border-top-color:rgba(0,0,0,.07)}
+html.lt .sIn input,html.lt .sRow i{background:rgba(0,0,0,.05)}
+.setNew input.sName{background:transparent!important;border:0!important;border-bottom:1.5px solid transparent!important;box-shadow:none!important;border-radius:0!important;min-height:0!important;padding:6px 0!important;font:700 21px/1.2 ui-rounded,-apple-system,system-ui,sans-serif!important}
+.setNew input.sName:focus{border-bottom-color:var(--money)!important}
+.sIn input{width:5.4em!important;min-height:0!important;padding:9px 10px!important;border:0!important;border-radius:12px!important;background:rgba(255,255,255,.07)!important;box-shadow:none!important;font:600 17px/1 ui-rounded,-apple-system,system-ui,sans-serif!important;text-align:right!important}
+.sIn input:focus{box-shadow:0 0 0 2px var(--money)!important}
+.sIn input[type=date]{width:auto!important;min-width:0!important;max-width:9.5em!important;font-size:15px!important;text-align:center!important}
+html.lt .sIn input{background:rgba(0,0,0,.05)!important}
+.sPr>span,.sRow>span{line-height:1.25}
+#settings .setNew~h3.st{font-size:13px!important;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:24px 4px 4px!important}
+#settings .setNew~h3.st+.hint{font-size:13px;margin:0 4px 10px}
+html.lt .fx2.add .fxIc{background:var(--money)!important;color:#fff}
 /* tema claro (apple) */
 html.lt{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--ink:#1d1d1f;--mut:#6e6e73;--line:rgba(0,0,0,.08);--soft:rgba(0,0,0,.05);
 --money:#0071e3;--mint:#0071e3;--free:#c98a00;--sav:#6a5cff;--var:#e5603f;--fix:#a1a1a6;--cush:#d2d2d7;--res:#d2d2d7;--red:#e0352b;
@@ -2575,7 +2620,7 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
  window.__cocoMini={dbg:()=>({perch,seen,X,Y,busy:!!busy,ap:apIs(),sh:sheetOpen(),hid:mini.className,zz,tabX:tabX()}),eng,ch,hch,hG,setZ,wake,walkTo,jump,goDown,goUp,dropIn,pose,place,state:()=>state,X:()=>X};
  const prev=window.__renderSum;window.__renderSum=()=>{prev&&prev();paint()};paint();setTimeout(sync,300);}
 // selector de tema
-{const c=document.createElement('section');c.className='card thmCard';c.innerHTML='<h2>Aspecto <small style=\"font-weight:500;font-size:12px;opacity:.55;margin-left:6px\">versión 30/12 14:51</small></h2><p class="hint" style="margin:4px 0 0">Oscuro, claro estilo Apple o lo que tenga puesto el iPhone.</p><div class="thm" role="group" aria-label="Aspecto"><button type="button" data-th="oscuro">Oscuro</button><button type="button" data-th="claro">Claro</button><button type="button" data-th="auto">Auto</button></div><div class="bgT"><b>Fondo</b><div class="bgs"><button type="button" data-bg="aurora"><i></i>Aurora</button><button type="button" data-bg="atardecer"><i></i>Atardecer</button><button type="button" data-bg="noche"><i></i>Noche</button></div></div><label class="glT"><span><b>Animaciones con rebote</b><small>Botones, tarjetas y ventanas con un rebote suave (prueba)</small></span><input type="checkbox" id="dzC"><i></i></label><label class="glT"><span><b>Barra de abajo</b><small>Quítala para cambiar de sección deslizando a los lados o por los puntos de abajo (prueba)</small></span><input type="checkbox" id="nbC"><i></i></label><label class="glT"><span><b>Cristal líquido</b><small>Tarjetas y barra de cristal, estilo iOS 26</small></span><input type="checkbox" id="glC"><i></i></label>';
+{const c=document.createElement('section');c.className='card thmCard';c.innerHTML='<h2>Aspecto <small style=\"font-weight:500;font-size:12px;opacity:.55;margin-left:6px\">versión 30/12 16:26</small></h2><p class="hint" style="margin:4px 0 0">Oscuro, claro estilo Apple o lo que tenga puesto el iPhone.</p><div class="thm" role="group" aria-label="Aspecto"><button type="button" data-th="oscuro">Oscuro</button><button type="button" data-th="claro">Claro</button><button type="button" data-th="auto">Auto</button></div><div class="bgT"><b>Fondo</b><div class="bgs"><button type="button" data-bg="aurora"><i></i>Aurora</button><button type="button" data-bg="atardecer"><i></i>Atardecer</button><button type="button" data-bg="noche"><i></i>Noche</button></div></div><label class="glT"><span><b>Animaciones con rebote</b><small>Botones, tarjetas y ventanas con un rebote suave (prueba)</small></span><input type="checkbox" id="dzC"><i></i></label><label class="glT"><span><b>Barra de abajo</b><small>Quítala para cambiar de sección deslizando a los lados o por los puntos de abajo (prueba)</small></span><input type="checkbox" id="nbC"><i></i></label><label class="glT"><span><b>Cristal líquido</b><small>Tarjetas y barra de cristal, estilo iOS 26</small></span><input type="checkbox" id="glC"><i></i></label>';
  V.casa.insertBefore(c,V.casa.querySelector('#settings'));
  {const nc=c.querySelector('#nbC');nc.checked=!document.documentElement.classList.contains('nobar');nc.onchange=()=>{localStorage.setItem('mhNoBar',nc.checked?'0':'1');document.documentElement.classList.toggle('nobar',!nc.checked);setTimeout(()=>{dispatchEvent(new Event('resize'))},60)}}
  {const dc=c.querySelector('#dzC');dc.checked=document.documentElement.classList.contains('dz');dc.onchange=()=>{localStorage.setItem('mhDz',dc.checked?'1':'0');document.documentElement.classList.toggle('dz',dc.checked)}}
@@ -2749,5 +2794,29 @@ const deco=()=>{sr.classList.add('hucha');if(!sr.querySelector('.hhd')){}
   if(m[1]==='prv'&&sm)sm.textContent='este mes, a otra cuenta'});
  if(!sr.querySelector('.hhd')){const h=document.createElement('div');h.className='hhd';h.innerHTML='<b>Vuestra hucha</b>';sr.prepend(h)}};
 const mo=new MutationObserver(()=>{mo.disconnect();deco();mo.observe(sr,{childList:true})});deco();mo.observe(sr,{childList:true});
+})();
+// Ajustes de la casa con otra cara: vosotros (tarjetas por persona), cómo repartís (botones) y ahorro (filas con icono)
+(()=>{const $=id=>document.getElementById(id);const set=document.querySelector('#settings .set');if(!set||!$('n0'))return;
+const old=document.createElement('div');old.hidden=true;old.className='setOld';
+const take=id=>{const el=$(id);return el};
+const per=i=>`<div class="sP sP${i}"><div class="sPh"><span class="ccAv" id="sAv${i}">?</span><div class="sPn"></div></div>
+ <div class="sPr"><span>💶 Sueldo neto<small style="display:block;font-size:12.5px;color:var(--mut)">al mes</small></span><div class="sIn sS"></div></div>
+ <div class="sPr"><span>🎂 Cumpleaños</span><div class="sIn sB"></div></div></div>`;
+const seg=(id,t,sub)=>`<div class="sSeg" data-for="${id}"><div class="sSt"><b>${t}</b><small>${sub}</small></div><div class="seg"><button type="button" data-v="igual">A medias</button><button type="button" data-v="prop">Según sueldo</button></div></div>`;
+const row=(ic,t,sub,cls)=>`<div class="sRow ${cls}"><i>${ic}</i><span>${t}<small>${sub}</small></span><div class="sIn sNum"></div></div>`;
+const wrap=document.createElement('div');wrap.className='setNew';
+wrap.innerHTML=`<h3 class="sH">Vosotros</h3><div class="sPs">${per(0)}${per(1)}</div>
+<h3 class="sH">Cómo repartís</h3><div class="sGrp">${seg('splitF','Fijos de la casa','alquiler, luz, agua, fibra')}${seg('split','Súper y gastos comunes','lo que apuntáis para los dos')}</div>
+<h3 class="sH">Ahorro</h3><div class="sGrp">${row('🎯','Meta de ahorro','al mes, entre los dos','r-meta')}${row('🔒','Colchón','para emergencias, intocable','r-cush')}${row('🛒','Súper al mes','lo que calculáis al empezar','r-sup')}</div>`;
+set.before(wrap);set.append(old);set.classList.add('setHidden');
+[0,1].forEach(i=>{const P=wrap.querySelector('.sP'+i);const n=take('n'+i);n.placeholder='Nombre';n.classList.add('sName');P.querySelector('.sPn').append(n);
+ const s=take('s'+i);s.placeholder='0';s.inputMode='decimal';P.querySelector('.sS').append(s,Object.assign(document.createElement('em'),{textContent:'€'}));
+ const c=take('cu'+i);if(c)P.querySelector('.sB').append(c);
+ const av=$('sAv'+i);const up=()=>{av.textContent=(n.value||'?').trim().charAt(0).toUpperCase()||'?'};n.addEventListener('input',up);up();setInterval(up,1500)});
+[['r-meta','metaA'],['r-cush','cush'],['r-sup','supE']].forEach(([c,id])=>{const el=take(id);if(!el)return;el.inputMode='decimal';el.placeholder='0';wrap.querySelector('.'+c+' .sNum').append(el,Object.assign(document.createElement('em'),{textContent:'€'}))});
+wrap.querySelectorAll('.sSeg').forEach(g=>{const sel=$(g.dataset.for);const bs=g.querySelectorAll('button');const sync=()=>bs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===sel.value)));
+ bs.forEach(b=>b.onclick=()=>{sel.value=b.dataset.v;sel.dispatchEvent(new Event('change',{bubbles:true}));sync()});sync();setInterval(sync,1500)});
+[...set.children].forEach(ch=>{if(ch!==old)old.append(ch)});
+const sv=$('saveSet'),lo=$('logout');if(sv){sv.classList.add('wide');const r=sv.closest('.row');if(r)r.classList.add('sSave')}
 })();
 </script>
