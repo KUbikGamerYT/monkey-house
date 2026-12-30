@@ -26,3 +26,18 @@ html.tbAu:not(.nobar) .tabbar .tbShape path{fill:url(#tbAuG);stroke:rgba(255,200
 html.lt.tbAu:not(.nobar) .tabbar .tbShape path{fill:url(#tbAuL);stroke:rgba(255,255,255,.9)}
 html:not(.nobar) .tabbar .plus,html.tbAu:not(.nobar) .tabbar .plus{box-shadow:0 10px 22px -6px rgba(255,190,60,.6)!important}
 html.lt:not(.nobar) .tabbar .plus,html.lt.tbAu:not(.nobar) .tabbar .plus{box-shadow:0 10px 22px -6px rgba(0,113,227,.45)!important}
+/* Ajustes: último mes de los fijos y borrar aparte; fechas que no se salen en el iPhone */
+.fixed li .fxH{grid-column:1/-1;display:grid;gap:5px;min-width:0}
+.fixed li .fxH label{display:grid;gap:5px;font-size:13px;color:var(--mut);font-weight:500;min-width:0}
+.fixed li .fxH em{font-style:normal;opacity:.75}
+.fixed li .fxH input{width:100%;max-width:16em}
+.fixed li .fxH small{font-size:12.5px;color:var(--mut);line-height:1.35}
+.fixed li .fxH small.warn{color:#ffb35c}
+.fxClr{all:unset;cursor:pointer;color:var(--money);font-weight:600;margin-left:4px;text-decoration:underline;text-underline-offset:2px}
+.fixed li .fxDel{grid-column:1/-1;justify-self:end;border:1px solid rgba(255,107,107,.35);background:rgba(255,107,107,.08);color:#ff8a8a;border-radius:10px;padding:7px 12px;font:600 13px/1 -apple-system,system-ui,sans-serif;margin-top:2px}
+.fixed li .fxDel.arm{background:#e5484d;color:#fff;border-color:#e5484d}
+html.lt .fixed li .fxDel{color:#d33;border-color:rgba(220,50,50,.3);background:rgba(220,50,50,.06)}
+label.f,.fixed li>*{min-width:0}
+input[type=date],input[type=month]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;width:100%;box-sizing:border-box;display:block}
+input[type=date]::-webkit-date-and-time-value,input[type=month]::-webkit-date-and-time-value{text-align:left}
+html.lt .fixed li .fxH small.warn{color:#b45309}
