@@ -5,8 +5,8 @@ html.lt .apCard,html.lt.lg .apCard{background:#fff!important}
 .apCard .head h2{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .apCard .head #kind{margin:0 auto!important}
 .apCard .head #apX{position:absolute!important;right:0;top:50%;transform:translateY(-50%);margin:0!important}
-.apCard #form>.row:first-child{flex-direction:column;gap:0;align-items:stretch}
-.apCard #form>.row:first-child label.f{font-size:0;gap:0;flex:none!important}
+.apCard #form>.row:first-child,.apCard #form>.favBar+.row{flex-direction:column;gap:0;align-items:stretch}
+.apCard #form>.row:first-child label.f,.apCard #form>.favBar+.row label.f{font-size:0;gap:0;flex:none!important}
 .apCard .amtIn{font:700 48px/1.1 ui-rounded,-apple-system,system-ui,sans-serif!important;text-align:center;background:transparent!important;border:0!important;box-shadow:none!important;padding:10px 0 0!important;color:var(--ink)!important;letter-spacing:-.5px}
 .apCard .amtIn::placeholder{color:var(--mut);opacity:.55}
 .apCard #desc{font-size:16px!important;text-align:center;background:transparent!important;border:0!important;box-shadow:none!important;padding:4px 0 8px!important;color:var(--ink)!important}
