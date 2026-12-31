@@ -1,6 +1,6 @@
 
-// ===== "Este mes": anillo de trozos gruesos (de momento solo en la vista previa) =====
-(()=>{if(!/\/preview\//.test(location.pathname)&&location.protocol!=='file:')return;const card=document.querySelector('.pieCard');if(!card)return;document.documentElement.classList.add('p3d');
+// ===== "Este mes": anillo de trozos gruesos =====
+(()=>{const card=document.querySelector('.pieCard');if(!card)return;document.documentElement.classList.add('p3d');
 const NS='http://www.w3.org/2000/svg';const wrap=document.createElement('div');wrap.className='d3W';wrap.innerHTML='<svg class="d3" viewBox="0 0 240 240" role="img" aria-label="Reparto del mes"></svg><div class="d3C"><b class="n2"></b><small></small></div>';
 const leg=document.createElement('div');leg.className='d3L';
 const row=card.querySelector('.pieRow');if(row){row.before(wrap);row.after(leg)}else{card.append(wrap,leg)}
