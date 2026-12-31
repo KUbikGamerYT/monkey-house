@@ -18,7 +18,21 @@ const upd=()=>{const m=window.__mh;if(!m)return;let s;try{s=m.month(m.key)}catch
  box.innerHTML=`<small>🍌 ${past?'Ahorrasteis en '+mo:'Vais a ahorrar en '+mo}</small><b class="n2" data-v="${m.eur0(prev)}">${m.eur0(prev)}</b>
  <div class="hsBar"><i style="width:${meta>0?Math.min(100,prev/meta*100):0}%"></i></div><div class="hsM"><span>Meta ${m.eur0(meta)}</span><span class="${ok?'ok':''}">${ok?'Vais cumpliendo ✓':meta>0?Math.round(prev/meta*100)+' %':''}</span></div><p class="hsTip">${tip}</p>`;
  window.__hsPlay&&window.__hsPlay()};
-setInterval(upd,1500);setTimeout(upd,300);setTimeout(upd,1200);})();
+// Coco dice lo importante en su bocadillo
+ const say=document.getElementById('moodTitle');let mine='',lastT='',touched=false;if(say)say.addEventListener('click',()=>{touched=true},true);
+ const pick=a=>a[new Date().getDate()%a.length];
+ const sayIt=()=>{const m=window.__mh;if(!m||!say||!hero.classList.contains('hsOn')){hero.classList.remove('saysTip');return}let s;try{s=m.month(m.key)}catch(e){return}
+  const meta=m.cfg.metaAhorro!=null?(+m.cfg.metaAhorro||0):400,av=s.avail||0,prev=Math.max(0,av/2),room=av-2*meta,past=m.key<m.NOW(),E=v=>'<b>'+m.eur0(v)+'</b>';
+  let t;if(past)t=prev>=meta?pick(['¡Ese mes cumplisteis la meta! 🎉','Meta cumplida ese mes. ¡Así se hace! 🍌']):pick(['Ese mes no llegamos a la meta, pero el siguiente sí 💪','Ese mes se quedó corto. ¡A por el próximo! 🍌']);
+  else if(av<=0)t=pick(['Este mes no queda nada libre: cualquier gasto sale del colchón 😬','Uy, vamos en números rojos este mes. Mejor no gastar más 🙈']);
+  else if(room<1)t=pick([`Este mes no llegamos a la meta: faltan ${E(meta-prev)} de ahorro. Sin caprichos se recorta 🙈`,`Ojo: para la meta faltan ${E(meta-prev)}. Si aguantamos un poco, lo pillamos 💪`]);
+  else if(room<meta)t=pick([`Vamos justitos: podéis gastar ${E(room)} más sin bajar de la meta 👀`,`Con cuidado: solo ${E(room)} más y la meta sigue a salvo 🍌`]);
+  else t=pick([`¡Vais genial! Podéis gastar ${E(room)} más sin bajar de la meta 🍌`,`Tranquis: aún tenéis ${E(room)} para gastar y la meta sigue a salvo 😎`,`Con ${E(room)} más de gasto seguís cumpliendo la meta. ¡Bien hecho! 🎉`]);
+  hero.classList.add('saysTip');if(touched&&t===lastT)return;if(t===lastT&&say.innerHTML===mine)return;lastT=t;touched=false;say.innerHTML=t;mine=say.innerHTML;say.classList.remove('flip');void say.offsetWidth;say.classList.add('flip')};
+ const tick=()=>{upd();sayIt()};const iv=document.querySelector('.view[data-v="inicio"]');if(iv)new MutationObserver(()=>{if(iv.classList.contains('on')&&touched){touched=false;lastT='';setTimeout(sayIt,400)}}).observe(iv,{attributes:true,attributeFilter:['class']});
+ setInterval(tick,1500);setTimeout(tick,300);setTimeout(tick,1200);
+ // si el texto cambia por otra razón (al volver a dibujarse), Coco vuelve a decir lo importante salvo que lo hayáis tocado
+ if(say)new MutationObserver(()=>{if(!touched&&mine&&say.innerHTML!==mine)setTimeout(sayIt,50)}).observe(say,{childList:true,characterData:true,subtree:true});})();
 // personalidad: cifra del ahorro que cuenta, plátano que cae en la meta, Coco se alegra si vais bien
 (()=>{if(!document.documentElement.classList.contains('cln'))return;const mb=document.querySelector('.heroCard');if(!mb)return;
 const parse=t=>+(t||'').replace(/[^\d,-]/g,'').replace(',','.')||0;const fmt=v=>Math.round(v).toLocaleString('es-ES',{useGrouping:'always'})+' €';

@@ -76,3 +76,5 @@ html.cln .heroCard .cocoSay::before{display:none!important}
 html.cln .heroCard .cocoSay.flip{animation:cSay .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes cSay{0%{opacity:0;transform:scale(.85) translateY(-6px)}100%{opacity:1;transform:none}}
 html.cln.lt .heroCard .cocoSay,html.cln.lt .heroCard .cocoSay::after{background:#f1eef7!important;color:#1d1d1f!important}
+html.cln .heroCard.saysTip .hsTip{display:none!important}
+html.cln .heroCard .cocoSay b{color:#ffd34d}html.cln.lt .heroCard .cocoSay b{color:#b07800}
