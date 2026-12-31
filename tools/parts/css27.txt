@@ -56,3 +56,16 @@ html.cln #wishes li.wOpen{background:rgba(255,255,255,.035)!important}
 html.cln #wishes li .wt{grid-column:1!important;grid-row:1!important;text-align:left!important;justify-self:start!important}
 html.cln #wishes li.wOpen .buy{grid-column:2!important;grid-row:1!important}html.cln #wishes li.wOpen .del{grid-column:3!important;grid-row:1!important}
 html.cln .cocoSay{padding-left:0!important;margin-left:0!important}
+/* una sola cifra en Inicio */
+html.cln .heroCard.hsOn .hmK,html.cln .heroCard.hsOn #hmN,html.cln .heroCard.hsOn #hmS,html.cln .heroCard.hsOn #moodText{display:none!important}
+html.cln .view[data-v="inicio"]:has(.heroCard.hsOn) #metaBox{display:none!important}
+html.cln .heroCard.hsOn{position:relative;overflow:visible!important;background:linear-gradient(160deg,rgba(255,211,77,.12),rgba(255,255,255,.045) 65%)!important}
+.hsv{display:grid;gap:3px;min-width:0}
+.hsv>small{font-size:14px;color:var(--mut);font-weight:600}
+.hsv>b{font-size:46px;line-height:1.05;font-weight:800;letter-spacing:-.03em;color:#ffd34d;display:inline-block;transform-origin:left bottom}
+.hsv>b.pop{animation:cNum .5s cubic-bezier(.3,1.7,.5,1)}
+.hsBar{height:6px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:10px}
+.hsBar i{display:block;height:100%;border-radius:4px;background:#ffd34d;transform-origin:left;animation:cBar 1.1s var(--cEase) .3s both}
+.hsM{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}.hsM .ok{color:#ffd34d;font-weight:600}
+.hsTip{margin:10px 0 0;font-size:14.5px;line-height:1.4;color:var(--ink)}.hsTip b{color:#ffd34d}
+html.lt .hsv>b,html.lt .hsM .ok,html.lt .hsTip b{color:#b07800}html.lt .hsBar{background:rgba(0,0,0,.07)}
