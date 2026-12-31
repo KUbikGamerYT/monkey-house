@@ -1612,6 +1612,86 @@ html.lt .pseg .pind{background:#fff!important}
 .tabbar button[data-t].hov,.tabbar.scrub button.hov{color:var(--ink)!important}
 html.lt .tabbar button[data-t].on{background:rgba(0,0,0,.08)!important;box-shadow:none!important}
 #wishes .wpic2{--c:#8f7dff!important}
+/* ===== limpio y suave (html.cln) ===== */
+html.cln{--cEase:cubic-bezier(.22,.8,.24,1)}
+html.cln .card{border:0!important;box-shadow:none!important;background:rgba(255,255,255,.055)!important;border-radius:26px!important}
+html.cln.lt .card{background:#fff!important;box-shadow:0 1px 2px rgba(0,0,0,.04)!important}
+html.cln .metaCard:has(.mvBig){background:linear-gradient(160deg,rgba(255,211,77,.13),rgba(255,255,255,.04) 70%)!important}
+html.cln .billNag,html.cln .limNag{background:rgba(255,255,255,.055)!important}
+html.cln .glow{opacity:.45!important;filter:saturate(.8)}
+/* Coco habla sin recuadro */
+html.cln .cocoSay{background:none!important;border:0!important;padding:4px 2px 0!important;color:var(--mut)!important;font-size:14.5px!important;line-height:1.45}
+html.cln .cocoSay::before,html.cln .cocoSay::after{display:none!important}
+/* un solo color en las barras */
+html.cln .mbar i,html.cln .wBar i,html.cln .lmB i{background:#ffd34d!important}
+html.cln .lmB.over i{background:#ff7f66!important}
+html.cln .mbar,html.cln .wBar,html.cln .lmB{background:rgba(255,255,255,.07)!important;height:6px!important}
+/* violeta solo en el botón principal; el resto gris suave */
+html.cln #wishes li .buy,html.cln .bnB .bnGo,html.cln .retCard .add,html.cln .ccTop #settle,html.cln .lcF button,html.cln .cmF button,html.cln .tgOk{background:rgba(255,255,255,.09)!important;color:var(--ink)!important}
+html.cln .mchip{background:none!important;padding:0!important}
+html.cln .iniMore>summary{border:0!important;background:rgba(255,255,255,.04)!important}
+/* deseos: lista limpia */
+html.cln #wishes{gap:0!important}
+html.cln #wishes li{background:none!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.07)!important;border-radius:0!important;padding:14px 2px!important;grid-template-columns:1fr auto!important;cursor:pointer}
+html.cln #wishes li:last-child{border-bottom:0!important}
+html.cln #wishes li .wpic2,html.cln #wishes li .wBar{display:none!important}
+html.cln #wishes li .wt .t{font-size:15.5px;font-weight:600}
+html.cln #wishes li .wPr{margin-top:2px}
+html.cln #wishes li .wPr small{font-size:13px}
+html.cln #wishes li .buy,html.cln #wishes li .del{display:none!important}
+html.cln #wishes li.wOpen .buy,html.cln #wishes li.wOpen .del{display:inline-flex!important;animation:cIn .3s var(--cEase) both}
+html.cln #wishes li.wOpen{grid-template-columns:1fr auto auto!important}
+html.cln .wTot{margin:2px 0 6px}
+@keyframes cIn{from{opacity:0;transform:translateX(6px)}}
+/* menos peso visual: sin olas animadas (pesan mucho en el iPhone) */
+html.cln .wbox>.wv{display:none!important;animation:none!important;will-change:auto!important}
+/* movimiento con un mismo ritmo */
+html.cln .card,html.cln button,html.cln .msheet>.in,html.cln .view{transition-timing-function:var(--cEase)!important}
+html.cln.lt .cocoSay{color:#555!important}html.cln.lt #wishes li{border-color:rgba(0,0,0,.07)!important}
+html.cln.lt #wishes li .buy,html.cln.lt .bnB .bnGo{background:rgba(0,0,0,.06)!important}
+/* personalidad: entradas con muelle, botones que se hunden, barras que rebotan */
+@keyframes cPop{0%{opacity:0;transform:translateY(22px) scale(.965)}60%{opacity:1;transform:translateY(-3px) scale(1.005)}100%{opacity:1;transform:none}}
+html.cln .view.on>*,html.cln .view.on.in-r>*,html.cln .view.on.in-l>*,html.cln .view.on.in-u>*{animation:cPop .62s var(--cEase) both!important;animation-delay:calc(var(--i,0)*55ms)!important}
+html.cln .iniMore[open] .imIn>*{animation:cPop .5s var(--cEase) both;animation-delay:calc(var(--k,0)*60ms)}
+html.cln button,html.cln .ht,html.cln .fav,html.cln .tg,html.cln .calD,html.cln .iniMore>summary{transition:transform .38s cubic-bezier(.3,1.7,.5,1),background-color .2s,color .2s!important}
+html.cln button:active,html.cln .ht:active,html.cln .fav:active,html.cln .tg:active,html.cln .calD:active,html.cln .iniMore>summary:active{transform:scale(.94)!important;transition-duration:.08s!important}
+@keyframes cBar{0%{transform:scaleX(0)}70%{transform:scaleX(1.035)}85%{transform:scaleX(.99)}100%{transform:scaleX(1)}}
+html.cln .mbar i,html.cln .lmB i,html.cln .evB i{transform-origin:left;animation:cBar 1.1s var(--cEase) .3s both!important}
+html.cln .mvBig>b{display:inline-block;transform-origin:left bottom}
+html.cln .mvBig>b.pop{animation:cNum .5s cubic-bezier(.3,1.7,.5,1)}
+@keyframes cNum{0%{transform:scale(.92)}60%{transform:scale(1.06)}100%{transform:none}}
+html.cln .metaCard{position:relative;overflow:visible!important}
+.cBan{position:absolute;font-size:26px;pointer-events:none;z-index:3;animation:cBan 1.3s cubic-bezier(.3,.6,.4,1) both}
+@keyframes cBan{0%{opacity:0;transform:translateY(-70px) rotate(-30deg)}25%{opacity:1}55%{transform:translateY(0) rotate(12deg) scale(1.05,.9)}68%{transform:translateY(-14px) rotate(-6deg)}80%{transform:translateY(0) rotate(3deg) scale(1.04,.94)}92%{opacity:1;transform:none}100%{opacity:0;transform:translateY(4px) scale(.6)}}
+html.cln .toast{transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .25s!important}
+html.cln #wishes li{transition:background-color .2s}
+html.cln #wishes li.wOpen{background:rgba(255,255,255,.035)!important}
+@media(prefers-reduced-motion:reduce){html.cln .view.on>*,html.cln .mbar i,.cBan{animation:none!important}}
+html.cln #wishes li .wt{grid-column:1!important;grid-row:1!important;text-align:left!important;justify-self:start!important}
+html.cln #wishes li.wOpen .buy{grid-column:2!important;grid-row:1!important}html.cln #wishes li.wOpen .del{grid-column:3!important;grid-row:1!important}
+html.cln .cocoSay{padding-left:0!important;margin-left:0!important}
+/* una sola cifra en Inicio */
+html.cln .heroCard.hsOn .hmK,html.cln .heroCard.hsOn #hmN,html.cln .heroCard.hsOn #hmS,html.cln .heroCard.hsOn #moodText{display:none!important}
+html.cln .view[data-v="inicio"]:has(.heroCard.hsOn) #metaBox{display:none!important}
+html.cln .heroCard.hsOn{position:relative;overflow:visible!important;background:linear-gradient(160deg,rgba(255,211,77,.12),rgba(255,255,255,.045) 65%)!important}
+.hsv{display:grid;gap:3px;min-width:0}
+.hsv>small{font-size:14px;color:var(--mut);font-weight:600}
+.hsv>b{font-size:46px;line-height:1.05;font-weight:800;letter-spacing:-.03em;color:#ffd34d;display:inline-block;transform-origin:left bottom}
+.hsv>b.pop{animation:cNum .5s cubic-bezier(.3,1.7,.5,1)}
+.hsBar{height:6px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:10px}
+.hsBar i{display:block;height:100%;border-radius:4px;background:#ffd34d;transform-origin:left;animation:cBar 1.1s var(--cEase) .3s both}
+.hsM{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}.hsM .ok{color:#ffd34d;font-weight:600}
+.hsTip{margin:10px 0 0;font-size:14.5px;line-height:1.4;color:var(--ink)}.hsTip b{color:#ffd34d}
+html.lt .hsv>b,html.lt .hsM .ok,html.lt .hsTip b{color:#b07800}html.lt .hsBar{background:rgba(0,0,0,.07)}
+/* bocadillo de Coco */
+html.cln .heroCard .cocoSay{position:relative;display:block;background:#2c2838!important;border:0!important;border-radius:20px!important;padding:13px 16px!important;margin:16px 0 2px!important;color:var(--ink)!important;font-size:14.5px!important;line-height:1.45;box-shadow:0 6px 18px rgba(0,0,0,.22)!important;animation:cSay .55s cubic-bezier(.3,1.6,.5,1) .5s both;transform-origin:85% 0}
+html.cln .heroCard .cocoSay::after{display:block!important;content:""!important;position:absolute;top:-9px;right:46px;left:auto;bottom:auto;width:20px;height:20px;background:#2c2838!important;border:0!important;border-radius:3px 0 0 0;transform:rotate(45deg);box-shadow:none!important}
+html.cln .heroCard .cocoSay::before{display:none!important}
+html.cln .heroCard .cocoSay.flip{animation:cSay .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cSay{0%{opacity:0;transform:scale(.85) translateY(-6px)}100%{opacity:1;transform:none}}
+html.cln.lt .heroCard .cocoSay,html.cln.lt .heroCard .cocoSay::after{background:#f1eef7!important;color:#1d1d1f!important}
+html.cln .heroCard.saysTip .hsTip{display:none!important}
+html.cln .heroCard .cocoSay b{color:#ffd34d}html.cln.lt .heroCard .cocoSay b{color:#b07800}
 /* tema claro (apple) */
 html.lt{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--ink:#1d1d1f;--mut:#6e6e73;--line:rgba(0,0,0,.08);--soft:rgba(0,0,0,.05);
 --money:#0071e3;--mint:#0071e3;--free:#c98a00;--sav:#6a5cff;--var:#e5603f;--fix:#a1a1a6;--cush:#d2d2d7;--res:#d2d2d7;--red:#e0352b;
@@ -2885,7 +2965,7 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
  window.__cocoMini={dbg:()=>({perch,seen,X,Y,busy:!!busy,ap:apIs(),sh:sheetOpen(),hid:mini.className,zz,tabX:tabX()}),eng,ch,hch,hG,setZ,wake,walkTo,jump,goDown,goUp,dropIn,pose,place,state:()=>state,X:()=>X};
  const prev=window.__renderSum;window.__renderSum=()=>{prev&&prev();paint()};paint();setTimeout(sync,300);}
 // selector de tema
-{const c=document.createElement('section');c.className='card thmCard';c.innerHTML='<h2>Aspecto <small style=\"font-weight:500;font-size:12px;opacity:.55;margin-left:6px\">versión 30/12 23:42</small></h2><p class="hint" style="margin:4px 0 0">Oscuro, claro estilo Apple o lo que tenga puesto el iPhone.</p><div class="thm" role="group" aria-label="Aspecto"><button type="button" data-th="oscuro">Oscuro</button><button type="button" data-th="claro">Claro</button><button type="button" data-th="auto">Auto</button></div><div class="bgT"><b>Fondo</b><div class="bgs"><button type="button" data-bg="aurora"><i></i>Aurora</button><button type="button" data-bg="atardecer"><i></i>Atardecer</button><button type="button" data-bg="noche"><i></i>Noche</button></div></div><label class="glT"><span><b>Animaciones con rebote</b><small>Botones, tarjetas y ventanas con un rebote suave (prueba)</small></span><input type="checkbox" id="dzC"><i></i></label><label class="glT"><span><b>Barra de abajo</b><small>Quítala para cambiar de sección deslizando a los lados o por los puntos de abajo (prueba)</small></span><input type="checkbox" id="nbC"><i></i></label><label class="glT"><span><b>Cristal líquido</b><small>Tarjetas y barra de cristal, estilo iOS 26</small></span><input type="checkbox" id="glC"><i></i></label>';
+{const c=document.createElement('section');c.className='card thmCard';c.innerHTML='<h2>Aspecto <small style=\"font-weight:500;font-size:12px;opacity:.55;margin-left:6px\">versión 31/12 01:24</small></h2><p class="hint" style="margin:4px 0 0">Oscuro, claro estilo Apple o lo que tenga puesto el iPhone.</p><div class="thm" role="group" aria-label="Aspecto"><button type="button" data-th="oscuro">Oscuro</button><button type="button" data-th="claro">Claro</button><button type="button" data-th="auto">Auto</button></div><div class="bgT"><b>Fondo</b><div class="bgs"><button type="button" data-bg="aurora"><i></i>Aurora</button><button type="button" data-bg="atardecer"><i></i>Atardecer</button><button type="button" data-bg="noche"><i></i>Noche</button></div></div><label class="glT"><span><b>Animaciones con rebote</b><small>Botones, tarjetas y ventanas con un rebote suave (prueba)</small></span><input type="checkbox" id="dzC"><i></i></label><label class="glT"><span><b>Barra de abajo</b><small>Quítala para cambiar de sección deslizando a los lados o por los puntos de abajo (prueba)</small></span><input type="checkbox" id="nbC"><i></i></label><label class="glT"><span><b>Cristal líquido</b><small>Tarjetas y barra de cristal, estilo iOS 26</small></span><input type="checkbox" id="glC"><i></i></label>';
  V.casa.insertBefore(c,V.casa.querySelector('#settings'));
  {const nc=c.querySelector('#nbC');nc.checked=!document.documentElement.classList.contains('nobar');nc.onchange=()=>{localStorage.setItem('mhNoBar',nc.checked?'0':'1');document.documentElement.classList.toggle('nobar',!nc.checked);setTimeout(()=>{dispatchEvent(new Event('resize'))},60)}}
  {const dc=c.querySelector('#dzC');dc.checked=document.documentElement.classList.contains('dz');dc.onchange=()=>{localStorage.setItem('mhDz',dc.checked?'1':'0');document.documentElement.classList.toggle('dz',dc.checked)}}
@@ -3364,4 +3444,53 @@ const fix=()=>{const m=window.__mh;if(!m)return;let s;try{s=m.month(m.key)}catch
  if(W.length>1){if(!h){h=document.createElement('div');h.className='wTot';ul.before(h)}h.innerHTML=`Todo junto: <b>${m.eur0(tot)}</b> · ${tot<=libre?`os quitaría <b>${m.eur0(tot/2)}</b> de ahorro este mes`:`más de lo que os queda libre (${m.eur0(libre)})`}`}else if(h)h.remove()};
 const mo=new MutationObserver(()=>setTimeout(fix,50));mo.observe(ul,{childList:true,subtree:true});setTimeout(fix,1600);setInterval(fix,3000);
 const p=ul.parentNode.querySelector('.hint');if(p&&/mono os dice/.test(p.textContent))p.textContent='Lo que os gustaría comprar, y lo que os costaría en ahorro.';})();
+
+// ===== aspecto limpio =====
+(()=>{document.documentElement.classList.add('cln');
+const ul=document.getElementById('wishes');if(ul)ul.addEventListener('click',e=>{if(e.target.closest('button'))return;const li=e.target.closest('li');if(!li||li.dataset.em!=null)return;ul.querySelectorAll('li.wOpen').forEach(x=>{if(x!==li)x.classList.remove('wOpen')});li.classList.toggle('wOpen')});
+// deseos: solo nombre, precio y lo que cuesta en ahorro
+const short=()=>{if(!ul)return;ul.querySelectorAll('.wPr small').forEach(s=>{if(s.dataset.sh)return;const b=s.querySelector('b');if(b&&/de ahorro/.test(b.textContent)){s.innerHTML=`<b>${b.textContent}</b>`;s.dataset.sh=1}else if(/no llega/.test(s.textContent)){s.textContent=s.textContent.replace(/Este mes no llega: faltan ([^·]*).*/,'Faltan $1').trim();s.dataset.sh=1}})};
+setInterval(short,700);})();
+// una sola cifra: el ahorro, con la meta y lo que podéis gastar sin bajar de ella
+(()=>{if(!document.documentElement.classList.contains('cln'))return;const hero=document.querySelector('.heroCard');const mb=document.getElementById('metaBox');const col=document.getElementById('hmN')&&document.getElementById('hmN').parentNode;if(!hero||!col)return;
+const box=document.createElement('div');box.className='hsv';col.prepend(box);
+const upd=()=>{const m=window.__mh;if(!m)return;let s;try{s=m.month(m.key)}catch(e){return}
+ if(!(s.inc>0)){hero.classList.remove('hsOn');box.innerHTML='';return}hero.classList.add('hsOn');
+ const g=mb&&mb.querySelector('.metaTop .g');const meta=m.cfg.metaAhorro!=null?(+m.cfg.metaAhorro||0):400;
+ const av=s.avail||0,prev=Math.max(0,av/2),past=m.key<m.NOW();const mo=new Date(+m.key.slice(0,4),+m.key.slice(5)-1,1).toLocaleDateString('es-ES',{month:'long'});
+ const ok=meta>0&&prev>=meta;const room=av-2*meta;
+ let tip;if(past)tip=ok?'Cumplisteis la meta 🎉':'Ese mes no llegasteis a la meta';else if(av<=0)tip=`Este mes no queda nada libre: cualquier gasto sale del colchón.`;else if(room>=1)tip=`Podéis gastar <b>${m.eur0(room)}</b> más sin bajar de la meta.`;else tip=`Para llegar a la meta os faltan <b>${m.eur0(meta-prev)}</b> de ahorro. Mejor no gastar más este mes.`;
+ const sig=[m.key,Math.round(prev),meta,Math.round(room),past].join('|');if(box.dataset.sg===sig)return;box.dataset.sg=sig;
+ box.innerHTML=`<small>🍌 ${past?'Ahorrasteis en '+mo:'Vais a ahorrar en '+mo}</small><b class="n2" data-v="${m.eur0(prev)}">${m.eur0(prev)}</b>
+ <div class="hsBar"><i style="width:${meta>0?Math.min(100,prev/meta*100):0}%"></i></div><div class="hsM"><span>Meta ${m.eur0(meta)}</span><span class="${ok?'ok':''}">${ok?'Vais cumpliendo ✓':meta>0?Math.round(prev/meta*100)+' %':''}</span></div><p class="hsTip">${tip}</p>`;
+ window.__hsPlay&&window.__hsPlay()};
+// Coco dice lo importante en su bocadillo
+ const say=document.getElementById('moodTitle');let mine='',lastT='',touched=false;if(say)say.addEventListener('click',()=>{touched=true},true);
+ const pick=a=>a[new Date().getDate()%a.length];
+ const sayIt=()=>{const m=window.__mh;if(!m||!say||!hero.classList.contains('hsOn')){hero.classList.remove('saysTip');return}let s;try{s=m.month(m.key)}catch(e){return}
+  const meta=m.cfg.metaAhorro!=null?(+m.cfg.metaAhorro||0):400,av=s.avail||0,prev=Math.max(0,av/2),room=av-2*meta,past=m.key<m.NOW(),E=v=>'<b>'+m.eur0(v)+'</b>';
+  let t;if(past)t=prev>=meta?pick(['¡Ese mes cumplisteis la meta! 🎉','Meta cumplida ese mes. ¡Así se hace! 🍌']):pick(['Ese mes no llegamos a la meta, pero el siguiente sí 💪','Ese mes se quedó corto. ¡A por el próximo! 🍌']);
+  else if(av<=0)t=pick(['Este mes no queda nada libre: cualquier gasto sale del colchón 😬','Uy, vamos en números rojos este mes. Mejor no gastar más 🙈']);
+  else if(room<1)t=pick([`Este mes no llegamos a la meta: faltan ${E(meta-prev)} de ahorro. Sin caprichos se recorta 🙈`,`Ojo: para la meta faltan ${E(meta-prev)}. Si aguantamos un poco, lo pillamos 💪`]);
+  else if(room<meta)t=pick([`Vamos justitos: podéis gastar ${E(room)} más sin bajar de la meta 👀`,`Con cuidado: solo ${E(room)} más y la meta sigue a salvo 🍌`]);
+  else t=pick([`¡Vais genial! Podéis gastar ${E(room)} más sin bajar de la meta 🍌`,`Tranquis: aún tenéis ${E(room)} para gastar y la meta sigue a salvo 😎`,`Con ${E(room)} más de gasto seguís cumpliendo la meta. ¡Bien hecho! 🎉`]);
+  hero.classList.add('saysTip');if(touched&&t===lastT)return;if(t===lastT&&say.innerHTML===mine)return;lastT=t;touched=false;say.innerHTML=t;mine=say.innerHTML;say.classList.remove('flip');void say.offsetWidth;say.classList.add('flip')};
+ const tick=()=>{upd();sayIt()};const iv=document.querySelector('.view[data-v="inicio"]');if(iv)new MutationObserver(()=>{if(iv.classList.contains('on')&&touched){touched=false;lastT='';setTimeout(sayIt,400)}}).observe(iv,{attributes:true,attributeFilter:['class']});
+ setInterval(tick,1500);setTimeout(tick,300);setTimeout(tick,1200);
+ // si el texto cambia por otra razón (al volver a dibujarse), Coco vuelve a decir lo importante salvo que lo hayáis tocado
+ if(say)new MutationObserver(()=>{if(!touched&&mine&&say.innerHTML!==mine)setTimeout(sayIt,50)}).observe(say,{childList:true,characterData:true,subtree:true});})();
+// personalidad: cifra del ahorro que cuenta, plátano que cae en la meta, Coco se alegra si vais bien
+(()=>{if(!document.documentElement.classList.contains('cln'))return;const mb=document.querySelector('.heroCard');if(!mb)return;
+const parse=t=>+(t||'').replace(/[^\d,-]/g,'').replace(',','.')||0;const fmt=v=>Math.round(v).toLocaleString('es-ES',{useGrouping:'always'})+' €';
+let last=null;
+const play=(force)=>{const b=mb.querySelector('.hsv>b');if(!b)return;const v=parse(b.dataset.v||b.textContent);if(!b.dataset.v)b.dataset.v=b.textContent;if(!force&&last===v)return;const from=last==null?0:last;const up=last!=null&&v>last;last=v;
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){b.textContent=b.dataset.v;return}
+ const t0=performance.now(),D=900;const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);b.textContent=fmt(from+(v-from)*e);if(k<1)requestAnimationFrame(step);else{b.textContent=b.dataset.v;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');if(up||force)ban()}};requestAnimationFrame(step)};
+const ban=()=>{const bar=mb.querySelector('.hsBar');if(!bar||mb.querySelector('.cBan'))return;const i=bar.querySelector('i');const r=bar.getBoundingClientRect();const w=i?r.width*(parseFloat(i.style.width)||0)/100:0,c=mb.getBoundingClientRect();
+ const s=document.createElement('span');s.className='cBan';s.textContent='🍌';s.style.left=Math.max(6,Math.min(c.width-34,r.left-c.left+w-16))+'px';s.style.top=(r.top-c.top-30)+'px';mb.appendChild(s);setTimeout(()=>s.remove(),1400)};
+window.__hsPlay=()=>setTimeout(()=>play(false),30);
+const onIni=()=>{last=null;setTimeout(()=>play(true),350);const ok=mb.querySelector('.hsM .ok');const d=new Date().toDateString();if(ok&&localStorage.getItem('mhJoyDay')!==d){localStorage.setItem('mhJoyDay',d);setTimeout(()=>{try{window.__cocoCheer&&window.__cocoCheer({kind:'meta'})}catch(e){}},1300)}};
+const ini=document.querySelector('.view[data-v="inicio"]');let was=false;
+const chk=()=>{const on=ini&&ini.classList.contains('on');if(on&&!was)onIni();was=on};new MutationObserver(chk).observe(ini,{attributes:true,attributeFilter:['class']});setTimeout(chk,600);
+const det=document.querySelector('.iniMore');if(det)det.addEventListener('toggle',()=>{if(det.open)det.querySelectorAll('.imIn>*').forEach((e,i)=>e.style.setProperty('--k',i))});})();
 </script>
