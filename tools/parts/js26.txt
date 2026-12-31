@@ -1,14 +1,14 @@
 
-// ===== "Este mes" en 3D (de momento solo en la vista previa) =====
+// ===== "Este mes": anillo de trozos gruesos (de momento solo en la vista previa) =====
 (()=>{if(!/\/preview\//.test(location.pathname)&&location.protocol!=='file:')return;const card=document.querySelector('.pieCard');if(!card)return;document.documentElement.classList.add('p3d');
-const NS='http://www.w3.org/2000/svg';const wrap=document.createElement('div');wrap.className='d3W';wrap.innerHTML='<svg class="d3" viewBox="0 0 320 196" role="img" aria-label="Reparto del mes"></svg><div class="d3C"><b class="n2"></b><small></small></div>';
+const NS='http://www.w3.org/2000/svg';const wrap=document.createElement('div');wrap.className='d3W';wrap.innerHTML='<svg class="d3" viewBox="0 0 240 240" role="img" aria-label="Reparto del mes"></svg><div class="d3C"><b class="n2"></b><small></small></div>';
 const leg=document.createElement('div');leg.className='d3L';
 const row=card.querySelector('.pieRow');if(row){row.before(wrap);row.after(leg)}else{card.append(wrap,leg)}
 const svg=wrap.querySelector('svg'),cB=wrap.querySelector('.d3C b'),cS=wrap.querySelector('.d3C small');
 const probe=document.createElement('i');probe.style.display='none';card.appendChild(probe);
 const col=v=>{probe.style.color=v;const c=getComputedStyle(probe).color.match(/[\d.]+/g)||[128,128,128];return c.slice(0,3).map(Number)};
 const rgb=(c,f)=>`rgb(${c.map(x=>Math.round(Math.max(0,Math.min(255,x*f)))).join(',')})`;
-const CX=160,CY=84,R=146,r=86,K=.5,D=24;const P=(a,rad,dy=0)=>[CX+rad*Math.cos(a),CY+rad*K*Math.sin(a)+dy];
+const CX=120,CY=120,R=108,r=70,K=1,D=0;const P=(a,rad,dy=0)=>[CX+rad*Math.cos(a),CY+rad*K*Math.sin(a)+dy];
 const arc=(a1,a2,rad,dy=0)=>{const n=Math.max(2,Math.ceil(Math.abs(a2-a1)*14));const o=[];for(let i=0;i<=n;i++)o.push(P(a1+(a2-a1)*i/n,rad,dy));return o};
 const path=pts=>'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z';
 const cut=(a1,a2,b1,b2)=>{const s=Math.max(a1,b1),e=Math.min(a2,b2);return e>s?[s,e]:null};
@@ -16,7 +16,7 @@ let sel=-1,segs=[],lastSig='',def={b:'',s:''},tm=null;
 const center=()=>{if(sel<0){cB.textContent=def.b;cS.textContent=def.s;return}const g=segs[sel];cB.textContent=g.e;cS.textContent=g.n+' · '+g.p+' %'};
 const draw=()=>{const m=window.__mh;if(!m||card.closest('[hidden]'))return;let s;try{s=m.month(m.key)}catch(e){return}
  const inc=Math.max(0,s.inc||0),av=s.avail||0,past=m.key<m.NOW();
- const raw=inc>0?[['Fijos',s.fix,'var(--fix)'],['Gastos',s.spent,'var(--var)'],['Previsiones',s.prev,'var(--sav)'],['Reservado',s.reserved,'var(--res)'],[past?'Ahorrado':'Al ahorro',Math.max(0,av/2),'#ffd34d'],[past?'Pasó al mes siguiente':'Pasa al mes siguiente',Math.max(0,av/2),'#ffb35c']].filter(x=>x[1]>0.5):[];
+ const raw=inc>0?[['Fijos',s.fix,'var(--fix)'],['Gastos',s.spent,'var(--var)'],['Previsiones',s.prev,'var(--sav)'],['Reservado',s.reserved,'var(--res)'],[past?'Ahorrado':'Al ahorro',Math.max(0,av/2),'#ffd34d'],[past?'Pasó al mes siguiente':'Pasa al mes siguiente',Math.max(0,av/2),'#6fc3ff']].filter(x=>x[1]>0.5):[];
  const sig=m.key+JSON.stringify(raw.map(x=>Math.round(x[1])));if(sig===lastSig)return;lastSig=sig;sel=-1;
  const tot=raw.reduce((a,x)=>a+x[1],0);def={b:inc>0?Math.round((s.fix+s.spent+s.prev+s.reserved)/inc*100)+' %':'—',s:inc>0?'ya comprometido':'Faltan los sueldos'};
  let list=raw.length?raw:[['Sin datos',1,'rgba(255,255,255,.18)']];const T=list.reduce((a,x)=>a+x[1],0)||1;
@@ -26,14 +26,15 @@ const draw=()=>{const m=window.__mh;if(!m||card.closest('[hidden]'))return;let s
  svg.innerHTML='';const order=segs.map((g,i)=>i).sort((i,j)=>Math.sin(segs[i].mid)-Math.sin(segs[j].mid));
  order.forEach((i,k)=>{const g=segs[i];const c=col(g.c);const G=document.createElementNS(NS,'g');G.setAttribute('class','d3S');G.dataset.i=i;G.style.animationDelay=(80+i*70)+'ms';G.addEventListener('animationend',()=>{G.style.animation='none'},{once:true});
   const add=(d,fill,cls)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('fill',fill);p.setAttribute('stroke',fill);p.setAttribute('stroke-width','4');p.setAttribute('stroke-linejoin','round');if(cls)p.setAttribute('class',cls);G.appendChild(p)};
-  for(const iv of [cut(g.a1,g.a2,-Math.PI/2,0),cut(g.a1,g.a2,Math.PI,Math.PI*1.5+0.01)].filter(Boolean)){const t=arc(iv[0],iv[1],r),b=arc(iv[1],iv[0],r,D);add(path(t.concat(b)),rgb(c,.42))}
-  const fv=cut(g.a1,g.a2,0,Math.PI);if(fv){const t=arc(fv[0],fv[1],R),b=arc(fv[1],fv[0],R,D);add(path(t.concat(b)),rgb(c,.62))}
-  const top=arc(g.a1,g.a2,R).concat(arc(g.a2,g.a1,r));add(path(top),rgb(c,1),'tp');
+  const top=arc(g.a1,g.a2,R).concat(arc(g.a2,g.a1,r));{const sh=document.createElementNS(NS,'path');sh.setAttribute('d',path(top.map(q=>[q[0],q[1]+5])));sh.setAttribute('class','sh');G.appendChild(sh)}
+  if(D>0)for(const iv of [cut(g.a1,g.a2,-Math.PI/2,0),cut(g.a1,g.a2,Math.PI,Math.PI*1.5+0.01)].filter(Boolean)){const t=arc(iv[0],iv[1],r),b=arc(iv[1],iv[0],r,D);add(path(t.concat(b)),rgb(c,.42))}
+  const fv=D>0&&cut(g.a1,g.a2,0,Math.PI);if(fv){const t=arc(fv[0],fv[1],R),b=arc(fv[1],fv[0],R,D);add(path(t.concat(b)),rgb(c,.62))}
+  add(path(top),rgb(c,1),'tp');
   const hl=arc(g.a1+.02,g.a2-.02,R-3);const pl=document.createElementNS(NS,'path');pl.setAttribute('d','M'+hl.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'));pl.setAttribute('class','hl');G.appendChild(pl);
   svg.appendChild(G)});
  center();
  leg.innerHTML=raw.length?segs.map((g,i)=>`<button type="button" data-i="${i}"><i style="background:${g.c}"></i>${m.esc(g.n)} <b>${g.e}</b></button>`).join(''):'<small>Poned los sueldos en Casa › Ajustes para ver el reparto.</small>'};
-const pick=i=>{sel=sel===i?-1:i;svg.querySelectorAll('.d3S').forEach(G=>{const k=+G.dataset.i,g=segs[k];if(k===sel){G.style.transform=`translate(${(Math.cos(g.mid)*9).toFixed(1)}px,${(Math.sin(g.mid)*6-16).toFixed(1)}px)`;G.classList.add('on')}else{G.style.transform='';G.classList.remove('on')}});
+const pick=i=>{sel=sel===i?-1:i;svg.querySelectorAll('.d3S').forEach(G=>{const k=+G.dataset.i,g=segs[k];if(k===sel){G.style.transform=`translate(${(Math.cos(g.mid)*9).toFixed(1)}px,${(Math.sin(g.mid)*9).toFixed(1)}px) scale(1.02)`;G.classList.add('on')}else{G.style.transform='';G.classList.remove('on')}});
  [...svg.querySelectorAll('.d3S')].sort((x,y)=>Math.sin(segs[+x.dataset.i].mid)-Math.sin(segs[+y.dataset.i].mid)).forEach(G=>svg.appendChild(G));if(sel>=0){const G=svg.querySelector(`.d3S[data-i="${sel}"]`);if(G)svg.appendChild(G)}
  leg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.i===sel));center();if(navigator.vibrate)navigator.vibrate(6);clearTimeout(tm);if(sel>=0)tm=setTimeout(()=>pick(sel),3500)};
 svg.addEventListener('click',e=>{const G=e.target.closest('.d3S');if(G&&segs.length>1)pick(+G.dataset.i)});

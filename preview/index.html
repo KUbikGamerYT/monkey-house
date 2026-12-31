@@ -1695,7 +1695,7 @@ html.cln .heroCard .cocoSay b{color:#ffd34d}html.cln.lt .heroCard .cocoSay b{col
 /* "Este mes" en 3D */
 html.p3d .pieCard .pie,html.p3d .pieCard #vine,html.p3d .pieCard #legend{display:none!important}
 html.p3d .pieCard .pieRow{display:flex!important;justify-content:space-between;gap:12px;margin-top:4px}
-html.p3d .pieCard .pieRow>div{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;width:100%}
+html.p3d .pieCard .pieRow>div:not(.pie){display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;width:100%}
 html.p3d .pieCard .pieK{font-size:13px;color:var(--mut)}
 html.p3d .pieCard .pieN{font-size:22px!important}
 .d3W{position:relative;margin:2px -6px 10px}
@@ -1715,6 +1715,23 @@ html.p3d .pieCard .pieN{font-size:22px!important}
 .d3L small{color:var(--mut);font-size:13px}
 html.lt .d3L button{background:rgba(0,0,0,.05)}html.lt .d3S .hl{stroke:rgba(255,255,255,.55)}
 @media(prefers-reduced-motion:reduce){.d3S{animation:none}}
+/* versión de frente */
+.d3W{max-width:270px;margin:0 auto 8px!important}
+.d3S{transform-origin:120px 120px;transform-box:view-box}
+.d3S .sh{fill:rgba(0,0,0,.28);stroke:none;filter:none}
+html.lt .d3S .sh{fill:rgba(0,0,0,.08)}
+.d3S .hl{stroke:rgba(255,255,255,.28)}
+.d3C{top:50%!important}.d3C b{font-size:30px}.d3C small{font-size:12.5px}
+@keyframes d3In{0%{opacity:0;transform:scale(.7) rotate(-12deg)}70%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:none}}
+html.p3d .pieCard .pieRow>div:not(.pie){width:100%;display:grid!important;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:2px;align-items:end}
+html.p3d .pieCard .pieK{grid-column:1;grid-row:1;font-size:12.5px}
+html.p3d .pieCard .pieN{grid-column:1;grid-row:2;font-size:20px!important;line-height:1.15}
+html.p3d .pieCard .pieF{display:contents!important}
+html.p3d .pieCard .pieF span{display:grid!important;grid-row:1/3;font-size:12.5px;color:var(--mut);align-content:end;gap:2px}
+html.p3d .pieCard .pieF span b{font-size:17px;color:var(--ink);line-height:1.15}
+html.p3d .pieCard .pieN,html.p3d .pieCard .pieF span b{font-size:18px!important;line-height:1.2!important;font-weight:700}
+html.p3d .pieCard .pieK{align-self:end;line-height:1.3}html.p3d .pieCard .pieF span{line-height:1.3}
+html.p3d .pieCard .pieN,html.p3d .pieCard .pieK{margin:0!important;padding:0!important}html.p3d .pieCard .pieF span{margin:0!important;padding:0!important}html.p3d .pieCard .pieF span b{margin:0!important;display:block}
 /* tema claro (apple) */
 html.lt{color-scheme:light;--bg:#f5f5f7;--card:#ffffff;--ink:#1d1d1f;--mut:#6e6e73;--line:rgba(0,0,0,.08);--soft:rgba(0,0,0,.05);
 --money:#0071e3;--mint:#0071e3;--free:#c98a00;--sav:#6a5cff;--var:#e5603f;--fix:#a1a1a6;--cush:#d2d2d7;--res:#d2d2d7;--red:#e0352b;
@@ -2988,7 +3005,7 @@ ${arm('armL','M42 98 Q28 108 30 122',30)}${arm('armR','M78 98 Q92 108 90 122',90
  window.__cocoMini={dbg:()=>({perch,seen,X,Y,busy:!!busy,ap:apIs(),sh:sheetOpen(),hid:mini.className,zz,tabX:tabX()}),eng,ch,hch,hG,setZ,wake,walkTo,jump,goDown,goUp,dropIn,pose,place,state:()=>state,X:()=>X};
  const prev=window.__renderSum;window.__renderSum=()=>{prev&&prev();paint()};paint();setTimeout(sync,300);}
 // selector de tema
-{const c=document.createElement('section');c.className='card thmCard';c.innerHTML='<h2>Aspecto <small style=\"font-weight:500;font-size:12px;opacity:.55;margin-left:6px\">versión 31/12 01:36</small></h2><p class="hint" style="margin:4px 0 0">Oscuro, claro estilo Apple o lo que tenga puesto el iPhone.</p><div class="thm" role="group" aria-label="Aspecto"><button type="button" data-th="oscuro">Oscuro</button><button type="button" data-th="claro">Claro</button><button type="button" data-th="auto">Auto</button></div><div class="bgT"><b>Fondo</b><div class="bgs"><button type="button" data-bg="aurora"><i></i>Aurora</button><button type="button" data-bg="atardecer"><i></i>Atardecer</button><button type="button" data-bg="noche"><i></i>Noche</button></div></div><label class="glT"><span><b>Animaciones con rebote</b><small>Botones, tarjetas y ventanas con un rebote suave (prueba)</small></span><input type="checkbox" id="dzC"><i></i></label><label class="glT"><span><b>Barra de abajo</b><small>Quítala para cambiar de sección deslizando a los lados o por los puntos de abajo (prueba)</small></span><input type="checkbox" id="nbC"><i></i></label><label class="glT"><span><b>Cristal líquido</b><small>Tarjetas y barra de cristal, estilo iOS 26</small></span><input type="checkbox" id="glC"><i></i></label>';
+{const c=document.createElement('section');c.className='card thmCard';c.innerHTML='<h2>Aspecto <small style=\"font-weight:500;font-size:12px;opacity:.55;margin-left:6px\">versión 31/12 01:44</small></h2><p class="hint" style="margin:4px 0 0">Oscuro, claro estilo Apple o lo que tenga puesto el iPhone.</p><div class="thm" role="group" aria-label="Aspecto"><button type="button" data-th="oscuro">Oscuro</button><button type="button" data-th="claro">Claro</button><button type="button" data-th="auto">Auto</button></div><div class="bgT"><b>Fondo</b><div class="bgs"><button type="button" data-bg="aurora"><i></i>Aurora</button><button type="button" data-bg="atardecer"><i></i>Atardecer</button><button type="button" data-bg="noche"><i></i>Noche</button></div></div><label class="glT"><span><b>Animaciones con rebote</b><small>Botones, tarjetas y ventanas con un rebote suave (prueba)</small></span><input type="checkbox" id="dzC"><i></i></label><label class="glT"><span><b>Barra de abajo</b><small>Quítala para cambiar de sección deslizando a los lados o por los puntos de abajo (prueba)</small></span><input type="checkbox" id="nbC"><i></i></label><label class="glT"><span><b>Cristal líquido</b><small>Tarjetas y barra de cristal, estilo iOS 26</small></span><input type="checkbox" id="glC"><i></i></label>';
  V.casa.insertBefore(c,V.casa.querySelector('#settings'));
  {const nc=c.querySelector('#nbC');nc.checked=!document.documentElement.classList.contains('nobar');nc.onchange=()=>{localStorage.setItem('mhNoBar',nc.checked?'0':'1');document.documentElement.classList.toggle('nobar',!nc.checked);setTimeout(()=>{dispatchEvent(new Event('resize'))},60)}}
  {const dc=c.querySelector('#dzC');dc.checked=document.documentElement.classList.contains('dz');dc.onchange=()=>{localStorage.setItem('mhDz',dc.checked?'1':'0');document.documentElement.classList.toggle('dz',dc.checked)}}
@@ -3517,16 +3534,16 @@ const ini=document.querySelector('.view[data-v="inicio"]');let was=false;
 const chk=()=>{const on=ini&&ini.classList.contains('on');if(on&&!was)onIni();was=on};new MutationObserver(chk).observe(ini,{attributes:true,attributeFilter:['class']});setTimeout(chk,600);
 const det=document.querySelector('.iniMore');if(det)det.addEventListener('toggle',()=>{if(det.open)det.querySelectorAll('.imIn>*').forEach((e,i)=>e.style.setProperty('--k',i))});})();
 
-// ===== "Este mes" en 3D (de momento solo en la vista previa) =====
+// ===== "Este mes": anillo de trozos gruesos (de momento solo en la vista previa) =====
 (()=>{if(!/\/preview\//.test(location.pathname)&&location.protocol!=='file:')return;const card=document.querySelector('.pieCard');if(!card)return;document.documentElement.classList.add('p3d');
-const NS='http://www.w3.org/2000/svg';const wrap=document.createElement('div');wrap.className='d3W';wrap.innerHTML='<svg class="d3" viewBox="0 0 320 196" role="img" aria-label="Reparto del mes"></svg><div class="d3C"><b class="n2"></b><small></small></div>';
+const NS='http://www.w3.org/2000/svg';const wrap=document.createElement('div');wrap.className='d3W';wrap.innerHTML='<svg class="d3" viewBox="0 0 240 240" role="img" aria-label="Reparto del mes"></svg><div class="d3C"><b class="n2"></b><small></small></div>';
 const leg=document.createElement('div');leg.className='d3L';
 const row=card.querySelector('.pieRow');if(row){row.before(wrap);row.after(leg)}else{card.append(wrap,leg)}
 const svg=wrap.querySelector('svg'),cB=wrap.querySelector('.d3C b'),cS=wrap.querySelector('.d3C small');
 const probe=document.createElement('i');probe.style.display='none';card.appendChild(probe);
 const col=v=>{probe.style.color=v;const c=getComputedStyle(probe).color.match(/[\d.]+/g)||[128,128,128];return c.slice(0,3).map(Number)};
 const rgb=(c,f)=>`rgb(${c.map(x=>Math.round(Math.max(0,Math.min(255,x*f)))).join(',')})`;
-const CX=160,CY=84,R=146,r=86,K=.5,D=24;const P=(a,rad,dy=0)=>[CX+rad*Math.cos(a),CY+rad*K*Math.sin(a)+dy];
+const CX=120,CY=120,R=108,r=70,K=1,D=0;const P=(a,rad,dy=0)=>[CX+rad*Math.cos(a),CY+rad*K*Math.sin(a)+dy];
 const arc=(a1,a2,rad,dy=0)=>{const n=Math.max(2,Math.ceil(Math.abs(a2-a1)*14));const o=[];for(let i=0;i<=n;i++)o.push(P(a1+(a2-a1)*i/n,rad,dy));return o};
 const path=pts=>'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z';
 const cut=(a1,a2,b1,b2)=>{const s=Math.max(a1,b1),e=Math.min(a2,b2);return e>s?[s,e]:null};
@@ -3534,7 +3551,7 @@ let sel=-1,segs=[],lastSig='',def={b:'',s:''},tm=null;
 const center=()=>{if(sel<0){cB.textContent=def.b;cS.textContent=def.s;return}const g=segs[sel];cB.textContent=g.e;cS.textContent=g.n+' · '+g.p+' %'};
 const draw=()=>{const m=window.__mh;if(!m||card.closest('[hidden]'))return;let s;try{s=m.month(m.key)}catch(e){return}
  const inc=Math.max(0,s.inc||0),av=s.avail||0,past=m.key<m.NOW();
- const raw=inc>0?[['Fijos',s.fix,'var(--fix)'],['Gastos',s.spent,'var(--var)'],['Previsiones',s.prev,'var(--sav)'],['Reservado',s.reserved,'var(--res)'],[past?'Ahorrado':'Al ahorro',Math.max(0,av/2),'#ffd34d'],[past?'Pasó al mes siguiente':'Pasa al mes siguiente',Math.max(0,av/2),'#ffb35c']].filter(x=>x[1]>0.5):[];
+ const raw=inc>0?[['Fijos',s.fix,'var(--fix)'],['Gastos',s.spent,'var(--var)'],['Previsiones',s.prev,'var(--sav)'],['Reservado',s.reserved,'var(--res)'],[past?'Ahorrado':'Al ahorro',Math.max(0,av/2),'#ffd34d'],[past?'Pasó al mes siguiente':'Pasa al mes siguiente',Math.max(0,av/2),'#6fc3ff']].filter(x=>x[1]>0.5):[];
  const sig=m.key+JSON.stringify(raw.map(x=>Math.round(x[1])));if(sig===lastSig)return;lastSig=sig;sel=-1;
  const tot=raw.reduce((a,x)=>a+x[1],0);def={b:inc>0?Math.round((s.fix+s.spent+s.prev+s.reserved)/inc*100)+' %':'—',s:inc>0?'ya comprometido':'Faltan los sueldos'};
  let list=raw.length?raw:[['Sin datos',1,'rgba(255,255,255,.18)']];const T=list.reduce((a,x)=>a+x[1],0)||1;
@@ -3544,14 +3561,15 @@ const draw=()=>{const m=window.__mh;if(!m||card.closest('[hidden]'))return;let s
  svg.innerHTML='';const order=segs.map((g,i)=>i).sort((i,j)=>Math.sin(segs[i].mid)-Math.sin(segs[j].mid));
  order.forEach((i,k)=>{const g=segs[i];const c=col(g.c);const G=document.createElementNS(NS,'g');G.setAttribute('class','d3S');G.dataset.i=i;G.style.animationDelay=(80+i*70)+'ms';G.addEventListener('animationend',()=>{G.style.animation='none'},{once:true});
   const add=(d,fill,cls)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('fill',fill);p.setAttribute('stroke',fill);p.setAttribute('stroke-width','4');p.setAttribute('stroke-linejoin','round');if(cls)p.setAttribute('class',cls);G.appendChild(p)};
-  for(const iv of [cut(g.a1,g.a2,-Math.PI/2,0),cut(g.a1,g.a2,Math.PI,Math.PI*1.5+0.01)].filter(Boolean)){const t=arc(iv[0],iv[1],r),b=arc(iv[1],iv[0],r,D);add(path(t.concat(b)),rgb(c,.42))}
-  const fv=cut(g.a1,g.a2,0,Math.PI);if(fv){const t=arc(fv[0],fv[1],R),b=arc(fv[1],fv[0],R,D);add(path(t.concat(b)),rgb(c,.62))}
-  const top=arc(g.a1,g.a2,R).concat(arc(g.a2,g.a1,r));add(path(top),rgb(c,1),'tp');
+  const top=arc(g.a1,g.a2,R).concat(arc(g.a2,g.a1,r));{const sh=document.createElementNS(NS,'path');sh.setAttribute('d',path(top.map(q=>[q[0],q[1]+5])));sh.setAttribute('class','sh');G.appendChild(sh)}
+  if(D>0)for(const iv of [cut(g.a1,g.a2,-Math.PI/2,0),cut(g.a1,g.a2,Math.PI,Math.PI*1.5+0.01)].filter(Boolean)){const t=arc(iv[0],iv[1],r),b=arc(iv[1],iv[0],r,D);add(path(t.concat(b)),rgb(c,.42))}
+  const fv=D>0&&cut(g.a1,g.a2,0,Math.PI);if(fv){const t=arc(fv[0],fv[1],R),b=arc(fv[1],fv[0],R,D);add(path(t.concat(b)),rgb(c,.62))}
+  add(path(top),rgb(c,1),'tp');
   const hl=arc(g.a1+.02,g.a2-.02,R-3);const pl=document.createElementNS(NS,'path');pl.setAttribute('d','M'+hl.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'));pl.setAttribute('class','hl');G.appendChild(pl);
   svg.appendChild(G)});
  center();
  leg.innerHTML=raw.length?segs.map((g,i)=>`<button type="button" data-i="${i}"><i style="background:${g.c}"></i>${m.esc(g.n)} <b>${g.e}</b></button>`).join(''):'<small>Poned los sueldos en Casa › Ajustes para ver el reparto.</small>'};
-const pick=i=>{sel=sel===i?-1:i;svg.querySelectorAll('.d3S').forEach(G=>{const k=+G.dataset.i,g=segs[k];if(k===sel){G.style.transform=`translate(${(Math.cos(g.mid)*9).toFixed(1)}px,${(Math.sin(g.mid)*6-16).toFixed(1)}px)`;G.classList.add('on')}else{G.style.transform='';G.classList.remove('on')}});
+const pick=i=>{sel=sel===i?-1:i;svg.querySelectorAll('.d3S').forEach(G=>{const k=+G.dataset.i,g=segs[k];if(k===sel){G.style.transform=`translate(${(Math.cos(g.mid)*9).toFixed(1)}px,${(Math.sin(g.mid)*9).toFixed(1)}px) scale(1.02)`;G.classList.add('on')}else{G.style.transform='';G.classList.remove('on')}});
  [...svg.querySelectorAll('.d3S')].sort((x,y)=>Math.sin(segs[+x.dataset.i].mid)-Math.sin(segs[+y.dataset.i].mid)).forEach(G=>svg.appendChild(G));if(sel>=0){const G=svg.querySelector(`.d3S[data-i="${sel}"]`);if(G)svg.appendChild(G)}
  leg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.i===sel));center();if(navigator.vibrate)navigator.vibrate(6);clearTimeout(tm);if(sel>=0)tm=setTimeout(()=>pick(sel),3500)};
 svg.addEventListener('click',e=>{const G=e.target.closest('.d3S');if(G&&segs.length>1)pick(+G.dataset.i)});

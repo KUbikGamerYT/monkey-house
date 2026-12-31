@@ -1,7 +1,7 @@
 /* "Este mes" en 3D */
 html.p3d .pieCard .pie,html.p3d .pieCard #vine,html.p3d .pieCard #legend{display:none!important}
 html.p3d .pieCard .pieRow{display:flex!important;justify-content:space-between;gap:12px;margin-top:4px}
-html.p3d .pieCard .pieRow>div{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;width:100%}
+html.p3d .pieCard .pieRow>div:not(.pie){display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;width:100%}
 html.p3d .pieCard .pieK{font-size:13px;color:var(--mut)}
 html.p3d .pieCard .pieN{font-size:22px!important}
 .d3W{position:relative;margin:2px -6px 10px}
@@ -21,3 +21,20 @@ html.p3d .pieCard .pieN{font-size:22px!important}
 .d3L small{color:var(--mut);font-size:13px}
 html.lt .d3L button{background:rgba(0,0,0,.05)}html.lt .d3S .hl{stroke:rgba(255,255,255,.55)}
 @media(prefers-reduced-motion:reduce){.d3S{animation:none}}
+/* versión de frente */
+.d3W{max-width:270px;margin:0 auto 8px!important}
+.d3S{transform-origin:120px 120px;transform-box:view-box}
+.d3S .sh{fill:rgba(0,0,0,.28);stroke:none;filter:none}
+html.lt .d3S .sh{fill:rgba(0,0,0,.08)}
+.d3S .hl{stroke:rgba(255,255,255,.28)}
+.d3C{top:50%!important}.d3C b{font-size:30px}.d3C small{font-size:12.5px}
+@keyframes d3In{0%{opacity:0;transform:scale(.7) rotate(-12deg)}70%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:none}}
+html.p3d .pieCard .pieRow>div:not(.pie){width:100%;display:grid!important;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:2px;align-items:end}
+html.p3d .pieCard .pieK{grid-column:1;grid-row:1;font-size:12.5px}
+html.p3d .pieCard .pieN{grid-column:1;grid-row:2;font-size:20px!important;line-height:1.15}
+html.p3d .pieCard .pieF{display:contents!important}
+html.p3d .pieCard .pieF span{display:grid!important;grid-row:1/3;font-size:12.5px;color:var(--mut);align-content:end;gap:2px}
+html.p3d .pieCard .pieF span b{font-size:17px;color:var(--ink);line-height:1.15}
+html.p3d .pieCard .pieN,html.p3d .pieCard .pieF span b{font-size:18px!important;line-height:1.2!important;font-weight:700}
+html.p3d .pieCard .pieK{align-self:end;line-height:1.3}html.p3d .pieCard .pieF span{line-height:1.3}
+html.p3d .pieCard .pieN,html.p3d .pieCard .pieK{margin:0!important;padding:0!important}html.p3d .pieCard .pieF span{margin:0!important;padding:0!important}html.p3d .pieCard .pieF span b{margin:0!important;display:block}
