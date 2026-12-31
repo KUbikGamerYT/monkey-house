@@ -1,0 +1,23 @@
+/* "Este mes" en 3D */
+html.p3d .pieCard .pie,html.p3d .pieCard #vine,html.p3d .pieCard #legend{display:none!important}
+html.p3d .pieCard .pieRow{display:flex!important;justify-content:space-between;gap:12px;margin-top:4px}
+html.p3d .pieCard .pieRow>div{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;width:100%}
+html.p3d .pieCard .pieK{font-size:13px;color:var(--mut)}
+html.p3d .pieCard .pieN{font-size:22px!important}
+.d3W{position:relative;margin:2px -6px 10px}
+.d3{width:100%;height:auto;display:block;overflow:visible}
+.d3S{animation:d3In .7s cubic-bezier(.3,1.5,.5,1) both;transition:transform .45s cubic-bezier(.3,1.7,.5,1);cursor:pointer}
+@keyframes d3In{0%{opacity:0;transform:translateY(26px)}100%{opacity:1;transform:none}}
+.d3S .hl{fill:none;stroke:rgba(255,255,255,.35);stroke-width:1.6;stroke-linecap:round}
+.d3S.on .tp{filter:brightness(1.12)}
+.d3C{position:absolute;left:0;right:0;top:43%;transform:translateY(-50%);display:grid;justify-items:center;pointer-events:none;text-align:center}
+.d3C b{font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.1}
+.d3C small{font-size:12px;color:var(--mut);max-width:11em}
+.d3L{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.d3L button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.05);font-size:12.5px;color:var(--mut);transition:background .2s,transform .3s cubic-bezier(.3,1.7,.5,1)}
+.d3L button b{color:var(--ink);font-weight:700}
+.d3L button i{width:9px;height:9px;border-radius:3px}
+.d3L button.on{background:rgba(255,255,255,.13);transform:translateY(-2px)}
+.d3L small{color:var(--mut);font-size:13px}
+html.lt .d3L button{background:rgba(0,0,0,.05)}html.lt .d3S .hl{stroke:rgba(255,255,255,.55)}
+@media(prefers-reduced-motion:reduce){.d3S{animation:none}}
