@@ -69,3 +69,10 @@ html.cln .heroCard.hsOn{position:relative;overflow:visible!important;background:
 .hsM{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}.hsM .ok{color:#ffd34d;font-weight:600}
 .hsTip{margin:10px 0 0;font-size:14.5px;line-height:1.4;color:var(--ink)}.hsTip b{color:#ffd34d}
 html.lt .hsv>b,html.lt .hsM .ok,html.lt .hsTip b{color:#b07800}html.lt .hsBar{background:rgba(0,0,0,.07)}
+/* bocadillo de Coco */
+html.cln .heroCard .cocoSay{position:relative;display:block;background:#2c2838!important;border:0!important;border-radius:20px!important;padding:13px 16px!important;margin:16px 0 2px!important;color:var(--ink)!important;font-size:14.5px!important;line-height:1.45;box-shadow:0 6px 18px rgba(0,0,0,.22)!important;animation:cSay .55s cubic-bezier(.3,1.6,.5,1) .5s both;transform-origin:85% 0}
+html.cln .heroCard .cocoSay::after{display:block!important;content:""!important;position:absolute;top:-9px;right:46px;left:auto;bottom:auto;width:20px;height:20px;background:#2c2838!important;border:0!important;border-radius:3px 0 0 0;transform:rotate(45deg);box-shadow:none!important}
+html.cln .heroCard .cocoSay::before{display:none!important}
+html.cln .heroCard .cocoSay.flip{animation:cSay .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cSay{0%{opacity:0;transform:scale(.85) translateY(-6px)}100%{opacity:1;transform:none}}
+html.cln.lt .heroCard .cocoSay,html.cln.lt .heroCard .cocoSay::after{background:#f1eef7!important;color:#1d1d1f!important}
